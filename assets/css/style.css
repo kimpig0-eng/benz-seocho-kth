@@ -618,3 +618,149 @@ textarea.input{resize:vertical;line-height:1.6}
   .rv{opacity:1;transform:none}
   html{scroll-behavior:auto}
 }
+
+/* =========================================================
+   내 벤츠 고르기 — 사진 카드 · 밑줄 탭 · 트림 가격/재고 (2026-12 개편)
+   ========================================================= */
+#lineup .lineup-tools{border-bottom:1px solid var(--line);margin-bottom:22px;padding-bottom:0;align-items:flex-end}
+#lineup .tabs{gap:0;flex-wrap:nowrap}
+#lineup .tab{
+  padding:12px 16px 13px;border:0;border-radius:0;background:none;color:var(--muted);
+  font-size:15px;font-weight:500;position:relative
+}
+#lineup .tab::after{content:"";position:absolute;left:14px;right:14px;bottom:-1px;height:2px;background:transparent;transition:.2s}
+#lineup .tab:hover{color:var(--ink);background:none}
+#lineup .tab.is-on{background:none;color:var(--ink);font-weight:700}
+#lineup .tab.is-on::after{background:var(--ink)}
+#lineup .tab.is-dim.is-on{color:var(--muted)}
+#lineup .tab.is-dim.is-on::after{background:var(--line-2)}
+#lineup .search{margin-bottom:10px}
+#lineup .search input{width:240px;padding:9px 32px 9px 36px;font-size:13px}
+
+.model-grid{grid-template-columns:repeat(3,1fr);gap:16px}
+.mcard{border-radius:16px;border:1px solid var(--line);background:#fff}
+.mcard:hover{border-color:var(--line-2);transform:translateY(-3px);box-shadow:var(--shadow)}
+.mcard-img{position:relative;display:block;aspect-ratio:16/9;padding:14px 18px 0;overflow:hidden}
+.mcard-pic{display:block;width:100%;height:100%;object-fit:contain;transition:transform .35s}
+.mcard:hover .mcard-pic{transform:scale(1.04)}
+.mcard-pic.is-fb,.mm-pic.is-fb{opacity:.85;padding:6% 4%}
+.mcard-img .tagx{position:absolute;left:12px;top:12px}
+.mcard-img .tagx + .tagx{top:40px}
+.tagx.promo{border-color:#c9a45c;color:#7a5a17;background:#fbf1dc}
+.mcard-info{display:grid;grid-template-columns:1fr auto;align-items:end;gap:4px 10px;padding:10px 18px 18px}
+.mcard-name{grid-column:1 / -1;font-family:var(--serif);font-size:24px;font-weight:400;letter-spacing:.01em;color:var(--ink);line-height:1.2;padding:0}
+.mcard-sub{font-size:12.5px;color:var(--muted)}
+.mcard-sub .ok{color:#2f7a4a;font-weight:600}
+.mcard-from{font-size:14px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+.mcard-from small{font-size:11px;font-weight:400;color:var(--muted);margin:0 3px}
+
+/* 상세 창 */
+.mm-hero{margin:-8px -8px 4px;aspect-ratio:21/9;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,#f6f6f4,#fff)}
+.mm-pic{max-width:78%;max-height:100%;object-fit:contain}
+.mm-title h2{margin:0;font-family:var(--serif);font-size:30px;font-weight:400;letter-spacing:.01em}
+.mm-title p{margin:6px 0 0;font-size:13px;color:var(--muted)}
+.mm-years{display:flex;gap:6px;margin:18px 0 8px;flex-wrap:wrap}
+.ybtn span{opacity:.6;font-weight:400;margin-left:2px}
+.trim-list{list-style:none;margin:0 0 14px;padding:0;border:1px solid var(--line);border-radius:14px;background:#fff;overflow:hidden}
+.trow{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:16px 18px;border-top:1px solid var(--line)}
+.trow:first-child{border-top:0}
+.trow p{margin:0}
+.trow-name{font-size:15px;font-weight:700;color:var(--ink);line-height:1.4}
+.trow-badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px!important}
+.bdg{display:inline-block;font-size:11.5px;font-weight:600;padding:4px 9px;border-radius:30px;line-height:1.2}
+.bdg.st-in{background:#e5f3ea;color:#2f6b43}
+.bdg.st-soon{background:#e8eefb;color:#344f8f}
+.bdg.st-out{background:#f1f2f4;color:#8b9098}
+.bdg.st-ask{background:#f4f1ea;color:#6b5a3a}
+.bdg-promo{background:#fbf1dc;color:#7a5a17}
+.bdg-plain{background:none;color:var(--muted);font-weight:400;padding-left:2px}
+.trow-r{text-align:right;flex:0 0 auto}
+.trow-price{font-size:19px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+.trow-price small{display:block;font-size:11px;font-weight:400;color:var(--muted);margin-bottom:1px}
+.trow-price.is-cash small{color:#7a5a17;font-weight:600}
+.trow-p35{font-size:11px;color:var(--muted);margin-top:2px!important}
+.trow-act{display:flex;gap:5px;justify-content:flex-end;margin-top:8px!important}
+.mini.mini-on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.mm-alert{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 18px;padding:14px 18px;border-radius:14px;background:var(--bg-2);border:1px solid var(--line);color:var(--ink)}
+.mm-alert b{display:block;font-size:14px;text-decoration:underline;text-underline-offset:3px}
+.mm-alert small{display:block;margin-top:3px;font-size:12px;color:var(--muted)}
+.mm-alert i{font-style:normal;font-size:22px;color:var(--muted)}
+.mm-alert:hover{border-color:var(--gold)}
+details.spec-box summary{cursor:pointer;font-size:13px;font-weight:700;color:var(--ink-2);list-style:none}
+details.spec-box summary::-webkit-details-marker{display:none}
+details.spec-box summary::after{content:" +";color:var(--gold-deep)}
+details.spec-box[open] summary{margin-bottom:12px}
+details.spec-box[open] summary::after{content:" −"}
+
+@media (max-width:900px){
+  .model-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:760px){
+  #lineup .lineup-tools{flex-direction:column-reverse;align-items:stretch;gap:10px;border-bottom:0}
+  #lineup .tabs{border-bottom:1px solid var(--line);overflow-x:auto}
+  #lineup .tab{font-size:14.5px;padding:11px 13px 12px;flex:0 0 auto}
+  #lineup .search{margin:0}
+  #lineup .search input{width:100%}
+  .model-grid{grid-template-columns:1fr 1fr;gap:10px}
+  .mcard-img{padding:10px 8px 0}
+  .mcard-info{grid-template-columns:1fr;padding:6px 12px 14px;gap:3px}
+  .mcard-name{font-size:19px}
+  .mcard-sub{font-size:11.5px}
+  .mcard-from{font-size:13px}
+  .mcard-img .tagx{left:8px;top:8px;font-size:9px}
+  .mcard-img .tagx + .tagx{top:32px}
+  #modalBody .mm-hero{order:0}
+  #modalBody .mm-title{order:1}
+  #modalBody .trim-list{order:4}
+  #modalBody .mm-alert{order:5}
+  .mm-hero{margin:-6px -4px 2px}
+  .mm-title h2{font-size:25px}
+  .trow{padding:14px 14px;align-items:flex-start}
+  .trow-name{font-size:14px}
+  .trow-price{font-size:16.5px}
+  .bdg{font-size:10.5px;padding:3px 8px}
+}
+
+/* 하단 상담 버튼 (카톡 · 전화) */
+.fab-bar{right:22px;bottom:22px;gap:10px}
+.fab-btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;height:52px;min-width:170px;padding:0 24px;
+  border-radius:14px;font-size:15px;font-weight:700;box-shadow:0 10px 26px rgba(17,24,39,.16);transition:.2s
+}
+.fab-btn svg{width:18px;height:18px;flex:0 0 auto}
+.fab-kakao{background:#fee500;color:#191600;border:1px solid #f2d900}
+.fab-kakao svg{fill:#191600}
+.fab-kakao.is-sms{background:#fff;color:var(--ink);border:1px solid var(--line-2)}
+.fab-kakao.is-sms svg{fill:var(--ink)}
+.fab-tel{background:var(--ink);color:#fff;border:1px solid var(--ink)}
+.fab-tel svg{fill:#fff}
+.fab-btn:hover{transform:translateY(-2px)}
+.sns.lt svg{stroke:#2bb673}
+@media (max-width:760px){
+  .fab-bar{left:0;right:0;bottom:0;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));
+    background:rgba(255,255,255,.96);border-top:1px solid var(--line);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);justify-content:stretch}
+  .fab-note{flex:0 0 auto;height:50px;padding:0 12px;border-radius:14px;font-size:12px}
+  .fab-btn{flex:1;min-width:0;height:50px;padding:0 10px;font-size:15px;box-shadow:none}
+  body{padding-bottom:76px}
+}
+
+/* 연식 그룹 · 모바일 트림 행 */
+.ygroup{margin:20px 0 10px;font-size:17px;font-weight:800;color:var(--ink);letter-spacing:-.01em}
+.ygroup span{font-size:12px;font-weight:500;color:var(--muted);margin-left:4px}
+.trim-groups .trim-list{margin-bottom:6px}
+.mm-promo-note{margin:10px 0 16px;font-size:11.5px;color:var(--muted);line-height:1.6}
+.trim-groups{margin-bottom:14px}
+@media (max-width:760px){
+  #modalBody .trim-groups{order:4}
+  .mm-hero{aspect-ratio:2/1}
+  .mm-pic{max-width:88%}
+  .mm-years{gap:5px;margin:14px 0 6px}
+  .mm-years .ybtn{padding:6px 11px;font-size:11.5px}
+  .trow{flex-direction:column;align-items:stretch;gap:10px}
+  .trow-r{display:grid;grid-template-columns:1fr auto;align-items:end;text-align:left;gap:2px 10px}
+  .trow-price{grid-column:1;font-size:18px}
+  .trow-price small{display:inline;margin:0 6px 0 0}
+  .trow-p35{grid-column:1;margin:0!important}
+  .trow-act{grid-column:2;grid-row:1 / span 2;margin:0!important;align-self:center}
+  .trow-act .mini{padding:9px 12px;font-size:12.5px}
+}

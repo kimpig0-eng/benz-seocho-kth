@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@300;400;600&display=swap" />
-<link rel="stylesheet" href="assets/css/style.css?v=20261206l" />
+<link rel="stylesheet" href="assets/css/style.css?v=20261206m" />
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -62,6 +62,9 @@
       </a>
       <a class="head-sns" href="https://www.youtube.com/channel/UCoKdqiQ70M4n2aPrkfadJhA" target="_blank" rel="noopener" aria-label="유튜브">
         <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10.5 9.2l5 2.8-5 2.8z" fill="currentColor" stroke="none"/></svg>
+      </a>
+      <a class="head-sns" href="#" target="_blank" rel="noopener" aria-label="리틀리" data-litly hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1.2 1.2"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1.2-1.2"/></svg>
       </a>
       <a class="btn btn-ghost head-tel" href="tel:01091971740">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.5.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.4c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.5.1.4 0 .8-.3 1l-2.1 2.3z"/></svg>
@@ -141,6 +144,10 @@
           <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10.5 9.2l5 2.8-5 2.8z" fill="currentColor" stroke="none"/></svg>
           유튜브 채널
         </a>
+        <a class="sns lt" href="#" target="_blank" rel="noopener" data-litly hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1.2 1.2"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1.2-1.2"/></svg>
+          리틀리 <span>모든 링크</span>
+        </a>
       </div>
     </div>
 
@@ -149,6 +156,45 @@
 </section>
 
 <!-- ============ 원스톱 케어 ============ -->
+<section class="sec sec-alt" id="lineup">
+  <div class="wrap">
+    <div class="sec-head2">
+      <span class="sec-num">1</span>
+      <div class="sec-h-group">
+        <h2 class="sec-h">내 벤츠 고르기</h2>
+        <p class="sec-sub">차를 누르면 트림별 가격·연식·재고가 한눈에 보입니다.</p>
+      </div>
+      <p class="sec-note" id="priceBasisNote">2026.11.16 메르세데스-벤츠 코리아 권장 소비자 가격표 · 부가세 포함</p>
+    </div>
+
+    <div class="lineup-tools">
+      <div class="tabs" role="tablist" aria-label="차종 분류">
+        <button class="tab is-on" type="button" role="tab" aria-selected="true" data-cat="sedan">세단</button>
+        <button class="tab" type="button" role="tab" aria-selected="false" data-cat="suv">SUV</button>
+        <button class="tab" type="button" role="tab" aria-selected="false" data-cat="ev">전기차</button>
+        <button class="tab" type="button" role="tab" aria-selected="false" data-cat="coupe">쿠페·AMG</button>
+      </div>
+      <div class="search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <input type="search" id="modelSearch" placeholder="차종 검색 (예: GLC, E 300)" aria-label="차종 검색" autocomplete="off" />
+        <button type="button" class="search-clear" id="searchClear" aria-label="검색어 지우기" hidden>×</button>
+      </div>
+    </div>
+
+    <div class="model-grid" id="modelGrid" aria-live="polite"></div>
+    <p class="grid-empty" id="gridEmpty" hidden>찾는 차종이 없습니다. 검색어를 지우고 다시 확인해 주세요.</p>
+
+    <div class="lineup-foot">
+      <p>
+        표시 가격은 <b>권장 소비자가격(부가세 포함)</b>이며 옵션·색상·재고에 따라 달라집니다.
+        이달의 금융(벤츠 파이낸셜)·트레이드인·재구매·법인 조건은 그때그때 달라지므로 <b>1:1 상담으로 바로 안내</b>드립니다.
+        MY26 이전 연식은 개별소비세 5% / 3.5% 두 기준을 함께 표기했습니다.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 견적 · 금융 ============ -->
 <section class="sec sec-care" id="care">
   <div class="wrap">
     <div class="sec-head2 bare">
@@ -187,54 +233,6 @@
 </section>
 
 <!-- ============ 차종 허브 ============ -->
-<section class="sec sec-alt" id="lineup">
-  <div class="wrap">
-    <div class="sec-head2">
-      <span class="sec-num">1</span>
-      <div class="sec-h-group">
-        <h2 class="sec-h">차종별 가격·상담자료</h2>
-        <p class="sec-sub">카드를 누르면 트림별 권장 소비자가격과 대표 제원이 열립니다. 담아 두면 문자로 한 번에 보냅니다.</p>
-      </div>
-      <p class="sec-note" id="priceBasisNote">2026.11.16 메르세데스-벤츠 코리아 권장 소비자 가격표 · 부가세 포함</p>
-    </div>
-
-    <div class="lineup-tools">
-      <div class="tabs" role="tablist" aria-label="차종 분류">
-        <button class="tab is-on" type="button" role="tab" aria-selected="true" data-cat="all">전체</button>
-        <button class="tab" type="button" role="tab" aria-selected="false" data-cat="sedan">세단</button>
-        <button class="tab" type="button" role="tab" aria-selected="false" data-cat="suv">SUV</button>
-        <button class="tab" type="button" role="tab" aria-selected="false" data-cat="coupe">쿠페·로드스터</button>
-        <button class="tab" type="button" role="tab" aria-selected="false" data-cat="ev">전기차 EQ</button>
-        <button class="tab" type="button" role="tab" aria-selected="false" data-cat="amg">AMG·Maybach</button>
-        <button class="tab" type="button" role="tab" aria-selected="false" data-cat="mpv">MPV</button>
-      </div>
-      <div class="tools-right">
-        <label class="switch">
-          <input type="checkbox" id="onlyMy27" />
-          <span></span>최신 연식만
-        </label>
-        <div class="search">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-          <input type="search" id="modelSearch" placeholder="차종 검색 (예: GLC, 450)" aria-label="차종 검색" autocomplete="off" />
-          <button type="button" class="search-clear" id="searchClear" aria-label="검색어 지우기" hidden>×</button>
-        </div>
-      </div>
-    </div>
-
-    <div class="model-grid" id="modelGrid" aria-live="polite"></div>
-    <p class="grid-empty" id="gridEmpty" hidden>조건에 맞는 차종이 없습니다. 검색어를 지우거나 <b>전체</b> 탭에서 다시 확인해 주세요.</p>
-
-    <div class="lineup-foot">
-      <p>
-        표시 가격은 <b>권장 소비자가격(부가세 포함)</b>이며 옵션·색상·재고에 따라 달라집니다.
-        이달의 금융(벤츠 파이낸셜)·트레이드인·재구매·법인 조건은 그때그때 달라지므로 <b>1:1 상담으로 바로 안내</b>드립니다.
-        MY26 이전 연식은 개별소비세 5% / 3.5% 두 기준을 함께 표기했습니다.
-      </p>
-    </div>
-  </div>
-</section>
-
-<!-- ============ 견적 · 금융 ============ -->
 <section class="sec" id="quote">
   <div class="wrap">
     <div class="sec-head2">
@@ -680,6 +678,7 @@
       <a href="sms:01091971740?body=" data-sms="foot">문자</a>
       <a href="https://www.instagram.com/benz_sch_kth/" target="_blank" rel="noopener">인스타그램</a>
       <a href="https://www.youtube.com/channel/UCoKdqiQ70M4n2aPrkfadJhA" target="_blank" rel="noopener">유튜브</a>
+      <a href="#" target="_blank" rel="noopener" data-litly hidden>리틀리</a>
       <a href="#lineup">차종·트림</a>
     </div>
   </div>
@@ -691,16 +690,17 @@
 
 <!-- 플로팅 상담 바 -->
 <div class="fab-bar" id="fabBar">
-  <button class="fab-note" type="button" data-open-note>
+  <button class="fab-note" type="button" data-open-note hidden>
     <span class="fab-badge" data-note-count>0</span>
     <span>상담노트</span>
   </button>
-  <a class="fab-main" href="sms:01091971740?body=" data-sms="fab">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v9c0 1.1-.9 2-2 2H9l-5 4V6c0-1.1.9-2 2-2z"/></svg>
-    문자 상담
+  <a class="fab-btn fab-kakao" id="fabKakao" href="sms:01091971740?body=" data-sms="fab">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5c-5 0-9 3.2-9 7.1 0 2.5 1.6 4.7 4.1 6l-.9 3.4c-.1.3.3.6.6.4l4-2.7c.4 0 .8.1 1.2.1 5 0 9-3.2 9-7.1S17 3.5 12 3.5z"/></svg>
+    <span id="fabKakaoTxt">카톡 상담</span>
   </a>
-  <a class="fab-call" href="tel:01091971740" aria-label="전화">
+  <a class="fab-btn fab-tel" href="tel:01091971740">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.5.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.4c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.5.1.4 0 .8-.3 1l-2.1 2.3z"/></svg>
+    전화 상담
   </a>
 </div>
 
@@ -737,7 +737,8 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <datalist id="modelNames"></datalist>
 
-<script src="assets/js/data.js?v=20261206k"></script>
-<script src="assets/js/app.js?v=20261206k"></script>
+<script src="assets/js/links.js?v=20261206m"></script>
+<script src="assets/js/data.js?v=20261206m"></script>
+<script src="assets/js/app.js?v=20261206m"></script>
 </body>
 </html>
