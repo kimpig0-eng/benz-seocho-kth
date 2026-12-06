@@ -1,0 +1,24 @@
+{
+  "name": "한성자동차 서초 김태훈 · 메르세데스-벤츠 상담",
+  "short_name": "김태훈 벤츠",
+  "description": "메르세데스-벤츠 한성자동차 서초 전시장 김태훈. 차종·가격, 견적·금융, 대차 시세, 시승 신청.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
+  "icons": [
+    { "src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "차종·가격 보기", "short_name": "차종", "url": "./#lineup" },
+    { "name": "견적·금융 상담", "short_name": "견적", "url": "./#quote" },
+    { "name": "시승 신청", "short_name": "시승", "url": "./#testdrive" },
+    { "name": "내 차 대차", "short_name": "대차", "url": "./#tradein" }
+  ]
+}
