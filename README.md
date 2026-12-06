@@ -43,11 +43,12 @@
 `assets/js/links.js`의 `kakao`, `litly` 값만 채우면 하단 버튼 · 상단 · 푸터에 바로 연결됩니다.
 카톡 링크가 비어 있으면 하단 왼쪽 버튼은 "문자 상담"으로 동작합니다.
 
-## 차량 사진
+## 차량 사진 · 카탈로그
 
-`assets/cars/<차종 id>.webp` 파일을 넣으면 카드와 상세 창에 자동으로 표시됩니다.
-(예: `e-class.webp`, `glc.webp`, `eqs-suv.webp` — id는 `assets/js/data.js`의 `id` 값)
-사진이 없으면 세단 · SUV · 쿠페 실루엣이 대신 표시됩니다. 흰 배경 또는 투명 배경의 측면 사진(가로 1200px 정도)을 권장합니다.
+- `assets/cars/<차종 id>.webp` (1200×750): 공식 카탈로그 "Colours" 페이지에서 뽑은 대표 색상 사진. 같은 이름으로 바꿔 올리면 교체됩니다.
+- 공식 카탈로그 PDF는 GitHub Releases `catalog-2026-12`에 있고, 상세 창의 "공식 카탈로그" 버튼이 여기로 연결됩니다.
+  차종별 연결은 `assets/js/data.js`의 `catalogs` 값(표시 이름, 파일명)입니다.
+  카탈로그가 바뀌면 새 Release에 올리고 `catalogBase` 주소의 태그 이름만 바꾸면 됩니다.
 
 ## 가격 데이터 갱신 방법
 

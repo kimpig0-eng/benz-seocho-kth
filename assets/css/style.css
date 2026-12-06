@@ -771,3 +771,26 @@ details.spec-box[open] summary::after{content:" −"}
 
 /* 리틀리 버튼: 모바일에서 한 줄 전체 */
 @media (max-width:760px){.hero-social .sns.lt{grid-column:1 / -1}}
+
+/* 실제 차량 사진 (카탈로그 컬러 컷, 1200x750) */
+.mcard-img{aspect-ratio:16/10;padding:0;background:#efeff0}
+.mcard-pic{object-fit:cover}
+.mcard-pic.is-fb{object-fit:contain;padding:8% 10%;background:#fff}
+.mm-hero{aspect-ratio:16/10;max-height:52vh;margin:-8px -8px 8px;border-radius:12px;overflow:hidden;background:#efeff0}
+.mm-pic{width:100%;height:100%;max-width:none;object-fit:cover}
+.mm-pic.is-fb{object-fit:contain;padding:6%}
+@media (max-width:760px){
+  .mcard-img{padding:0}
+  .mm-hero{aspect-ratio:16/10;margin:-6px -4px 4px}
+  .mm-pic{max-width:none}
+}
+
+/* 상세 창 · 공식 카탈로그 */
+.mm-cats{margin:0 0 18px}
+.mm-cats h4{margin:0 0 10px;font-size:14px;font-weight:800;color:var(--ink)}
+.mm-cats h4 small{font-size:11.5px;font-weight:400;color:var(--muted);margin-left:4px}
+.mm-cat-list{display:flex;flex-wrap:wrap;gap:8px}
+.mm-cat{display:inline-flex;align-items:center;gap:7px;padding:9px 13px;border:1px solid var(--line-2);border-radius:10px;background:#fff;font-size:13px;font-weight:600;color:var(--ink)}
+.mm-cat svg{width:16px;height:16px;fill:none;stroke:#b04a4a;stroke-width:1.7;stroke-linejoin:round}
+.mm-cat:hover{border-color:var(--gold);background:var(--gold-tint)}
+@media (max-width:760px){#modalBody .mm-cats{order:5}}

@@ -274,6 +274,17 @@
   };
   function yearKo(y) { return '20' + String(y).replace('MY', '') + '년식'; }
 
+  function catalogHtml(f) {
+    if (!f.catalogs || !f.catalogs.length) return '';
+    var base = (window.KTH_DATA && window.KTH_DATA.catalogBase) || '';
+    return '<div class="mm-cats"><h4>공식 카탈로그 <small>PDF · 메르세데스-벤츠 코리아</small></h4><div class="mm-cat-list">' +
+      f.catalogs.map(function (c) {
+        return '<a class="mm-cat" href="' + esc(base + encodeURIComponent(c[1])) + '" target="_blank" rel="noopener">' +
+          '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h9l5 5v15H6z"/><path d="M15 2v5h5"/><path d="M9 13h6M9 17h6"/></svg>' +
+          '<span>' + esc(c[0]) + '</span></a>';
+      }).join('') + '</div></div>';
+  }
+
   function renderModelModal() {
     var f = curFamily;
     var body = $('#modalBody');
@@ -341,6 +352,7 @@
       (hasPromo ? '<p class="mm-promo-note">현금가 = 정가에서 이달 기본 할인을 뺀 금액 · 옵션·등록비용 별도 · 개인별 추가 혜택은 상담으로 확인해 드립니다.</p>' : '') +
       '</div>' +
       '<a class="mm-alert" href="#stock" data-close-modal><span><b>찾는 트림이 없으신가요?</b><small>원하는 조건을 남겨 주시면 입고될 때 문자로 바로 알려 드려요</small></span><i aria-hidden="true">›</i></a>' +
+      catalogHtml(f) +
       specHtml +
       '<div class="mm-foot">' +
       '<button class="btn btn-gold" type="button" data-mm-drive>이 차 시승 신청</button>' +
