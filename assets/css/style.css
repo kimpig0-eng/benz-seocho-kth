@@ -134,6 +134,10 @@ svg{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-l
   display:block;font-family:var(--serif);font-weight:400;font-size:clamp(46px,6.2vw,82px);line-height:1.02;
   letter-spacing:.06em;color:var(--ink);
 }
+.hero-name .hero-rank{
+  font-size:.44em;letter-spacing:.14em;margin-left:.28em;color:var(--gold-deep);
+  vertical-align:.08em;white-space:nowrap;
+}
 .hero-role{margin:14px 0 0;font-size:clamp(18px,2vw,23px);font-weight:400;line-height:1.55;color:var(--ink-2);letter-spacing:-.01em}
 .hero-sub{margin:16px 0 32px;font-size:13.5px;color:var(--muted);letter-spacing:.01em}
 .hero-sub b{color:var(--ink);font-weight:600}
@@ -536,6 +540,7 @@ textarea.input{resize:vertical;line-height:1.6}
   .eb-2{display:none}
   .eyebrow{font-size:10.5px;letter-spacing:.2em}
   .hero-name{font-size:42px}
+  .hero-name .hero-rank{font-size:.42em;letter-spacing:.1em;margin-left:.24em}
   .hero-role{font-size:16px}
   .hero-sub{font-size:12px;margin:12px 0 22px}
   .quick-grid{gap:9px;margin-bottom:20px}
