@@ -5,6 +5,6 @@
            비워 두면 리틀리 버튼이 숨겨집니다. */
 window.KTH_LINKS = {
   tel: '01091971740',
-  kakao: '',
+  kakao: 'https://open.kakao.com/o/gQWQKd0i',
   litly: ''
 };
