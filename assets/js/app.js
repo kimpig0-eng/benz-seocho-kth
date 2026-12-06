@@ -1,5 +1,5 @@
 /* ==========================================================================
-   김태훈 · 한성자동차 서초 전시장 — app.js
+   김태훈 부장 · 한성자동차 서초 전시장 — app.js
    가격 데이터는 assets/js/data.js (window.KTH_DATA) 에서 읽습니다.
    ========================================================================== */
 (function () {
@@ -141,10 +141,10 @@
   }
   function noteText() {
     if (!note.length) {
-      return '[한성자동차 서초 김태훈]\n안녕하세요, 메르세데스-벤츠 상담 문의드립니다.\n\n· 관심 차종 : \n· 상담 희망 : 시승 / 견적 / 대차 (해당 항목 표시)\n· 연락처 : ';
+      return '[한성자동차 서초 김태훈 부장]\n안녕하세요, 메르세데스-벤츠 상담 문의드립니다.\n\n· 관심 차종 : \n· 상담 희망 : 시승 / 견적 / 대차 (해당 항목 표시)\n· 연락처 : ';
     }
     var lines = note.map(function (n) { return '· ' + n.k + ' : ' + n.v; });
-    return '[한성자동차 서초 김태훈]\n상담 요청드립니다.\n\n' + lines.join('\n') + '\n\n· 연락처 : ';
+    return '[한성자동차 서초 김태훈 부장]\n상담 요청드립니다.\n\n' + lines.join('\n') + '\n\n· 연락처 : ';
   }
   function renderNoteItems() {
     var box = $('#noteItems');
@@ -361,7 +361,7 @@
     var modelName = fam && fam.selectedIndex > -1 ? fam.options[fam.selectedIndex].text : '';
     var payTxt = { cash: '현금', install: '할부', lease: '리스', rent: '장기렌트' }[payMode];
     var lines = [
-      '[한성자동차 서초 김태훈]',
+      '[한성자동차 서초 김태훈 부장]',
       '견적 상담 요청드립니다.',
       '',
       '· 차종 : ' + modelName,
@@ -389,7 +389,7 @@
   function tradeinText() {
     var v = function (id) { var el = $(id); return el ? el.value.trim() : ''; };
     var lines = [
-      '[한성자동차 서초 김태훈]',
+      '[한성자동차 서초 김태훈 부장]',
       '내 차 시세 · 대차 상담 요청드립니다.',
       '',
       '· 차량번호 : ' + (v('#tNo') || '-'),
@@ -410,7 +410,7 @@
     var sel = $('#dModel');
     var model = sel && sel.selectedIndex > -1 ? sel.options[sel.selectedIndex].text : '';
     var lines = [
-      '[한성자동차 서초 김태훈]',
+      '[한성자동차 서초 김태훈 부장]',
       '시승 신청드립니다.',
       '',
       '· 시승 차종 : ' + model,
@@ -426,7 +426,7 @@
 
   function driveListText() {
     return [
-      '[한성자동차 서초 김태훈]',
+      '[한성자동차 서초 김태훈 부장]',
       '시승 시 확인할 항목을 정리해 두었습니다.',
       '아래 항목 중 확인하고 싶은 것을 알려 주시면 그에 맞춰 시승차를 준비하겠습니다.',
       '',
@@ -446,7 +446,7 @@
     var sel = $('#sModel');
     var model = sel && sel.selectedIndex > -1 ? sel.options[sel.selectedIndex].text : '';
     return [
-      '[한성자동차 서초 김태훈]',
+      '[한성자동차 서초 김태훈 부장]',
       '재고 · 입고 알림 신청드립니다.',
       '',
       '· 차종 : ' + model,
@@ -462,7 +462,7 @@
 
   function stockListText() {
     return [
-      '[한성자동차 서초 김태훈]',
+      '[한성자동차 서초 김태훈 부장]',
       '재고 확인 요청드립니다.',
       '',
       '· 찾는 조건 : ',
@@ -655,7 +655,7 @@
         if (sms) {
           var tr2 = findTrim(sms.dataset.trimSms);
           if (tr2) {
-            window.location.href = smsHref('[한성자동차 서초 김태훈]\n' + tr2.label + ' (' + tr2.year + ') 시승·견적·제원 문의드립니다.\n\n· 연락처 : ');
+            window.location.href = smsHref('[한성자동차 서초 김태훈 부장]\n' + tr2.label + ' (' + tr2.year + ') 시승·견적·제원 문의드립니다.\n\n· 연락처 : ');
           }
         }
         if (e.target.closest('[data-mm-drive]')) {
