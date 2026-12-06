@@ -764,3 +764,7 @@ details.spec-box[open] summary::after{content:" −"}
   .trow-act{grid-column:2;grid-row:1 / span 2;margin:0!important;align-self:center}
   .trow-act .mini{padding:9px 12px;font-size:12.5px}
 }
+
+/* 로고: KTH → 김태훈 부장 */
+.brand-mark{letter-spacing:.06em;font-size:15px;font-weight:700;padding:8px 12px 7px;white-space:nowrap}
+@media (max-width:760px){.brand-mark{font-size:14px;padding:7px 11px 6px}}
