@@ -768,3 +768,6 @@ details.spec-box[open] summary::after{content:" −"}
 /* 로고: KTH → 김태훈 부장 */
 .brand-mark{letter-spacing:.06em;font-size:15px;font-weight:700;padding:8px 12px 7px;white-space:nowrap}
 @media (max-width:760px){.brand-mark{font-size:14px;padding:7px 11px 6px}}
+
+/* 리틀리 버튼: 모바일에서 한 줄 전체 */
+@media (max-width:760px){.hero-social .sns.lt{grid-column:1 / -1}}

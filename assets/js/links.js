@@ -6,5 +6,5 @@
 window.KTH_LINKS = {
   tel: '01091971740',
   kakao: 'https://open.kakao.com/o/gQWQKd0i',
-  litly: ''
+  litly: 'https://litt.ly/kth950'
 };
