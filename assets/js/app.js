@@ -78,9 +78,15 @@
   }
 
   /* ---------------- data helpers ---------------- */
-  var YEARS = ['MY27', 'MY26', 'MY25'];
-  var yearLabel = { MY27: 'MY27 (2027년형)', MY26: 'MY26 (2026년형)', MY25: 'MY25 (2025년형)' };
-  var yearShort = { MY27: 'MY27', MY26: 'MY26', MY25: 'MY25' };
+  // 신차는 직전 연식까지만 판매 → 데이터에 있는 연식 중 최신 2개만 표시
+  // (MY28 트림을 추가하면 MY26은 자동으로 사이트에서 빠짐)
+  var YEARS = (function () {
+    var ys = {};
+    FAM.forEach(function (f) { f.trims.forEach(function (t) { ys[t.y] = 1; }); });
+    return Object.keys(ys).sort().reverse().slice(0, 2);
+  })();
+  FAM.forEach(function (f) { f.trims = f.trims.filter(function (t) { return YEARS.indexOf(t.y) > -1; }); });
+  FAM = FAM.filter(function (f) { return f.trims.length; });
 
   function latestTrims(f) {
     for (var i = 0; i < YEARS.length; i++) {
