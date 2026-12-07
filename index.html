@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@300;400;600&display=swap" />
-<link rel="stylesheet" href="assets/css/style.css?v=20261207d" />
+<link rel="stylesheet" href="assets/css/style.css?v=20261207e" />
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -52,11 +52,20 @@
 <header class="site-head" id="siteHead">
   <div class="head-in">
     <button class="menu-btn" id="menuBtn" type="button" aria-label="전체 메뉴 열기" aria-expanded="false" aria-controls="siteMenu">
-      <span class="burger" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="burger" aria-hidden="true"><i></i><i></i></span>
       <em class="mb-txt">메뉴</em>
     </button>
     <a class="brand" href="#home" aria-label="메르세데스-벤츠 한성자동차 서초 · 처음으로">
       <svg class="mb-star" viewBox="0 0 100 100" aria-hidden="true">
+        <defs>
+          <linearGradient id="mbMetal" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#f7e9c8"/>
+            <stop offset=".38" stop-color="#cfa964"/>
+            <stop offset=".62" stop-color="#8a6c33"/>
+            <stop offset=".85" stop-color="#d8b878"/>
+            <stop offset="1" stop-color="#f3e3bd"/>
+          </linearGradient>
+        </defs>
         <circle cx="50" cy="50" r="45"/>
         <path d="M50 50V5"/>
         <path d="M50 50 11 72.5"/>
@@ -64,20 +73,15 @@
       </svg>
     </a>
     <div class="head-act">
-      <span class="head-live">메르세데스-벤츠 공식 딜러</span>
-      <a class="head-sns" href="https://www.instagram.com/benz_sch_kth/" target="_blank" rel="noopener" aria-label="인스타그램">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".9" fill="currentColor" stroke="none"/></svg>
+      <a class="head-ico" href="#lineup" aria-label="차종 검색" title="차종 검색">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
       </a>
-      <a class="head-sns" href="https://www.youtube.com/channel/UCoKdqiQ70M4n2aPrkfadJhA" target="_blank" rel="noopener" aria-label="유튜브">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10.5 9.2l5 2.8-5 2.8z" fill="currentColor" stroke="none"/></svg>
+      <a class="head-ico" href="#showroom" aria-label="전시장 안내" title="전시장 안내">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
       </a>
-      <a class="head-sns" href="#" target="_blank" rel="noopener" aria-label="리틀리" data-litly hidden>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1.2 1.2"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1.2-1.2"/></svg>
-      </a>
-      <a class="head-ico head-tel" href="tel:01091971740" aria-label="전화 010-9197-1740" title="전화 상담">
+      <a class="head-ico" href="tel:01091971740" aria-label="전화 010-9197-1740" title="전화 상담">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.5.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.4c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.5.1.4 0 .8-.3 1l-2.1 2.3z"/></svg>
       </a>
-      <button class="btn btn-gold head-note" type="button" data-open-note>상담노트 <span class="note-count" data-note-count>0</span></button>
     </div>
   </div>
 </header>
@@ -107,30 +111,37 @@
   </div>
 </div>
 
-<!-- 퀵 메뉴 (영상·히어로 아래) -->
-
 <main>
-<!-- ============ HERO ============ -->
+<!-- ============ HERO (풀블리드 영상) ============ -->
 <section class="hero" id="home">
-  <div class="hero-bg" aria-hidden="true"></div>
+  <video id="heroVideo" class="hero-video" width="1280" height="720" autoplay muted loop playsinline preload="metadata" poster="assets/hero-benz-drive-poster.jpg" aria-label="메르세데스-벤츠 S-클래스 야간 해안도로 주행 영상">
+    <source src="assets/hero-benz-drive.mp4" type="video/mp4" />
+  </video>
+  <div class="hero-shade" aria-hidden="true"></div>
 
-  <div class="hero-film">
-    <figure class="hf-in" id="heroFilm">
-      <video id="heroVideo" width="1280" height="720" autoplay muted loop playsinline preload="metadata" poster="assets/hero-benz-f1-poster.jpg" aria-label="메르세데스-AMG F1 머신 도심 주행 시네마틱 영상">
-        <source src="assets/hero-benz-f1.mp4" type="video/mp4" />
-      </video>
-      <div class="hf-ctl">
-        <button class="hf-btn" id="heroSnd" type="button" aria-pressed="false" aria-label="영상 소리 켜기" title="영상 소리 켜기">
-          <svg class="i-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.4h3.3L12 5.4v13.2l-4.7-4H4z"/><path d="M16.2 9.6l4.4 4.8M20.6 9.6l-4.4 4.8"/></svg>
-          <svg class="i-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.4h3.3L12 5.4v13.2l-4.7-4H4z"/><path d="M15.6 8.6a4.9 4.9 0 0 1 0 6.8M18.2 6a8.4 8.4 0 0 1 0 12"/></svg>
-        </button>
-        <button class="hf-btn" id="heroFs" type="button" aria-label="영상 전체 화면으로 보기" title="영상 전체 화면으로 보기">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H4v5M15 4h5v5M15 20h5v-5M9 20H4v-5"/></svg>
-        </button>
-      </div>
-    </figure>
+  <div class="hero-ctl">
+    <button class="hf-btn" id="heroSnd" type="button" aria-pressed="false" aria-label="영상 소리 켜기" title="영상 소리 켜기">
+      <svg class="i-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.4h3.3L12 5.4v13.2l-4.7-4H4z"/><path d="M16.2 9.6l4.4 4.8M20.6 9.6l-4.4 4.8"/></svg>
+      <svg class="i-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.4h3.3L12 5.4v13.2l-4.7-4H4z"/><path d="M15.6 8.6a4.9 4.9 0 0 1 0 6.8M18.2 6a8.4 8.4 0 0 1 0 12"/></svg>
+    </button>
+    <button class="hf-btn" id="heroFs" type="button" aria-label="영상 전체 화면으로 보기" title="영상 전체 화면으로 보기">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H4v5M15 4h5v5M15 20h5v-5M9 20H4v-5"/></svg>
+    </button>
   </div>
 
+  <div class="hero-overlay">
+    <p class="ho-sub">한성자동차 서초 전시장 · 김태훈 부장</p>
+    <p class="ho-title">메르세데스-벤츠</p>
+    <a class="ho-btn" href="#intro">자세히 보기</a>
+    <a class="ho-down" href="#intro" aria-label="아래로 이동">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+    </a>
+  </div>
+</section>
+
+<!-- ============ 소개 ============ -->
+<section class="intro" id="intro">
+  <div class="hero-bg" aria-hidden="true"></div>
   <div class="wrap hero-in">
     <div class="hero-figure">
       <picture>

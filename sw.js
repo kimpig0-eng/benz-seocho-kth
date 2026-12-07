@@ -1,5 +1,5 @@
 /* 한성자동차 서초 김태훈 부장 상담 페이지 — 홈 화면 실행/오프라인용 서비스워커 */
-const CACHE = 'kth-2026-12-07-3';
+const CACHE = 'kth-2026-12-07-4';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './assets/icon-192.png', './assets/favicon.svg'];
 
 self.addEventListener('install', (e) => {
