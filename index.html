@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@300;400;600&display=swap" />
-<link rel="stylesheet" href="assets/css/style.css?v=20261208e" />
+<link rel="stylesheet" href="assets/css/style.css?v=20261209a" />
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -125,9 +125,14 @@
 <main>
 <!-- ============ HERO (풀블리드 영상) ============ -->
 <section class="hero" id="home">
-  <video id="heroVideo" class="hero-video" width="1280" height="720" autoplay muted loop playsinline preload="metadata" poster="assets/hero-benz-e-poster.jpg" aria-label="최신형 메르세데스-벤츠 E-클래스 야간 도심 주행 영상">
-    <source src="assets/hero-benz-e.mp4" type="video/mp4" />
-  </video>
+  <div class="hero-yt">
+    <div class="yt-bg" aria-hidden="true"></div>
+    <iframe id="heroYt" class="yt-frame"
+      src="https://www.youtube.com/embed/mEkNNzdk1TM?autoplay=1&mute=1&loop=1&playlist=mEkNNzdk1TM&controls=0&playsinline=1&rel=0&modestbranding=1&enablejsapi=1&origin=https%3A%2F%2Fkimpig0-eng.github.io"
+      title="벤츠 G63 AI 광고 영상 · digitalARTstudioJIEUM"
+      allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+      allowfullscreen loading="eager" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+  </div>
   <div class="hero-shade" aria-hidden="true"></div>
 
   <div class="hero-ctl">
@@ -138,6 +143,9 @@
     <button class="hf-btn" id="heroFs" type="button" aria-label="영상 전체 화면으로 보기" title="영상 전체 화면으로 보기">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H4v5M15 4h5v5M15 20h5v-5M9 20H4v-5"/></svg>
     </button>
+    <a class="hf-btn" href="https://youtu.be/mEkNNzdk1TM" target="_blank" rel="noopener" aria-label="유튜브에서 보기" title="유튜브에서 보기">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10.5 9.2l5 2.8-5 2.8z"/></svg>
+    </a>
   </div>
 
   <div class="hero-overlay">
@@ -776,6 +784,6 @@
 
 <script src="assets/js/links.js?v=20261206q"></script>
 <script src="assets/js/data.js?v=20261206s"></script>
-<script src="assets/js/app.js?v=20261208d"></script>
+<script src="assets/js/app.js?v=20261209a"></script>
 </body>
 </html>

@@ -840,48 +840,34 @@
       });
     }
 
-    // hero film
-    var hf = $('#heroVideo');
-    if (hf) {
-      var tryPlay = function () { var p = hf.play(); if (p && p.catch) p.catch(function () { }); };
-      tryPlay();
-      document.addEventListener('pointerdown', function once() {
-        if (hf.paused) tryPlay();
-        document.removeEventListener('pointerdown', once);
-      });
-
+    // hero YouTube film
+    var yt = $('#heroYt');
+    if (yt) {
+      var ytMuted = true;
+      var ytCmd = function (func) {
+        try {
+          yt.contentWindow.postMessage(JSON.stringify({ event: 'command', func: func, args: [] }), '*');
+        } catch (e) { }
+      };
       var sndBtn = $('#heroSnd');
       if (sndBtn) {
         sndBtn.addEventListener('click', function () {
-          hf.muted = !hf.muted;
-          var on = !hf.muted;
-          sndBtn.setAttribute('aria-pressed', String(on));
-          sndBtn.setAttribute('aria-label', on ? '영상 소리 끄기' : '영상 소리 켜기');
-          sndBtn.setAttribute('title', on ? '영상 소리 끄기' : '영상 소리 켜기');
-          if (on) tryPlay();
+          ytMuted = !ytMuted;
+          ytCmd(ytMuted ? 'mute' : 'unMute');
+          sndBtn.setAttribute('aria-pressed', String(!ytMuted));
+          sndBtn.setAttribute('aria-label', ytMuted ? '영상 소리 켜기' : '영상 소리 끄기');
+          sndBtn.setAttribute('title', ytMuted ? '영상 소리 켜기' : '영상 소리 끄기');
         });
       }
-
       var fsBtn = $('#heroFs');
       if (fsBtn) {
         fsBtn.addEventListener('click', function () {
           if (document.fullscreenElement || document.webkitFullscreenElement) {
             (document.exitFullscreen || document.webkitExitFullscreen || function () { }).call(document);
-          } else if (hf.requestFullscreen) {
-            hf.requestFullscreen().catch(function () { });
-          } else if (hf.webkitEnterFullscreen) {
-            hf.webkitEnterFullscreen();
+          } else if (yt.requestFullscreen) {
+            yt.requestFullscreen().catch(function () { });
           }
         });
-      }
-
-      if ('IntersectionObserver' in window) {
-        new IntersectionObserver(function (entries) {
-          entries.forEach(function (en) {
-            if (en.isIntersecting) { if (hf.paused) tryPlay(); }
-            else if (!hf.paused) hf.pause();
-          });
-        }, { threshold: 0.05 }).observe(hf);
       }
     }
 
