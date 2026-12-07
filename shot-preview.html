@@ -17,7 +17,9 @@
 </div>
 <script>
   var p = new URLSearchParams(location.search).get('p');
-  if (p === 'desk') document.getElementById('f').src = './desk/';
+  var f = document.getElementById('f');
+  if (p === 'desk') f.src = './desk/?t=' + Date.now();
+  else f.src = './card/?t=' + Date.now();
 </script>
 </body>
 </html>
