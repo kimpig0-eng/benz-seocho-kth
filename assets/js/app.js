@@ -1343,7 +1343,8 @@
         return { f: f, best: best, low: low, loy: loy, jc: jc, ew: ew };
       }).sort(function (a, b) { return (b.best ? b.best.rate : -1) - (a.best ? a.best.rate : -1); });
       if (!rows.length) return '';
-      return '<div class="pb-group"><h3 class="pb-gh">' + g[1] + '</h3><ul class="pb-list">' + rows.map(function (r) {
+      var EN = { sedan: 'SEDAN', suv: 'SUV', ev: 'ELECTRIC', coupe: 'COUPÉ · CABRIOLET · AMG' };
+      return '<div class="pb-group pb-g-' + g[0] + '"><h3 class="pb-gh"><span class="pb-gh-t">' + g[1] + '<small>' + EN[g[0]] + '</small></span><span class="pb-gh-n">' + rows.length + '개 차종</span></h3><ul class="pb-list">' + rows.map(function (r) {
         var f = r.f;
         var disc = r.best
           ? (r.best.amt ? '<b class="pb-rate">' + eok(r.best.amt) + '</b>' : '<b class="pb-rate">최대 ' + Math.round(r.best.rate * 100) + '%</b>')
