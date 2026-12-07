@@ -239,6 +239,59 @@
   var curFamily = null;
   var curYear = null;
 
+  /* ---------------- feature sheets (메인 스크롤 밖 기능) ---------------- */
+  var featModal = $('#featModal');
+  var featStore = $('#featStore');
+  var featBody = $('#featBody');
+  var featCurrent = null;
+
+  function mountFeature(id, container) {
+    var sec = document.getElementById(id);
+    if (!sec || !container) return null;
+    if (featCurrent && featCurrent !== sec) unmountFeature();
+    sec.classList.add('in-modal');
+    container.appendChild(sec);
+    featCurrent = sec;
+    return sec;
+  }
+  function unmountFeature() {
+    if (!featCurrent) return;
+    featCurrent.classList.remove('in-modal');
+    if (featStore) featStore.appendChild(featCurrent);
+    featCurrent = null;
+  }
+  function prefillFeature(id, fam) {
+    if (!fam) return;
+    if (id === 'quote') {
+      var q = $('#qModel');
+      if (q) { q.value = fam.id; syncQuotePrice(); }
+    } else if (id === 'testdrive') {
+      var d = $('#dModel');
+      if (d) d.value = fam.id;
+      refreshPreviews();
+    } else if (id === 'tradein') {
+      var tn = $('#tNext');
+      if (tn && !tn.value) tn.value = fam.ko;
+      refreshPreviews();
+    }
+  }
+  function openFeature(id, fam) {
+    var sec = mountFeature(id, featBody);
+    if (!sec) return;
+    prefillFeature(id, fam);
+    if (featModal) featModal.hidden = false;
+    document.body.classList.add('lock');
+    var panel = featModal ? featModal.querySelector('.modal-panel') : null;
+    if (panel) panel.scrollTop = 0;
+    var x = featModal ? featModal.querySelector('.modal-x') : null;
+    if (x) x.focus();
+  }
+  function closeFeature() {
+    if (featModal) featModal.hidden = true;
+    unmountFeature();
+    if (!document.querySelector('.modal:not([hidden])')) document.body.classList.remove('lock');
+  }
+
   function openModel(id) {
     var f = findFamily(id);
     if (!f || !modal) return;
@@ -254,6 +307,7 @@
   function closeModel() {
     if (!modal) return;
     modal.hidden = true;
+    unmountFeature();
     document.body.classList.remove('lock');
     if (lastFocus && lastFocus.focus) lastFocus.focus();
   }
@@ -342,7 +396,7 @@
       (MONTHLY.month ? ' · 이달 조건 ' + esc(MONTHLY.month) + ' 기준' : '');
     var hasPromo = trims.some(function (t) { return t.d; });
 
-    body.innerHTML =
+    var mmContent =
       '<div class="mm-hero">' + carImg(f, 'mm-pic') + '</div>' +
       '<div class="mm-title"><h2 id="modalTitle">' + esc(f.name) + '</h2>' +
       '<p>' + esc(f.ko) + ' · ' + esc(f.tag) + '</p></div>' +
@@ -360,6 +414,33 @@
       '<button class="btn btn-line" type="button" data-mm-note>상담노트에 담기</button>' +
       '</div>' +
       '<p class="fine">할인·금융·트레이드인 조건은 달마다 달라 표시하지 않았습니다. 1:1 상담에서 그날 기준으로 바로 안내드립니다.</p>';
+
+    var tabs = [['spec', '트림·가격'], ['quote', '견적·금융'], ['testdrive', '시승 신청'], ['tradein', '대차 상담']]
+      .map(function (t) {
+        return '<button type="button" class="' + (t[0] === 'spec' ? 'on' : '') + '" data-mmtab="' + t[0] + '">' + t[1] + '</button>';
+      }).join('');
+    body.innerHTML = '<div class="mm-tabs" role="tablist">' + tabs + '</div>' +
+      '<div class="mm-pane" id="mmPane">' + mmContent + '</div>' +
+      '<div class="mm-feat" id="mmFeat" hidden></div>';
+  }
+
+  function setModelTab(tab) {
+    var pane = $('#mmPane'), feat = $('#mmFeat');
+    if (!pane || !feat) return;
+    $$('[data-mmtab]').forEach(function (b) { b.classList.toggle('on', b.dataset.mmtab === tab); });
+    if (tab === 'spec') {
+      unmountFeature();
+      feat.hidden = true;
+      feat.innerHTML = '';
+      pane.hidden = false;
+      return;
+    }
+    pane.hidden = true;
+    feat.hidden = false;
+    mountFeature(tab, feat);
+    prefillFeature(tab, curFamily);
+    var panel = modal ? modal.querySelector('.modal-panel') : null;
+    if (panel) panel.scrollTop = 0;
   }
 
   /* ---------------- quote calculator ---------------- */
@@ -755,6 +836,8 @@
     if (modal) {
       modal.addEventListener('click', function (e) {
         if (e.target.closest('[data-close-modal]')) closeModel();
+        var mt = e.target.closest('[data-mmtab]');
+        if (mt) { setModelTab(mt.dataset.mmtab); return; }
         var yb = e.target.closest('[data-year]');
         if (yb) { curYear = yb.dataset.year; renderModelModal(); }
         var add = e.target.closest('[data-add-trim]');
@@ -782,8 +865,7 @@
             }
             renderCalc();
             refreshPreviews();
-            var qsec2 = $('#quote');
-            if (qsec2) setTimeout(function () { qsec2.scrollIntoView({ behavior: 'smooth' }); }, 30);
+            openFeature('quote');
             toast(tr3.label + ' 견적을 준비했어요. 연락처만 남겨 주세요.');
           }
           return;
@@ -796,19 +878,16 @@
           }
         }
         if (e.target.closest('[data-mm-drive]')) {
+          var famD = curFamily;
           closeModel();
-          var dsel = $('#dModel');
-          if (dsel && curFamily) dsel.value = curFamily.id;
-          var dsec = $('#testdrive');
-          if (dsec) dsec.scrollIntoView({ behavior: 'smooth' });
-          refreshPreviews();
+          openFeature('testdrive', famD);
+          return;
         }
         if (e.target.closest('[data-mm-quote]')) {
+          var famQ = curFamily;
           closeModel();
-          var qsel = $('#qModel');
-          if (qsel && curFamily) { qsel.value = curFamily.id; syncQuotePrice(); }
-          var qsec = $('#quote');
-          if (qsec) qsec.scrollIntoView({ behavior: 'smooth' });
+          openFeature('quote', famQ);
+          return;
         }
         if (e.target.closest('[data-mm-note]')) {
           var fam = curFamily;
@@ -822,9 +901,29 @@
       });
       document.addEventListener('keydown', function (e) {
         if (e.key === 'Escape' && !modal.hidden) closeModel();
+        if (e.key === 'Escape' && featModal && !featModal.hidden) closeFeature();
         if (e.key === 'Escape' && noteModal && !noteModal.hidden) closeNote();
       });
     }
+
+    // feature sheet
+    if (featModal) {
+      featModal.addEventListener('click', function (e) {
+        if (e.target.closest('[data-close-feat]')) closeFeature();
+      });
+    }
+
+    // #quote #tradein … 로 향하는 링크는 페이지 이동 대신 모달로 연다
+    var FEATURE_IDS = ['quote', 'tradein', 'testdrive', 'stock', 'service', 'delivery'];
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest('a[href^="#"]');
+      if (!a) return;
+      var id = (a.getAttribute('href') || '').slice(1);
+      if (FEATURE_IDS.indexOf(id) < 0) return;
+      e.preventDefault();
+      if (modal && !modal.hidden) closeModel();
+      openFeature(id);
+    });
 
     // payment tabs
     $$('.pay').forEach(function (p) {

@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@300;400;600&display=swap" />
-<link rel="stylesheet" href="assets/css/style.css?v=20261207g" />
+<link rel="stylesheet" href="assets/css/style.css?v=20261207h" />
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -95,12 +95,12 @@
   <div class="sm-in">
     <ul class="sm-list">
       <li><a href="#lineup">전체 모델<span>LINE-UP</span></a></li>
-      <li><a href="#quote">견적 · 금융<span>QUOTE</span></a></li>
-      <li><a href="#tradein">중고차 대차<span>TRADE-IN</span></a></li>
-      <li><a href="#testdrive">시승 신청<span>TEST DRIVE</span></a></li>
-      <li><a href="#stock">재고 · 입고 알림<span>STOCK</span></a></li>
-      <li><a href="#service">서비스 · AS<span>SERVICE</span></a></li>
-      <li><a href="#delivery">출고 3단계 케어<span>DELIVERY</span></a></li>
+      <li><a href="#quote" data-feature="quote">견적 · 금융<span>QUOTE</span></a></li>
+      <li><a href="#tradein" data-feature="tradein">중고차 대차<span>TRADE-IN</span></a></li>
+      <li><a href="#testdrive" data-feature="testdrive">시승 신청<span>TEST DRIVE</span></a></li>
+      <li><a href="#stock" data-feature="stock">재고 · 입고 알림<span>STOCK</span></a></li>
+      <li><a href="#service" data-feature="service">서비스 · AS<span>SERVICE</span></a></li>
+      <li><a href="#delivery" data-feature="delivery">출고 3단계 케어<span>DELIVERY</span></a></li>
       <li><a href="#showroom">전시장 안내<span>SHOWROOM</span></a></li>
       <li><button type="button" data-open-note>고객 상담노트<span>NOTE</span></button></li>
       <li><a href="./card/">디지털 명함<span>CARD</span></a></li>
@@ -207,19 +207,7 @@
   </div>
 </section>
 
-<!-- 퀵 메뉴 (영상·히어로 아래) -->
-<nav class="quick-nav" aria-label="빠른 메뉴">
-  <div class="qn-in">
-    <a href="#lineup" class="qn">전체 모델</a>
-    <a href="#quote" class="qn">견적·금융</a>
-    <a href="#tradein" class="qn">대차 시세</a>
-    <a href="#testdrive" class="qn">시승</a>
-    <a href="#stock" class="qn">재고알림</a>
-    <a href="#service" class="qn">서비스</a>
-    <a href="#delivery" class="qn">출고 케어</a>
-    <a href="#showroom" class="qn">전시장</a>
-  </div>
-</nav>
+
 
 <!-- ============ 원스톱 케어 ============ -->
 <section class="sec sec-alt" id="lineup">
@@ -260,44 +248,42 @@
   </div>
 </section>
 
-<!-- ============ 견적 · 금융 ============ -->
-<section class="sec sec-care" id="care">
+<!-- ============ 전시장 ============ -->
+<section class="sec" id="showroom">
   <div class="wrap">
-    <div class="sec-head2 bare">
+    <div class="sec-head2">
       <div class="sec-h-group">
-        <h2 class="sec-h">한 사람이 끝까지 맡는 4단계</h2>
-        <p class="sec-sub">시승 → 견적 → 검수·용품 → 사후관리. 단계마다 필요한 것을 먼저 알려 드립니다.</p>
+        <h2 class="sec-h">한성자동차 서초 전시장</h2>
+        <p class="sec-sub">서울 서초구 반포대로 52 · 예술의전당 인근. 방문 전에 문자 주시면 시승차를 준비해 둡니다.</p>
       </div>
     </div>
-    <ol class="steps">
-      <li class="step">
-        <span class="step-no">01</span>
-        <h3>시승 예약</h3>
-        <p>관심 차종과 시간만 알려 주시면 일정을 잡아 드립니다. 비교 차종이 있으면 두 대를 이어서 준비합니다.</p>
-        <a class="step-link" href="#testdrive">시승 신청 →</a>
-      </li>
-      <li class="step">
-        <span class="step-no">02</span>
-        <h3>현금·금융 비교 견적</h3>
-        <p>공식 가격표 기준 차량가에 취득세·등록 비용을 더한 총액을 먼저 보여 드리고, 네 가지 방식을 같은 조건으로 비교합니다.</p>
-        <a class="step-link" href="#quote">견적 상담 →</a>
-      </li>
-      <li class="step">
-        <span class="step-no">03</span>
-        <h3>신차검수 · 용품</h3>
-        <p>출고 전 검수 항목을 함께 확인하고, 썬팅·블랙박스·PPF를 출고일에 맞춰 준비합니다.</p>
-        <a class="step-link" href="#delivery">출고 절차 →</a>
-      </li>
-      <li class="step">
-        <span class="step-no">04</span>
-        <h3>출고 후 사후관리</h3>
-        <p>기능 세팅과 Mercedes me 연동, 정기점검·보증 만료 시점까지 챙기고 서비스센터 예약을 연결합니다.</p>
-        <a class="step-link" href="#service">서비스 안내 →</a>
-      </li>
-    </ol>
+    <div class="two-col showroom">
+      <div>
+        <p class="addr">서울 서초구 반포대로 52 <span>(서초동, 서초한성모터타워)</span></p>
+        <dl class="info">
+          <div><dt>전시장 대표</dt><dd><a href="tel:025505000">02-550-5000</a></dd></div>
+          <div><dt>담당</dt><dd>김태훈 부장 · <a href="tel:01091971740">010-9197-1740</a></dd></div>
+          <div><dt>영업시간</dt><dd>평일 09:00–19:00<br />토·일·공휴일 10:00–19:00</dd></div>
+          <div><dt>오시는 길</dt><dd>지하철 3호선 남부터미널역 · 예술의전당 인근</dd></div>
+        </dl>
+        <div class="btn-row">
+          <a class="btn btn-gold" href="https://map.naver.com/p/search/%ED%95%9C%EC%84%B1%EC%9E%90%EB%8F%99%EC%B0%A8%20%EC%84%9C%EC%B4%88%20%EC%A0%84%EC%8B%9C%EC%9E%A5" target="_blank" rel="noopener">네이버지도로 보기</a>
+          <a class="btn btn-line" href="https://map.kakao.com/link/search/%ED%95%9C%EC%84%B1%EC%9E%90%EB%8F%99%EC%B0%A8%20%EC%84%9C%EC%B4%88%EC%A0%84%EC%8B%9C%EC%9E%A5" target="_blank" rel="noopener">카카오맵</a>
+          <a class="btn btn-line" href="#testdrive">시승 신청</a>
+        </div>
+      </div>
+      <div class="map-box">
+        <div class="map-ph" role="img" aria-label="서초 전시장 위치 안내">
+          <span>SEOCHO · 반포대로 52</span>
+          <b>한성자동차 서초 전시장</b>
+          <em>지도에서 길찾기를 눌러 주세요</em>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 
+<div id="featStore" hidden>
 <!-- ============ 차종 허브 ============ -->
 <section class="sec" id="quote">
   <div class="wrap">
@@ -696,41 +682,8 @@
   </div>
 </section>
 
-<!-- ============ 전시장 ============ -->
-<section class="sec" id="showroom">
-  <div class="wrap">
-    <div class="sec-head2">
-      <span class="sec-num">8</span>
-      <div class="sec-h-group">
-        <h2 class="sec-h">한성자동차 서초 전시장</h2>
-        <p class="sec-sub">서울 서초구 반포대로 52 · 예술의전당 인근. 방문 전에 문자 주시면 시승차를 준비해 둡니다.</p>
-      </div>
-    </div>
-    <div class="two-col showroom">
-      <div>
-        <p class="addr">서울 서초구 반포대로 52 <span>(서초동, 서초한성모터타워)</span></p>
-        <dl class="info">
-          <div><dt>전시장 대표</dt><dd><a href="tel:025505000">02-550-5000</a></dd></div>
-          <div><dt>담당</dt><dd>김태훈 부장 · <a href="tel:01091971740">010-9197-1740</a></dd></div>
-          <div><dt>영업시간</dt><dd>평일 09:00–19:00<br />토·일·공휴일 10:00–19:00</dd></div>
-          <div><dt>오시는 길</dt><dd>지하철 3호선 남부터미널역 · 예술의전당 인근</dd></div>
-        </dl>
-        <div class="btn-row">
-          <a class="btn btn-gold" href="https://map.naver.com/p/search/%ED%95%9C%EC%84%B1%EC%9E%90%EB%8F%99%EC%B0%A8%20%EC%84%9C%EC%B4%88%20%EC%A0%84%EC%8B%9C%EC%9E%A5" target="_blank" rel="noopener">네이버지도로 보기</a>
-          <a class="btn btn-line" href="https://map.kakao.com/link/search/%ED%95%9C%EC%84%B1%EC%9E%90%EB%8F%99%EC%B0%A8%20%EC%84%9C%EC%B4%88%EC%A0%84%EC%8B%9C%EC%9E%A5" target="_blank" rel="noopener">카카오맵</a>
-          <a class="btn btn-line" href="#testdrive">시승 신청</a>
-        </div>
-      </div>
-      <div class="map-box">
-        <div class="map-ph" role="img" aria-label="서초 전시장 위치 안내">
-          <span>SEOCHO · 반포대로 52</span>
-          <b>한성자동차 서초 전시장</b>
-          <em>지도에서 길찾기를 눌러 주세요</em>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
+
+</div>
 </main>
 
 <footer class="site-foot">
@@ -773,6 +726,14 @@
 </div>
 
 <!-- 차종 상세 모달 -->
+<div class="modal feat-modal" id="featModal" hidden>
+  <div class="modal-back" data-close-feat></div>
+  <div class="modal-panel" role="dialog" aria-modal="true">
+    <button class="modal-x" type="button" aria-label="닫기" data-close-feat>×</button>
+    <div class="modal-body" id="featBody"></div>
+  </div>
+</div>
+
 <div class="modal" id="modelModal" hidden>
   <div class="modal-back" data-close-modal></div>
   <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
@@ -807,6 +768,6 @@
 
 <script src="assets/js/links.js?v=20261206q"></script>
 <script src="assets/js/data.js?v=20261206s"></script>
-<script src="assets/js/app.js?v=20261207a"></script>
+<script src="assets/js/app.js?v=20261207h"></script>
 </body>
 </html>
