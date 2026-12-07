@@ -764,6 +764,19 @@ textarea.input{resize:vertical;line-height:1.6}
 .trow-price.is-cash small{color:#7a5a17;font-weight:600}
 .trow-p35{font-size:11px;color:var(--muted);margin-top:2px!important}
 .trow-act{display:flex;gap:5px;justify-content:flex-end;margin-top:8px!important}
+.trow-l{min-width:0}
+.trow-mbm{display:inline-flex;align-items:baseline;gap:6px;margin-top:6px!important;padding:3px 8px;border-radius:7px;background:var(--gold-tint);font-size:12.5px;font-weight:700;color:#7a5a17;font-variant-numeric:tabular-nums;white-space:nowrap}
+.trow-mbm small{font-size:10px;font-weight:600;color:#8c6f37}
+.trow-mbm em{font-style:normal;font-size:10.5px;font-weight:400;color:#8c6f37}
+.trow-opt{font-size:10.8px;color:var(--muted);margin-top:3px!important}
+.trow-won{font-size:10.5px;color:var(--muted-2);margin-top:4px!important;font-variant-numeric:tabular-nums}
+
+/* lineup card — 트림별 정확 가격 */
+.mcard-trims{grid-column:1 / -1;display:flex;flex-direction:column;gap:4px;margin-top:6px;padding-top:8px;border-top:1px dashed var(--line)}
+.mt-row{display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-size:11.5px;color:var(--ink-2);min-width:0}
+.mt-row b{font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mt-row i{font-style:normal;font-weight:700;color:var(--ink);white-space:nowrap;font-variant-numeric:tabular-nums}
+.mcard-more{grid-column:1 / -1;margin-top:2px;font-size:11.5px;font-weight:600;color:var(--gold-deep)}
 .mini.mini-on{background:var(--ink);color:#fff;border-color:var(--ink)}
 .mm-alert{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 18px;padding:14px 18px;border-radius:14px;background:var(--bg-2);border:1px solid var(--line);color:var(--ink)}
 .mm-alert b{display:block;font-size:14px;text-decoration:underline;text-underline-offset:3px}
@@ -791,6 +804,8 @@ details.spec-box[open] summary::after{content:" −"}
   .mcard-name{font-size:19px}
   .mcard-sub{font-size:11.5px}
   .mcard-from{font-size:13px}
+  .mt-row{font-size:10.8px}
+  .mcard-more{font-size:10.8px}
   .mcard-img .tagx{left:8px;top:8px;font-size:9px}
   .mcard-img .tagx + .tagx{top:32px}
   #modalBody .mm-hero{order:0}
@@ -842,6 +857,7 @@ details.spec-box[open] summary::after{content:" −"}
   .mm-years .ybtn{padding:6px 11px;font-size:11.5px}
   .trow{flex-direction:column;align-items:stretch;gap:10px}
   .trow-r{display:grid;grid-template-columns:1fr auto;align-items:end;text-align:left;gap:2px 10px}
+  .trow-mbm{grid-column:1 / -1;justify-self:start}
   .trow-price{grid-column:1;font-size:18px}
   .trow-price small{display:inline;margin:0 6px 0 0}
   .trow-p35{grid-column:1;margin:0!important}

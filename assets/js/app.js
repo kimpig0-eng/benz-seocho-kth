@@ -208,36 +208,55 @@
     if (!grid) return;
     var list = FAM.filter(familyMatches);
     grid.innerHTML = list.map(function (f) {
-      var minP = f.trims.reduce(function (a, t) { return t.p && (!a || t.p < a) ? t.p : a; }, 0);
-      var ep = minP ? { price: minP } : null;
+      var promo = f.trims.map(function (t) {
+        var pr = bestPromo(t);
+        return pr ? { t: t, pr: pr } : null;
+      }).filter(Boolean).sort(function (a, b) { return a.pr.fp - b.pr.fp; });
+      var low = promo.length ? promo[0] : null;
+      var maxRate = familyMaxRate(f);
+
       var badge = '';
       if (f.cats.indexOf('maybach') > -1) badge = '<span class="tagx">MAYBACH</span>';
       else if (f.trims.every(function (t) { return /^Mercedes-AMG/.test(t.n); })) badge = '<span class="tagx amg">AMG</span>';
+      if (maxRate) badge += '<span class="tagx promo">12월 최대 -' + Math.round(maxRate * 100) + '%</span>';
+
       var inStock = f.trims.filter(function (t) { return t.s === 'in'; }).length;
       var meta = ['트림 ' + f.trims.length + '개'];
       if (inStock) meta.push('<b class="ok">재고 ' + inStock + '</b>');
-      var maxD = f.trims.reduce(function (a, t) { return Math.max(a, t.d || 0); }, 0);
-      if (maxD) badge += '<span class="tagx promo">이달 최대 ' + maxD + '%</span>';
-      return '<button class="mcard" type="button" data-fam="' + f.id + '" aria-label="' + esc(f.ko) + ' 가격·재고 보기">' +
+
+      var rows = promo.slice(0, 3).map(function (x) {
+        var name = x.t.n.replace('Mercedes-AMG ', 'AMG ').replace('Mercedes-Maybach ', 'Maybach ');
+        return '<span class="mt-row"><b>' + esc(name) + '</b><i>' + man(x.pr.fp) + '</i></span>';
+      }).join('');
+
+      return '<button class="mcard" type="button" data-fam="' + f.id + '" aria-label="' + esc(f.ko) + ' 트림·가격 보기">' +
         '<span class="mcard-img">' + carImg(f, 'mcard-pic') + badge + '</span>' +
         '<span class="mcard-info">' +
         '<span class="mcard-name">' + esc(f.name) + '</span>' +
         '<span class="mcard-sub">' + meta.join(' · ') + '</span>' +
-        (ep ? '<span class="mcard-from"><small>정가</small>' + eok(ep.price) + '<small>부터</small></span>' : '') +
+        (low
+          ? '<span class="mcard-from"><small>12월 최저</small>' + eok(low.pr.fp) + '</span>' +
+            '<span class="mcard-trims">' + rows + '</span>' +
+            '<span class="mcard-more">전체 ' + f.trims.length + '개 트림 보기 →</span>'
+          : '<span class="mcard-from"><small>권장가</small>' + eok(f.trims[0].p) + '</span>' +
+            '<span class="mcard-more">트림·가격 보기 →</span>') +
         '</span></button>';
     }).join('');
     $('#gridEmpty').hidden = list.length > 0;
     $$('.tab').forEach(function (t) { t.classList.toggle('is-dim', !!state.q); });
 
+    var famN = FAM.length, trimN = FAM.reduce(function (a, f) { return a + f.trims.length; }, 0);
+    $$('[data-fam-count]').forEach(function (el) { el.textContent = famN; });
+    $$('[data-trim-count]').forEach(function (el) { el.textContent = trimN; });
     var stat = $('#lineupStat');
-    if (stat) stat.textContent = '차종 ' + FAM.length + '종 · 트림 ' + FAM.reduce(function (a, f) { return a + f.trims.length; }, 0) + '개 정리';
+    if (stat) stat.textContent = '차종 ' + famN + '종 · 트림 ' + trimN + '개 · 12월 프로모션 가격 반영';
   }
 
   /* ---------------- model modal ---------------- */
   var modal = $('#modelModal');
   var lastFocus = null;
   var curFamily = null;
-  var curYear = null;
+  var curBasis = null;
 
   /* ---------------- feature sheets (메인 스크롤 밖 기능) ---------------- */
   var featModal = $('#featModal');
@@ -296,7 +315,7 @@
     var f = findFamily(id);
     if (!f || !modal) return;
     curFamily = f;
-    curYear = 'ALL';
+    curBasis = '';
     lastFocus = document.activeElement;
     renderModelModal();
     modal.hidden = false;
@@ -339,49 +358,106 @@
       }).join('') + '</div></div>';
   }
 
+  var BASES = [
+    { k: '35', label: 'MY26 · 개별소비세 3.5%', short: 'MY26 3.5%' },
+    { k: '5', label: 'MY26 · 개별소비세 5%', short: 'MY26 5%' },
+    { k: '27', label: 'MY27', short: 'MY27' }
+  ];
+  function promoOf(t, b) { return (t.pr && t.pr[b]) || null; }
+  function basisLabel(k) {
+    for (var i = 0; i < BASES.length; i++) if (BASES[i].k === k) return BASES[i].label;
+    return '';
+  }
+  function famBases(f) {
+    return BASES.filter(function (b) {
+      return f.trims.some(function (t) { return promoOf(t, b.k); });
+    });
+  }
+  function won(n) {
+    if (n == null || isNaN(n)) return '-';
+    return Math.round(n).toLocaleString('ko-KR') + '원';
+  }
+  function bestPromo(t) {
+    var best = null;
+    ['35', '5', '27'].forEach(function (b) {
+      var pr = promoOf(t, b);
+      if (pr && (!best || pr.fp < best.fp)) best = pr;
+    });
+    return best;
+  }
+  function familyLowest(f) {
+    var best = null;
+    f.trims.forEach(function (t) {
+      var pr = bestPromo(t);
+      if (pr && (!best || pr.fp < best.fp)) best = pr;
+    });
+    return best;
+  }
+  function familyMaxRate(f) {
+    var r = 0;
+    f.trims.forEach(function (t) {
+      ['35', '5', '27'].forEach(function (b) {
+        var pr = promoOf(t, b);
+        if (pr && pr.rt > r) r = pr.rt;
+      });
+    });
+    return r;
+  }
+
   function renderModelModal() {
     var f = curFamily;
     var body = $('#modalBody');
     if (!f || !body) return;
-    var years = YEARS.filter(function (y) { return f.trims.some(function (t) { return t.y === y; }); });
-    var trims = f.trims.filter(function (t) { return curYear === 'ALL' || t.y === curYear; });
-    var showYears = curYear === 'ALL' ? years : [curYear];
-
-    var yearHtml = years.length > 1 ? ['ALL'].concat(years).map(function (y) {
-      var c = y === 'ALL' ? f.trims.length : f.trims.filter(function (t) { return t.y === y; }).length;
-      return '<button class="ybtn' + (y === curYear ? ' is-on' : '') + '" type="button" data-year="' + y + '">' +
-        (y === 'ALL' ? '전체' : yearKo(y)) + ' <span>' + c + '</span></button>';
+    var bases = famBases(f);
+    if (!curBasis || !bases.some(function (b) { return b.k === curBasis; })) {
+      curBasis = bases.length ? bases[0].k : '';
+    }
+    var basisHtml = bases.length > 1 ? bases.map(function (b) {
+      var c = f.trims.filter(function (t) { return promoOf(t, b.k); }).length;
+      return '<button class="ybtn' + (b.k === curBasis ? ' is-on' : '') + '" type="button" data-basis="' + b.k + '">' +
+        b.label + ' <span>' + c + '</span></button>';
     }).join('') : '';
 
+    var trims = f.trims.filter(function (t) { return curBasis ? promoOf(t, curBasis) : true; })
+      .sort(function (a, b) {
+        var pa = curBasis ? promoOf(a, curBasis).fp : a.p, pb = curBasis ? promoOf(b, curBasis).fp : b.p;
+        return (pa || 0) - (pb || 0);
+      });
+
     function rowHtml(t) {
+      var pr = curBasis ? promoOf(t, curBasis) : null;
       var label = t.n.replace('Mercedes-AMG ', 'AMG ').replace('Mercedes-Maybach ', 'Maybach ');
       var st = STOCK[t.s] || { t: '재고 문의', c: 'st-ask' };
       var extra = [fuelOf(t.n)];
       if (/4MATIC/.test(t.n)) extra.push('4MATIC');
+      var priceMain = pr ? pr.fp : t.p;
+      var right = '<p class="trow-price is-cash"><small>' + (pr ? '12월 최종 차량가' : '권장 소비자가') + '</small>' + eok(priceMain) + '</p>';
+      if (pr) {
+        right += '<p class="trow-p35"><s>' + eok(pr.pr) + '</s>' + (pr.rt ? ' · ' + Math.round(pr.rt * 100) + '% 할인 (-' + eok(pr.dc) + ')' : ' · 할인 없음') + '</p>';
+        if (pr.opt) right += '<p class="trow-opt">옵션 추가금액 +' + eok(pr.opt) + ' 포함</p>';
+        if (pr.mp != null) right += '<p class="trow-mbm"><small>MBM 추가할인</small>' + eok(pr.mp) + (pr.mr ? ' <em>-' + Math.round(pr.mr * 100) + '% (' + eok(pr.md) + ')</em>' : '') + '</p>';
+        right += '<p class="trow-won">' + won(priceMain) + (pr.mp != null ? ' · MBM ' + won(pr.mp) : '') + '</p>';
+      } else {
+        right += '<p class="trow-won">' + won(t.p) + '</p>';
+      }
+      right += '<p class="trow-act">' +
+        '<button class="mini mini-on" type="button" data-trim-quote="' + esc(t.nst) + '" data-basis="' + (curBasis || '35') + '">견적 받기</button>' +
+        '<button class="mini" type="button" data-trim-sms="' + esc(t.nst) + '">문자 문의</button>' +
+        '</p>';
       return '<li class="trow">' +
         '<div class="trow-l">' +
         '<p class="trow-name">' + esc(label) + '</p>' +
-        '<p class="trow-badges"><span class="bdg ' + st.c + '">' + yearKo(t.y) + ' · ' + st.t + '</span>' +
-        (t.d ? '<span class="bdg bdg-promo">이달 ' + t.d + '%</span>' : '') +
-        '<span class="bdg bdg-plain">' + esc(extra.join(' · ')) + '</span></p>' +
+        '<p class="trow-badges"><span class="bdg bdg-plain">' + yearKo(t.y) + '</span>' +
+        (pr && pr.rt ? '<span class="bdg bdg-promo">' + Math.round(pr.rt * 100) + '% 할인</span>' : '<span class="bdg bdg-plain">프로모션표 외</span>') +
+        '<span class="bdg bdg-plain">' + esc(extra.join(' · ')) + '</span>' +
+        '<span class="bdg ' + st.c + '">' + st.t + '</span>' +
+        '</p>' +
         '</div>' +
-        '<div class="trow-r">' +
-        (t.d
-          ? '<p class="trow-price is-cash"><small>현금가</small>' + eok(cashOf(t)) + '</p><p class="trow-p35"><s>정가 ' + eok(t.p) + '</s></p>'
-          : '<p class="trow-price"><small>정가</small>' + eok(t.p) + '</p>' +
-            (t.p35 ? '<p class="trow-p35">개소세 3.5% 기준 ' + eok(t.p35) + '</p>' : '')) +
-        '<p class="trow-act">' +
-        '<button class="mini mini-on" type="button" data-trim-quote="' + esc(t.nst) + '">견적 받기</button>' +
-        '<button class="mini" type="button" data-trim-sms="' + esc(t.nst) + '">문자 문의</button>' +
-        '</p></div></li>';
+        '<div class="trow-r">' + right + '</div></li>';
     }
-    var listHtml = showYears.map(function (y) {
-      var ts = trims.filter(function (t) { return t.y === y; })
-        .sort(function (a, b) { return (a.p || 0) - (b.p || 0); });
-      if (!ts.length) return '';
-      return '<h4 class="ygroup">' + yearKo(y) + ' <span>' + ts.length + '개</span></h4>' +
-        '<ul class="trim-list">' + ts.map(rowHtml).join('') + '</ul>';
-    }).join('');
+    var listHtml = trims.length
+      ? '<ul class="trim-list">' + trims.map(rowHtml).join('') + '</ul>'
+      : '<p class="mm-note">이 차종은 12월 프로모션 가격표에 없습니다. 1:1 상담으로 정확한 조건을 안내드립니다.</p>';
 
     var specHtml = '';
     if (f.spec) {
@@ -392,18 +468,17 @@
         '</dl><p class="spec-src">출처: ' + esc(f.spec.src) + ' · 트림·옵션·연식에 따라 달라질 수 있습니다.</p></details>';
     }
 
-    var asOf = (MONTHLY.stockAsOf ? ' · 재고 ' + esc(MONTHLY.stockAsOf) + ' 기준' : '') +
-      (MONTHLY.month ? ' · 이달 조건 ' + esc(MONTHLY.month) + ' 기준' : '');
-    var hasPromo = trims.some(function (t) { return t.d; });
+    var asOf = (MONTHLY.stockAsOf ? ' · 재고 ' + esc(MONTHLY.stockAsOf) + ' 기준' : '');
+    var hasMbm = trims.some(function (t) { var pr = promoOf(t, curBasis); return pr && pr.mp != null; });
 
     var mmContent =
       '<div class="mm-hero">' + carImg(f, 'mm-pic') + '</div>' +
       '<div class="mm-title"><h2 id="modalTitle">' + esc(f.name) + '</h2>' +
       '<p>' + esc(f.ko) + ' · ' + esc(f.tag) + '</p></div>' +
-      (yearHtml ? '<div class="mm-years">' + yearHtml + '</div>' : '') +
-      '<p class="mm-note">최신 연식부터 · 값 낮은 순 · 정가 = 권장 소비자가격(부가세 포함)' + asOf + '</p>' +
+      (basisHtml ? '<div class="mm-years">' + basisHtml + '</div>' : '') +
+      '<p class="mm-note">메르세데스-벤츠 2026년 12월 프로모션 가격표 기준 · 부가세 포함 · 값 낮은 순' + asOf + '</p>' +
       '<div class="trim-groups">' + listHtml +
-      (hasPromo ? '<p class="mm-promo-note">현금가 = 정가에서 이달 기본 할인을 뺀 금액 · 옵션·등록비용 별도 · 개인별 추가 혜택은 상담으로 확인해 드립니다.</p>' : '') +
+      (hasMbm ? '<p class="mm-promo-note">MBM = 메르세데스-벤츠 파이낸셜(Mercedes-Benz Financial) 할인 적용가. 기본 할인과 중복 적용 여부는 상담으로 확인해 드립니다.</p>' : '') +
       '</div>' +
       '<a class="mm-alert" href="#stock" data-close-modal><span><b>찾는 트림이 없으신가요?</b><small>원하는 조건을 남겨 주시면 입고될 때 문자로 바로 알려 드려요</small></span><i aria-hidden="true">›</i></a>' +
       catalogHtml(f) +
@@ -413,7 +488,7 @@
       '<button class="btn btn-line" type="button" data-mm-quote>견적 받아보기</button>' +
       '<button class="btn btn-line" type="button" data-mm-note>상담노트에 담기</button>' +
       '</div>' +
-      '<p class="fine">할인·금융·트레이드인 조건은 달마다 달라 표시하지 않았습니다. 1:1 상담에서 그날 기준으로 바로 안내드립니다.</p>';
+      '<p class="fine">표시 금액은 12월 프로모션 가격표(권장 소비자가·옵션 추가금액·기본 할인·MBM 할인) 기준이며, 등록비용·보험료는 별도입니다.</p>';
 
     var tabs = [['spec', '트림·가격'], ['quote', '견적·금융'], ['testdrive', '시승 신청'], ['tradein', '대차 상담']]
       .map(function (t) {
@@ -673,9 +748,20 @@
   /* ---------------- populate selects ---------------- */
   function fillSelects() {
     var opts = FAM.map(function (f) {
-      var ep = entryPrice(f);
-      return '<option value="' + f.id + '" data-price="' + (ep ? Math.round(ep.price / 10000) : '') + '">' +
-        esc(f.ko) + (ep ? ' · ' + man(ep.price) + '부터' : '') + '</option>';
+      var best = null;
+      f.trims.forEach(function (t) {
+        ['35', '5', '27'].forEach(function (b) {
+          var pr = (t.pr && t.pr[b]) || null;
+          if (pr && (!best || pr.fp < best.fp)) best = Object.assign({}, pr, { trim: t, basis: b });
+        });
+      });
+      if (!best) {
+        var ep0 = entryPrice(f);
+        return '<option value="' + f.id + '" data-price="' + (ep0 ? Math.round(ep0.price / 10000) : '') + '" data-rate="0">' +
+          esc(f.ko) + (ep0 ? ' · ' + man(ep0.price) + '부터' : '') + '</option>';
+      }
+      return '<option value="' + f.id + '" data-price="' + Math.round(best.pr / 10000) + '" data-rate="' + (best.rt * 100) + '">' +
+        esc(f.ko) + ' · ' + man(best.fp) + '부터 (12월)' + '</option>';
     }).join('');
 
     ['#qModel', '#dModel', '#sModel'].forEach(function (sel) {
@@ -701,6 +787,8 @@
     if (!sel || !price) return;
     var opt = sel.options[sel.selectedIndex];
     if (opt && opt.dataset.price) price.value = opt.dataset.price;
+    var disc = $('#qDisc');
+    if (disc && opt && opt.dataset.rate != null && opt.dataset.rate !== '') disc.value = opt.dataset.rate;
     renderCalc();
   }
 
@@ -839,8 +927,8 @@
         if (e.target.closest('[data-close-modal]')) closeModel();
         var mt = e.target.closest('[data-mmtab]');
         if (mt) { setModelTab(mt.dataset.mmtab); return; }
-        var yb = e.target.closest('[data-year]');
-        if (yb) { curYear = yb.dataset.year; renderModelModal(); }
+        var yb = e.target.closest('[data-basis]');
+        if (yb && yb.classList.contains('ybtn')) { curBasis = yb.dataset.basis; renderModelModal(); }
         var add = e.target.closest('[data-add-trim]');
         if (add) {
           var tr = findTrim(add.dataset.addTrim);
@@ -856,12 +944,15 @@
           if (tr3) {
             closeModel();
             var qs = $('#qModel'), qp = $('#qPrice'), qd = $('#qDisc'), qm = $('#qMemo');
+            var basisKey = tq.dataset.basis || '35';
+            var prQ = tr3.pr && tr3.pr[basisKey] ? tr3.pr[basisKey] : null;
             if (qs) qs.value = tr3.family.id;
-            if (qp) qp.value = Math.round(tr3.price / 10000);
-            if (qd) qd.value = tr3.d || 0;
+            if (qp) qp.value = Math.round((prQ ? prQ.pr : tr3.price) / 10000);
+            if (qd) qd.value = prQ ? Math.round(prQ.rt * 100) : (tr3.d || 0);
             if (qm) {
-              var line = '희망 트림: ' + tr3.label + ' (' + yearKo(tr3.year) + ')';
-              qm.value = qm.value.replace(/^희망 트림:.*\n?/, '');
+              var line = '희망 트림: ' + tr3.label + ' (' + yearKo(tr3.year) + ' · ' + basisLabel(basisKey) + ')';
+              if (prQ) line += '\n12월 최종가: ' + won(prQ.fp) + (prQ.mp != null ? ' / MBM ' + won(prQ.mp) : '');
+              qm.value = qm.value.replace(/^희망 트림:[^\n]*\n?(12월 최종가:[^\n]*\n?)?/, '');
               qm.value = line + (qm.value ? '\n' + qm.value : '');
             }
             renderCalc();
@@ -1028,7 +1119,7 @@
         if (t.nst === nst) {
           return {
             label: t.n.replace('Mercedes-AMG ', 'AMG ').replace('Mercedes-Maybach ', 'Maybach '),
-            year: t.y, price: t.p, d: t.d || 0, family: FAM[i]
+            year: t.y, price: t.p, d: t.d || 0, pr: t.pr || null, nst: t.nst, family: FAM[i]
           };
         }
       }
