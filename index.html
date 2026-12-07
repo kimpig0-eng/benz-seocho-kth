@@ -3,12 +3,13 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<title>김태훈 부장 | 메르세데스-벤츠 한성자동차 서초 전시장</title>
-<meta name="description" content="한성자동차 서초 전시장 김태훈 부장. 2026년 11월 16일 공식 가격표 기준 차종·트림 가격, 견적·금융, 내 차 시세·대차, 시승 신청을 한 화면에서." />
+<title>김태훈 부장 | 메르세데스-벤츠 한성자동차 서초</title>
+<meta name="description" content="메르세데스-벤츠 공식 가격·이달 조건·재고를 직접 보고 고르세요. 한성자동차 서초 전시장 김태훈 부장이 견적부터 출고 후 관리까지 맡습니다." />
 <meta name="theme-color" content="#ffffff" />
-<meta property="og:title" content="김태훈 부장 | 메르세데스-벤츠 한성자동차 서초 전시장" />
-<meta property="og:description" content="차종·가격 보기 · 견적·금융 상담 · 시승 신청 · 내 차 대차. 한성자동차 서초 전시장 김태훈 부장." />
+<meta property="og:title" content="김태훈 부장 | 메르세데스-벤츠 한성자동차 서초" />
+<meta property="og:description" content="공식 가격·이달 조건·재고를 한 번에. 모델을 고르면 트림·결제 방식까지 바로 견적이 나옵니다." />
 <meta property="og:type" content="website" />
+<meta property="og:image" content="assets/cars/e-class.webp" />
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
 <link rel="manifest" href="manifest.webmanifest" />
 <link rel="apple-touch-icon" href="assets/icon-180.png" />
@@ -17,11 +18,8 @@
 <meta name="apple-mobile-web-app-title" content="김태훈 부장" />
 <meta name="mobile-web-app-capable" content="yes" />
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@300;400;600&display=swap" />
-<link rel="stylesheet" href="assets/css/style.css?v=20261206s" />
+<link rel="stylesheet" href="assets/css/site.css?v=20261207a" />
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -34,711 +32,292 @@
     "name": "한성자동차(주) 서초 전시장",
     "brand": { "@type": "Brand", "name": "Mercedes-Benz" },
     "telephone": "+82-2-550-5000",
-    "address": {
-      "@type": "PostalAddress",
-      "streetAddress": "반포대로 52 (서초동, 서초한성모터타워)",
-      "addressLocality": "서울특별시 서초구",
-      "addressCountry": "KR"
-    },
+    "address": { "@type": "PostalAddress", "streetAddress": "반포대로 52 (서초동, 서초한성모터타워)", "addressLocality": "서울특별시 서초구", "addressCountry": "KR" },
     "openingHours": ["Mo-Fr 09:00-19:00", "Sa-Su 10:00-19:00"]
   },
-  "sameAs": ["https://www.instagram.com/benz_sch_kth/"]
+  "sameAs": ["https://www.instagram.com/benz_sch_kth/", "https://www.youtube.com/channel/UCoKdqiQ70M4n2aPrkfadJhA", "https://litt.ly/kth950"]
 }
 </script>
 </head>
 <body>
-<a class="skip" href="#lineup">차종 상담자료로 바로가기</a>
+<a class="skip" href="#models">모델 고르기로 바로가기</a>
 
-<header class="site-head" id="siteHead">
-  <div class="head-in">
-    <a class="brand" href="#home" aria-label="처음으로">
-      <span class="brand-mark">김태훈 부장</span>
-      <span class="brand-txt">메르세데스-벤츠<b>한성자동차 서초</b></span>
+<!-- 상단 바 -->
+<header class="gh" id="gh">
+  <div class="gh-in">
+    <a class="gh-brand" href="#top" aria-label="처음으로">
+      <b>김태훈 부장</b><span>Mercedes-Benz 한성자동차 서초</span>
     </a>
-    <div class="head-act">
-      <span class="head-live">메르세데스-벤츠 공식 딜러</span>
-      <a class="head-sns" href="https://www.instagram.com/benz_sch_kth/" target="_blank" rel="noopener" aria-label="인스타그램">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".9" fill="currentColor" stroke="none"/></svg>
+    <nav class="gh-nav" aria-label="메뉴">
+      <a href="#models">모델</a>
+      <a href="#why">상담 방식</a>
+      <a href="#help">시승·대차</a>
+      <a href="#visit">전시장</a>
+    </nav>
+    <div class="gh-act">
+      <a class="gh-btn gh-kakao" href="#" data-kakao aria-label="카카오톡 상담">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5c-5 0-9 3.2-9 7.1 0 2.5 1.6 4.7 4.1 6l-.9 3.4c-.1.3.3.6.6.4l4-2.7c.4 0 .8.1 1.2.1 5 0 9-3.2 9-7.1S17 3.5 12 3.5z"/></svg>
+        <span>카톡 상담</span>
       </a>
-      <a class="head-sns" href="https://www.youtube.com/channel/UCoKdqiQ70M4n2aPrkfadJhA" target="_blank" rel="noopener" aria-label="유튜브">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10.5 9.2l5 2.8-5 2.8z" fill="currentColor" stroke="none"/></svg>
-      </a>
-      <a class="head-sns" href="#" target="_blank" rel="noopener" aria-label="리틀리" data-litly hidden>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1.2 1.2"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1.2-1.2"/></svg>
-      </a>
-      <a class="btn btn-ghost head-tel" href="tel:01091971740">
+      <a class="gh-btn gh-tel" href="tel:01091971740" aria-label="전화 상담">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.5.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.4c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.5.1.4 0 .8-.3 1l-2.1 2.3z"/></svg>
-        010-9197-1740
+        <span>010-9197-1740</span>
       </a>
-      <button class="btn btn-gold head-note" type="button" data-open-note>상담노트 <span class="note-count" data-note-count>0</span></button>
     </div>
   </div>
 </header>
 
-<!-- 고정 퀵 내비게이션 -->
-<nav class="quick-nav" aria-label="빠른 메뉴">
-  <div class="qn-in">
-    <a href="#lineup" class="qn">전체 모델</a>
-    <a href="#quote" class="qn">견적·금융</a>
-    <a href="#tradein" class="qn">대차 시세</a>
-    <a href="#testdrive" class="qn">시승</a>
-    <a href="#stock" class="qn">재고알림</a>
-    <a href="#service" class="qn">서비스</a>
-    <a href="#delivery" class="qn">출고 케어</a>
-    <a href="#showroom" class="qn">전시장</a>
-  </div>
-</nav>
-
 <main>
-<!-- ============ HERO ============ -->
-<section class="hero" id="home">
-  <div class="hero-bg" aria-hidden="true"></div>
-  <div class="wrap hero-in">
-    <div class="hero-figure">
-      <picture>
-        <source srcset="assets/profile.webp" type="image/webp" />
-        <img src="assets/profile.png" width="560" height="968" alt="한성자동차 서초 전시장 김태훈 부장" fetchpriority="high" />
-      </picture>
+<!-- 1. 첫 화면 -->
+<section class="hero" id="top">
+  <div class="wrap">
+    <p class="eyebrow">Mercedes-Benz 한성자동차 서초 전시장 · 김태훈 부장</p>
+    <h1 class="hero-h">원하는 벤츠를,<br />가장 쉽게.</h1>
+    <p class="hero-lead">공식 가격·이달 조건·재고를 직접 보고 고르세요.<br class="br-d" /> 견적부터 출고 후 관리까지 제가 끝까지 맡습니다.</p>
+    <div class="hero-cta">
+      <a class="btn btn-dark" href="#models">모델 둘러보기</a>
+      <a class="btn btn-ghost" href="#" data-kakao>카톡으로 물어보기</a>
     </div>
-    <div class="hero-copy">
-      <p class="eyebrow">한성자동차 서초 전시장<span class="eb-2"> · MERCEDES-BENZ</span></p>
-      <h1 class="hero-name">김태훈<span class="hero-rank">부장</span></h1>
-      <p class="hero-role">시승부터 출고 후 관리까지,<br class="br-m" /> 한 사람이 끝까지 맡습니다.</p>
-      <p class="hero-sub">2026.11.16 공식 가격표 기준 · 차종 23종 / 트림 162개</p>
-
-      <div class="quick-grid">
-        <a class="quick" href="#lineup">
-          <span class="q-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 13l2-5.5A2 2 0 0 1 6.9 6h10.2a2 2 0 0 1 1.9 1.5L21 13"/><path d="M3 13h18v5a1 1 0 0 1-1 1h-1.5a1 1 0 0 1-1-1v-1H6.5v1a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-5z"/><circle cx="7" cy="15.5" r="1"/><circle cx="17" cy="15.5" r="1"/></svg></span>
-          <span class="q-txt"><b>차종·가격 보기</b><em>23차종 · 162트림</em></span>
-          <span class="q-arrow">→</span>
-        </a>
-        <a class="quick" href="#quote">
-          <span class="q-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h3M13 11h3M8 15h3M13 15h3"/></svg></span>
-          <span class="q-txt"><b>견적·금융 상담</b><em>4가지 결제 방식</em></span>
-          <span class="q-arrow">→</span>
-        </a>
-        <a class="quick" href="#testdrive">
-          <span class="q-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18M8 15l2.5 2.5L16 13"/></svg></span>
-          <span class="q-txt"><b>시승 신청</b><em>문자로 바로 예약</em></span>
-          <span class="q-arrow">→</span>
-        </a>
-        <a class="quick" href="#tradein">
-          <span class="q-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h13l-3-3M20 16H7l3 3"/><path d="M4 8v4M20 16v-4"/></svg></span>
-          <span class="q-txt"><b>내 차 대차</b><em>시세 확인 · 대차</em></span>
-          <span class="q-arrow">→</span>
-        </a>
-      </div>
-
-      <div class="hero-contact">
-        <a href="tel:01091971740"><b>전화·문자</b> 010-9197-1740</a>
-        <span class="hc-dot"></span>
-        <a href="#showroom">서울 서초구 반포대로 52</a>
-      </div>
-
-      <div class="hero-social">
-        <a class="sns ig" href="https://www.instagram.com/benz_sch_kth/" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".9" fill="currentColor" stroke="none"/></svg>
-          인스타그램 <span>@benz_sch_kth</span>
-        </a>
-        <a class="sns yt" href="https://www.youtube.com/channel/UCoKdqiQ70M4n2aPrkfadJhA" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10.5 9.2l5 2.8-5 2.8z" fill="currentColor" stroke="none"/></svg>
-          유튜브 채널
-        </a>
-        <a class="sns lt" href="#" target="_blank" rel="noopener" data-litly hidden>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1.2 1.2"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1.2-1.2"/></svg>
-          리틀리 <span>모든 링크</span>
-        </a>
-      </div>
-    </div>
-
-
   </div>
+  <div class="hero-car">
+    <img src="assets/cars/e-class.webp" width="1200" height="750" alt="메르세데스-벤츠 E-Class" fetchpriority="high" />
+  </div>
+  <ul class="hero-facts wrap" id="heroFacts">
+    <li><b data-stat="models">23</b><span>판매 모델</span></li>
+    <li><b data-stat="trims">162</b><span>트림 공식 가격</span></li>
+    <li><b data-stat="month">12월</b><span>이달 조건 반영</span></li>
+  </ul>
 </section>
 
-<!-- ============ 원스톱 케어 ============ -->
-<section class="sec sec-alt" id="lineup">
+<!-- 2. 모델 고르기 (쇼핑) -->
+<section class="shop" id="models">
   <div class="wrap">
-    <div class="sec-head2">
-      <span class="sec-num">1</span>
-      <div class="sec-h-group">
-        <h2 class="sec-h">내 벤츠 고르기</h2>
-        <p class="sec-sub">차를 누르면 트림별 가격·연식·재고가 한눈에 보입니다.</p>
-      </div>
-      <p class="sec-note" id="priceBasisNote">2026.11.16 메르세데스-벤츠 코리아 권장 소비자 가격표 · 부가세 포함</p>
+    <div class="sec-head">
+      <h2 class="h2">모델 고르기</h2>
+      <p class="sec-sub" id="basisNote">2026.11.16 공식 가격표 · 부가세 포함</p>
     </div>
 
-    <div class="lineup-tools">
-      <div class="tabs" role="tablist" aria-label="차종 분류">
-        <button class="tab is-on" type="button" role="tab" aria-selected="true" data-cat="sedan">세단</button>
-        <button class="tab" type="button" role="tab" aria-selected="false" data-cat="suv">SUV</button>
-        <button class="tab" type="button" role="tab" aria-selected="false" data-cat="ev">전기차</button>
-        <button class="tab" type="button" role="tab" aria-selected="false" data-cat="coupe">쿠페·AMG</button>
+    <div class="seg" role="tablist" aria-label="차종 분류" id="catSeg">
+      <button type="button" role="tab" aria-selected="true" class="is-on" data-cat="all">전체</button>
+      <button type="button" role="tab" aria-selected="false" data-cat="sedan">세단</button>
+      <button type="button" role="tab" aria-selected="false" data-cat="suv">SUV</button>
+      <button type="button" role="tab" aria-selected="false" data-cat="ev">전기차</button>
+      <button type="button" role="tab" aria-selected="false" data-cat="coupe">쿠페·AMG</button>
+    </div>
+
+    <div class="filters" id="filters">
+      <div class="chips" data-group="budget" aria-label="예산">
+        <span class="chips-k">예산</span>
+        <button type="button" class="chip is-on" data-v="">전체</button>
+        <button type="button" class="chip" data-v="0-7000">7천만원 이하</button>
+        <button type="button" class="chip" data-v="7000-10000">7천만~1억</button>
+        <button type="button" class="chip" data-v="10000-15000">1억~1억 5천</button>
+        <button type="button" class="chip" data-v="15000-99999">1억 5천 이상</button>
       </div>
-      <div class="search">
+      <div class="chips" data-group="need" aria-label="필요한 것">
+        <span class="chips-k">필요한 것</span>
+        <button type="button" class="chip is-on" data-v="">전체</button>
+        <button type="button" class="chip" data-v="family">3열·7인승</button>
+        <button type="button" class="chip" data-v="ev">전기·충전</button>
+        <button type="button" class="chip" data-v="awd">사륜 4MATIC</button>
+        <button type="button" class="chip" data-v="open">오픈카</button>
+        <button type="button" class="chip" data-v="amg">AMG 고성능</button>
+        <button type="button" class="chip" data-v="stock">재고 있음</button>
+        <button type="button" class="chip" data-v="promo">이달 할인</button>
+      </div>
+      <label class="search">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-        <input type="search" id="modelSearch" placeholder="차종 검색 (예: GLC, E 300)" aria-label="차종 검색" autocomplete="off" />
-        <button type="button" class="search-clear" id="searchClear" aria-label="검색어 지우기" hidden>×</button>
-      </div>
+        <input type="search" id="q" placeholder="모델·트림 검색 (예: GLC, E 300)" autocomplete="off" aria-label="모델·트림 검색" />
+      </label>
     </div>
 
-    <div class="model-grid" id="modelGrid" aria-live="polite"></div>
-    <p class="grid-empty" id="gridEmpty" hidden>찾는 차종이 없습니다. 검색어를 지우고 다시 확인해 주세요.</p>
-
-    <div class="lineup-foot">
-      <p>
-        표시 가격은 <b>권장 소비자가격(부가세 포함)</b>이며 옵션·색상·재고에 따라 달라집니다.
-        이달의 금융(벤츠 파이낸셜)·트레이드인·재구매·법인 조건은 그때그때 달라지므로 <b>1:1 상담으로 바로 안내</b>드립니다.
-        2026년식은 개별소비세 5% / 3.5% 두 기준을 함께 표기했습니다.
-      </p>
+    <div class="result-bar">
+      <p id="count" aria-live="polite"></p>
+      <button type="button" class="link-btn" id="resetFilters" hidden>조건 초기화</button>
     </div>
+    <div class="grid" id="grid"></div>
+    <p class="empty" id="empty" hidden>조건에 맞는 모델이 없어요. 조건을 바꾸거나 <button type="button" class="link-btn" data-reset>초기화</button>해 주세요.</p>
   </div>
 </section>
 
-<!-- ============ 견적 · 금융 ============ -->
-<section class="sec sec-care" id="care">
+<!-- 3. 차별점 -->
+<section class="why" id="why">
   <div class="wrap">
-    <div class="sec-head2 bare">
-      <div class="sec-h-group">
-        <h2 class="sec-h">한 사람이 끝까지 맡는 4단계</h2>
-        <p class="sec-sub">시승 → 견적 → 검수·용품 → 사후관리. 단계마다 필요한 것을 먼저 알려 드립니다.</p>
-      </div>
+    <h2 class="h2 center">김태훈 부장이 다른 점</h2>
+    <div class="why-grid">
+      <article class="why-card">
+        <span class="why-no">01</span>
+        <h3>가격을 먼저 보여드립니다</h3>
+        <p>공식 가격, 이달 현금가, 재고를 이 페이지에 그대로 공개합니다. 숨은 조건 없이 같은 기준으로 비교하세요.</p>
+      </article>
+      <article class="why-card">
+        <span class="why-no">02</span>
+        <h3>한 사람이 끝까지</h3>
+        <p>시승, 견적, 출고 전 검수, 용품, 출고 후 점검 예약까지. 담당자가 바뀌지 않습니다.</p>
+      </article>
+      <article class="why-card">
+        <span class="why-no">03</span>
+        <h3>가장 빠른 답</h3>
+        <p>카톡·문자·전화 모두 제가 직접 답합니다. 고른 견적을 그대로 보내 주시면 바로 확인해 드려요.</p>
+      </article>
     </div>
-    <ol class="steps">
-      <li class="step">
-        <span class="step-no">01</span>
-        <h3>시승 예약</h3>
-        <p>관심 차종과 시간만 알려 주시면 일정을 잡아 드립니다. 비교 차종이 있으면 두 대를 이어서 준비합니다.</p>
-        <a class="step-link" href="#testdrive">시승 신청 →</a>
-      </li>
-      <li class="step">
-        <span class="step-no">02</span>
-        <h3>현금·금융 비교 견적</h3>
-        <p>공식 가격표 기준 차량가에 취득세·등록 비용을 더한 총액을 먼저 보여 드리고, 네 가지 방식을 같은 조건으로 비교합니다.</p>
-        <a class="step-link" href="#quote">견적 상담 →</a>
-      </li>
-      <li class="step">
-        <span class="step-no">03</span>
-        <h3>신차검수 · 용품</h3>
-        <p>출고 전 검수 항목을 함께 확인하고, 썬팅·블랙박스·PPF를 출고일에 맞춰 준비합니다.</p>
-        <a class="step-link" href="#delivery">출고 절차 →</a>
-      </li>
-      <li class="step">
-        <span class="step-no">04</span>
-        <h3>출고 후 사후관리</h3>
-        <p>기능 세팅과 Mercedes me 연동, 정기점검·보증 만료 시점까지 챙기고 서비스센터 예약을 연결합니다.</p>
-        <a class="step-link" href="#service">서비스 안내 →</a>
-      </li>
-    </ol>
-  </div>
-</section>
-
-<!-- ============ 차종 허브 ============ -->
-<section class="sec" id="quote">
-  <div class="wrap">
-    <div class="sec-head2">
-      <span class="sec-num">2</span>
-      <div class="sec-h-group">
-        <h2 class="sec-h">견적 · 금융 상담</h2>
-        <p class="sec-sub">결제 방식을 고르면 취득세 포함 총액과 월 납입 참고치를 바로 계산합니다.</p>
+    <div class="me">
+      <div class="me-pic"><img src="assets/profile.webp" width="560" height="968" alt="김태훈 부장" loading="lazy" /></div>
+      <div class="me-txt">
+        <p class="me-name">김태훈 부장</p>
+        <p class="me-role">메르세데스-벤츠 한성자동차 서초 전시장 2팀</p>
+        <div class="me-links">
+          <a href="https://www.instagram.com/benz_sch_kth/" target="_blank" rel="noopener">인스타그램</a>
+          <a href="https://www.youtube.com/channel/UCoKdqiQ70M4n2aPrkfadJhA" target="_blank" rel="noopener">유튜브</a>
+          <a href="#" target="_blank" rel="noopener" data-litly hidden>리틀리</a>
+        </div>
       </div>
-    </div>
-
-    <div class="two-col">
-      <div class="panel">
-        <h3 class="panel-h">결제 · 이용 방식 <em>원탭 선택</em></h3>
-        <div class="pay-tabs" role="tablist" aria-label="결제 방식">
-          <button class="pay is-on" type="button" data-pay="cash" role="tab" aria-selected="true">현금</button>
-          <button class="pay" type="button" data-pay="install" role="tab" aria-selected="false">할부</button>
-          <button class="pay" type="button" data-pay="lease" role="tab" aria-selected="false">리스</button>
-          <button class="pay" type="button" data-pay="rent" role="tab" aria-selected="false">장기렌트</button>
-        </div>
-
-        <div class="field">
-          <label for="qModel">관심 차종</label>
-          <select id="qModel" class="input"></select>
-        </div>
-
-        <div class="grid2">
-          <div class="field">
-            <label for="qPrice">차량가 (만원)</label>
-            <input id="qPrice" class="input" type="number" inputmode="numeric" min="0" step="10" value="7700" />
-          </div>
-          <div class="field">
-            <label for="qDisc">할인율 (%) <span class="hint">상담 시 확정</span></label>
-            <input id="qDisc" class="input" type="number" inputmode="decimal" min="0" max="30" step="0.5" value="0" />
-          </div>
-        </div>
-
-        <div class="grid2" data-pay-only="install lease rent" hidden>
-          <div class="field">
-            <label for="qRate">금리 (연 %)</label>
-            <input id="qRate" class="input" type="number" inputmode="decimal" min="0" max="30" step="0.1" value="5.9" />
-          </div>
-          <div class="field">
-            <label for="qTerm">기간 (개월)</label>
-            <select id="qTerm" class="input">
-              <option>24</option><option>36</option><option selected>48</option><option>60</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="grid2" data-pay-only="lease rent" hidden>
-          <div class="field">
-            <label for="qDep">보증금 (%)</label>
-            <input id="qDep" class="input" type="number" inputmode="decimal" min="0" max="50" step="5" value="10" />
-          </div>
-          <div class="field">
-            <label for="qRes">잔존가치 (%)</label>
-            <input id="qRes" class="input" type="number" inputmode="decimal" min="0" max="70" step="5" value="45" />
-          </div>
-        </div>
-
-        <div class="calc" id="calcBox" aria-live="polite"></div>
-        <p class="fine">취득세는 승용차 7%를 참고로 적용했습니다(지방세법 기준, 차종·용도·감면에 따라 달라짐). 번호판·등록 수수료, 보험료, 탁송료는 별도입니다.</p>
-      </div>
-
-      <div class="panel">
-        <h3 class="panel-h">상담 내용 정리 <em>문자 · 복사</em></h3>
-        <div class="grid2">
-          <div class="field">
-            <label for="qName">고객 성함</label>
-            <input id="qName" class="input" type="text" placeholder="성함" autocomplete="name" />
-          </div>
-          <div class="field">
-            <label for="qPhone">연락처</label>
-            <input id="qPhone" class="input" type="tel" placeholder="010-0000-0000" autocomplete="tel" />
-          </div>
-        </div>
-        <div class="field">
-          <label for="qMemo">메모 (선택)</label>
-          <textarea id="qMemo" class="input" rows="3" placeholder="예: 12월 중 출고 희망, 기존 차량 대차 예정, 법인 구매"></textarea>
-        </div>
-        <div class="note-preview" id="quotePreview"></div>
-        <div class="btn-row">
-          <button class="btn btn-gold" type="button" data-send="quote">문자로 보내기</button>
-          <button class="btn btn-line" type="button" data-copy="quote">상담 내용 복사</button>
-          <button class="btn btn-line" type="button" data-add-note="quote">상담노트에 담기</button>
-        </div>
-        <p class="fine">문자 앱이 열리면 내용을 확인하고 보내기만 누르시면 됩니다. 번호는 김태훈 부장 010-9197-1740입니다.</p>
+      <div class="me-cta">
+        <a class="btn btn-kakao" href="#" data-kakao>카톡 상담</a>
+        <a class="btn btn-ghost" href="tel:01091971740">전화 010-9197-1740</a>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ============ 내 차 시세 · 대차 ============ -->
-<section class="sec sec-alt" id="tradein">
+<!-- 4. 필요한 것만 -->
+<section class="help" id="help">
   <div class="wrap">
-    <div class="sec-head2">
-      <span class="sec-num">3</span>
-      <div class="sec-h-group">
-        <h2 class="sec-h">내 차 시세 · 대차 상담</h2>
-        <p class="sec-sub">차량 정보를 넣으면 시세 확인에 필요한 내용이 문자로 정리됩니다. 사진 6장이면 더 정확합니다.</p>
-      </div>
+    <h2 class="h2 center">필요한 것만 골라서</h2>
+    <p class="sec-sub center">누르면 30초 안에 요청 내용을 만들어 드려요.</p>
+    <div class="help-grid">
+      <button type="button" class="help-tile" data-req="drive">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.4"/><path d="M12 3v6.6M4.6 15.8l5.3-2.6M19.4 15.8l-5.3-2.6"/></svg>
+        <b>시승 신청</b><span>모델·날짜만 고르면 끝</span>
+      </button>
+      <button type="button" class="help-tile" data-req="trade">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg>
+        <b>내 차 시세·대차</b><span>타던 차 넘기고 새 차로</span>
+      </button>
+      <button type="button" class="help-tile" data-req="stock">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10.3 20a1.9 1.9 0 0 0 3.4 0"/></svg>
+        <b>재고·입고 알림</b><span>원하는 사양이 들어오면 연락</span>
+      </button>
+      <button type="button" class="help-tile" data-req="service">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg>
+        <b>서비스·점검</b><span>정비 예약 연결</span>
+      </button>
     </div>
-    <div class="two-col">
-      <div class="panel">
-        <h3 class="panel-h">고객 차량 정보</h3>
-        <div class="grid2">
-          <div class="field">
-            <label for="tNo">차량번호</label>
-            <input id="tNo" class="input" type="text" placeholder="12가 3456" />
-          </div>
-          <div class="field">
-            <label for="tCar">차종</label>
-            <input id="tCar" class="input" type="text" placeholder="예: BMW 520d, GLC 220 d" />
-          </div>
-        </div>
-        <div class="grid2">
-          <div class="field">
-            <label for="tYear">연식</label>
-            <input id="tYear" class="input" type="number" inputmode="numeric" placeholder="2019" min="1990" max="2027" />
-          </div>
-          <div class="field">
-            <label for="tKm">주행거리 (km)</label>
-            <input id="tKm" class="input" type="number" inputmode="numeric" placeholder="85000" min="0" />
-          </div>
-        </div>
-        <div class="field">
-          <label for="tNext">교체 희망 차종 (선택)</label>
-          <input id="tNext" class="input" type="text" placeholder="예: GLE 450 4MATIC AMG Line" list="modelNames" />
-        </div>
-        <div class="field">
-          <label for="tNote">상태 메모 (선택)</label>
-          <textarea id="tNote" class="input" rows="2" placeholder="예: 무사고, 타이어 교체 완료, 선루프 있음"></textarea>
-        </div>
+  </div>
+</section>
 
-        <div class="photo-guide">
-          <p><b>사진 6장</b>을 함께 보내 주시면 시세가 더 정확해집니다.</p>
-          <ul>
-            <li>자동차등록증</li><li>실외 앞</li><li>실외 뒤</li>
-            <li>실외 측면</li><li>실내 시트</li><li>계기판</li>
-          </ul>
-          <div class="btn-row tight">
-            <button class="btn btn-line" type="button" data-copy="tradein">요청 내용 복사</button>
-            <button class="btn btn-gold" type="button" data-send="tradein">문자로 보내기</button>
-          </div>
-          <p class="fine">사진은 문자로 이어서 첨부해 주세요. 문자 앱에 정리된 요청 내용이 함께 열립니다.</p>
-        </div>
-      </div>
-      <div class="panel panel-quiet">
-        <h3 class="panel-h">진행 방식</h3>
-        <ol class="flow">
-          <li><b>정보 접수</b><span>차량번호·연식·주행거리와 사진 6장</span></li>
-          <li><b>시세 확인</b><span>인증중고차·매입 시세와 잔여 할부·리스 여부 확인</span></li>
-          <li><b>대차 조건 비교</b><span>신차 견적과 함께 넘길 때 / 직접 매도할 때를 나란히 비교</span></li>
-          <li><b>출고일 맞춤</b><span>신차 출고일에 맞춰 인수·번호이전 일정 조율</span></li>
+<!-- 5. 자주 묻는 질문 -->
+<section class="faq" id="faq">
+  <div class="wrap narrow">
+    <h2 class="h2 center">자주 묻는 질문</h2>
+    <div class="acc">
+      <details>
+        <summary>계약부터 출고까지 어떻게 진행되나요?</summary>
+        <ol class="steps">
+          <li><b>계약</b> 차종·트림·옵션·색상 확정, 계약금 입금, 출고 예정일 협의</li>
+          <li><b>금융 서류</b> 현금·할부·리스·장기렌트별 필요 서류 안내와 심사 진행</li>
+          <li><b>등록</b> 등록 서류 확인, 번호판 선택(희망 번호 사전 확인)</li>
+          <li><b>신차 검수</b> 외관·도장·타이어·주행거리·옵션 장착 여부를 함께 확인</li>
+          <li><b>용품</b> 썬팅·블랙박스·PPF·코팅을 출고일에 맞춰 준비</li>
         </ol>
-        <div class="note-preview" id="tradeinPreview"></div>
-        <p class="fine">시세는 실물 확인과 등록 이력 조회 후 확정됩니다. 문자로 보내주신 정보는 상담 목적으로만 사용합니다.</p>
-      </div>
+      </details>
+      <details>
+        <summary>표시된 가격은 최종 가격인가요?</summary>
+        <p>정가는 메르세데스-벤츠 코리아 권장 소비자가격(부가세 포함)입니다. '이달 현금가'는 이달 기본 할인을 반영한 금액이고, 옵션·등록 비용·개인별 추가 혜택(재구매·법인·트레이드인)은 상담에서 그날 기준으로 확정해 드립니다.</p>
+      </details>
+      <details>
+        <summary>현금·할부·리스·장기렌트 중 무엇이 유리한가요?</summary>
+        <p>보유 기간, 사업자 여부, 월 예산에 따라 달라집니다. 모델 화면에서 결제 방식을 고르면 참고 금액이 바로 계산되고, 같은 조건으로 네 가지를 비교한 견적을 보내 드립니다.</p>
+      </details>
+      <details>
+        <summary>차를 받을 때 무엇을 알려 주시나요?</summary>
+        <p>시트·미러 메모리와 운전자 프로필 저장, Mercedes me 앱 연동, MBUX 내비게이션·음성 명령·Apple CarPlay / Android Auto 연결, 전기차는 충전 방법과 요금까지 직접 세팅해 드립니다.</p>
+      </details>
+      <details>
+        <summary>출고 후에는 어떻게 관리해 주시나요?</summary>
+        <p>첫 점검 예약, 정기점검·소모품 시기, 메인터넌스 패키지 비교, 보증 만료·리콜 확인, 3~5년차 잔존가치와 교체 시점 상담까지 챙겨 드립니다.</p>
+      </details>
     </div>
   </div>
 </section>
 
-<!-- ============ 시승 ============ -->
-<section class="sec" id="testdrive">
+<!-- 6. 전시장 -->
+<section class="visit" id="visit">
   <div class="wrap">
-    <div class="sec-head2">
-      <span class="sec-num">4</span>
-      <div class="sec-h-group">
-        <h2 class="sec-h">시승 신청</h2>
-        <p class="sec-sub">차종·날짜·시간을 고르면 예약 문자가 완성됩니다. 전시장에 시승차가 없으면 인근 일정까지 확인합니다.</p>
-      </div>
-    </div>
-    <div class="two-col">
-      <div class="panel">
-        <h3 class="panel-h">시승 희망 조건</h3>
-        <div class="grid2">
-          <div class="field">
-            <label for="dModel">시승 차종</label>
-            <select id="dModel" class="input"></select>
-          </div>
-          <div class="field">
-            <label for="dTrim">트림 (선택)</label>
-            <input id="dTrim" class="input" type="text" placeholder="예: GLC 300 4MATIC AMG Line" />
-          </div>
-        </div>
-        <div class="grid2">
-          <div class="field">
-            <label for="dDate">희망 날짜</label>
-            <input id="dDate" class="input" type="date" />
-          </div>
-          <div class="field">
-            <label for="dTime">희망 시간</label>
-            <select id="dTime" class="input">
-              <option value="">선택</option>
-              <option>10:00</option><option>11:00</option><option>12:00</option>
-              <option>13:00</option><option>14:00</option><option>15:00</option>
-              <option>16:00</option><option>17:00</option><option>18:00</option>
-            </select>
-          </div>
-        </div>
-        <div class="grid2">
-          <div class="field">
-            <label for="dName">성함</label>
-            <input id="dName" class="input" type="text" autocomplete="name" />
-          </div>
-          <div class="field">
-            <label for="dPhone">연락처</label>
-            <input id="dPhone" class="input" type="tel" autocomplete="tel" />
-          </div>
-        </div>
-        <div class="field">
-          <label for="dNote">요청 사항 (선택)</label>
-          <textarea id="dNote" class="input" rows="2" placeholder="예: 주말 오전 희망, 두 아이 카시트 장착 확인 희망"></textarea>
-        </div>
-        <div class="note-preview" id="drivePreview"></div>
-        <div class="btn-row">
-          <button class="btn btn-gold" type="button" data-send="testdrive">시승 예약 문자 보내기</button>
-          <button class="btn btn-line" type="button" data-copy="testdrive">내용 복사</button>
-        </div>
-        <p class="fine">영업시간 평일 09:00–19:00 / 토·일·공휴일 10:00–19:00 (한성자동차 서초 전시장). 시간은 상담으로 최종 조율됩니다.</p>
-      </div>
-      <div class="panel panel-quiet">
-        <h3 class="panel-h">시승할 때 확인하실 것</h3>
-        <ul class="check">
-          <li>1열·2열 착석감과 3열 필요 여부 — 아이 카시트를 가져오시면 바로 장착해 봅니다.</li>
-          <li>주차장·골목 진입 폭 — 차고지 높이와 회전 반경을 함께 확인합니다.</li>
-          <li>주행 소음·승차감 — 같은 구간을 컴포트/스포츠 모드로 비교합니다.</li>
-          <li>트렁크·적재 — 유모차, 골프백, 캐리어로 실제 적재를 확인합니다.</li>
-          <li>충전 환경(EQ) — 집·회사 충전 방식에 맞는 커넥터와 시간을 확인합니다.</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ 출고 3단계 ============ -->
-<section class="sec sec-alt" id="delivery">
-  <div class="wrap">
-    <div class="sec-head2">
-      <span class="sec-num">5</span>
-      <div class="sec-h-group">
-        <h2 class="sec-h">출고 준비부터 사용까지, 3단계</h2>
-        <p class="sec-sub">계약 후에 실제로 필요한 일을 단계별로 미리 알려 드립니다.</p>
-      </div>
-    </div>
-    <div class="phases">
-      <article class="phase">
-        <span class="phase-no">STEP 1</span>
-        <h3>계약 · 출고</h3>
-        <ul>
-          <li><b>계약</b> — 차종·트림·옵션·색상 확정, 계약금 입금, 출고 예정일 협의</li>
-          <li><b>금융 서류</b> — 현금/할부/리스/장기렌트별 필요 서류 안내, 심사 진행</li>
-          <li><b>번호판·등록</b> — 등록 서류 확인, 번호판 선택(희망 번호 사전 확인)</li>
-          <li><b>신차검수</b> — 외관·도장·타이어·주행거리·옵션 장착 여부를 함께 확인</li>
-          <li><b>용품 작업</b> — 썬팅·블랙박스·PPF·코팅 일정을 출고일에 맞춰 진행</li>
-        </ul>
-      </article>
-      <article class="phase">
-        <span class="phase-no">STEP 2</span>
-        <h3>차량 인도 · 사용</h3>
-        <ul>
-          <li><b>인도 전 세팅</b> — 시트·미러 메모리, 운전자 프로필, 선호 주행 모드 저장</li>
-          <li><b>Mercedes me</b> — 앱 설치·계정 연동, 원격 공조·차량 상태·충전 상태 확인</li>
-          <li><b>MBUX 안내</b> — 내비게이션·음성 명령·스마트폰 연결(Apple CarPlay / Android Auto)</li>
-          <li><b>충전(EQ)</b> — 가정용·공용 충전기 사용법, 충전 카드와 요금 체계 안내</li>
-          <li><b>비상 상황</b> — 타이어·배터리·사고 시 연락 순서와 서비스센터 연결</li>
-        </ul>
-      </article>
-      <article class="phase">
-        <span class="phase-no">STEP 3</span>
-        <h3>출고 이후</h3>
-        <ul>
-          <li><b>길들이기</b> — 초기 주행·점검 시점 안내, 첫 점검 예약까지 챙김</li>
-          <li><b>정기점검</b> — 점검 주기와 소모품 교체 시점, 예약 대행</li>
-          <li><b>메인터넌스 패키지</b> — 차량 보유 기간에 맞는 패키지 비교 안내</li>
-          <li><b>보증·리콜</b> — 보증 만료 시점 확인, 리콜 대상 여부 조회</li>
-          <li><b>재구매·대차</b> — 보유 3~5년차 잔존가치와 교체 시점 상담</li>
-        </ul>
-      </article>
-    </div>
-    <p class="fine center">차량 인도 후에도 궁금한 기능은 언제든 문자 주세요. 같은 차종이라도 트림·연식에 따라 설정 위치가 달라 화면 사진을 보내주시면 바로 안내해 드립니다.</p>
-  </div>
-</section>
-
-<!-- ============ 재고 · 입고 알림 ============ -->
-<section class="sec" id="stock">
-  <div class="wrap">
-    <div class="sec-head2">
-      <span class="sec-num">6</span>
-      <div class="sec-h-group">
-        <h2 class="sec-h">재고 · 입고 알림 신청</h2>
-        <p class="sec-sub">찾는 트림·색상 조합이 없을 때 조건을 남겨 주시면 입고·배정 상황을 확인해 연락드립니다.</p>
-      </div>
-    </div>
-    <div class="two-col">
-      <div class="panel">
-        <h3 class="panel-h">찾는 조건</h3>
-        <div class="field">
-          <label for="sModel">차종</label>
-          <select id="sModel" class="input"></select>
-        </div>
-        <div class="field">
-          <label for="sTrim">트림</label>
-          <input id="sTrim" class="input" type="text" placeholder="예: GLC 300 4MATIC AMG Line" />
-        </div>
-        <div class="grid2">
-          <div class="field">
-            <label for="sExt">희망 외장색</label>
-            <input id="sExt" class="input" type="text" placeholder="예: 옵시디언 블랙" />
-          </div>
-          <div class="field">
-            <label for="sInt">희망 내장색</label>
-            <input id="sInt" class="input" type="text" placeholder="예: 블랙/마끼아또" />
-          </div>
-        </div>
-        <div class="field">
-          <label for="sWhen">희망 시점</label>
-          <select id="sWhen" class="input">
-            <option>가능한 빨리</option>
-            <option>1개월 이내</option>
-            <option>3개월 이내</option>
-            <option>연식 변경(다음 MY) 기다림</option>
-          </select>
-        </div>
-        <div class="grid2">
-          <div class="field">
-            <label for="sName">성함</label>
-            <input id="sName" class="input" type="text" autocomplete="name" />
-          </div>
-          <div class="field">
-            <label for="sPhone">연락처</label>
-            <input id="sPhone" class="input" type="tel" autocomplete="tel" />
-          </div>
-        </div>
-        <div class="note-preview" id="stockPreview"></div>
-        <div class="btn-row">
-          <button class="btn btn-gold" type="button" data-send="stock">입고 알림 신청 문자</button>
-          <button class="btn btn-line" type="button" data-copy="stock">내용 복사</button>
-        </div>
-        <p class="fine">재고와 입고 일정은 매일 달라집니다. 사이트에는 실시간 재고를 표시하지 않고, 조건을 받아 직접 확인해 드립니다.</p>
-      </div>
-      <div class="panel panel-quiet">
-        <h3 class="panel-h">재고 확인이 필요한 경우</h3>
-        <ul class="check">
-          <li>원하는 <b>색상 조합</b>이 정해져 있고 다른 색은 고려하지 않는 경우</li>
-          <li>출고 날짜가 정해져 있어 <b>즉시 출고 가능 차량</b>이 필요한 경우</li>
-          <li>단종·연식 변경 직전 트림으로 <b>마지막 물량</b>을 찾는 경우</li>
-          <li>옵션(파노라믹 선루프, 부메스터, 3열 등)이 반드시 필요한 경우</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ 서비스 ============ -->
-<section class="sec sec-alt" id="service">
-  <div class="wrap">
-    <div class="sec-head2">
-      <span class="sec-num">7</span>
-      <div class="sec-h-group">
-        <h2 class="sec-h">서비스 · 점검 예약</h2>
-        <p class="sec-sub">정비 예약은 한성자동차 통합 고객센터에서 한 번에. 출고 고객은 차량번호를 보내주시면 제가 연결합니다.</p>
-      </div>
-    </div>
-    <div class="service-grid">
-      <article class="svc">
-        <h3>한성자동차 통합 고객센터</h3>
-        <p class="svc-big">1522-3421</p>
-        <p>정비 예약 · 차량 상담 · 긴급 출동 안내</p>
-        <div class="btn-row tight">
-          <a class="btn btn-gold" href="tel:15223421">전화 연결</a>
-          <a class="btn btn-line" href="sms:01091971740?body=" data-sms="service">제게 문의</a>
-        </div>
-      </article>
-      <article class="svc">
-        <h3>방배내방서비스센터</h3>
-        <p class="svc-big">02-580-0810</p>
-        <p>서울 서초구 방배로 137 (한성모터타워)</p>
-        <div class="btn-row tight">
-          <a class="btn btn-gold" href="tel:025800810">전화 연결</a>
-          <a class="btn btn-line" href="https://map.naver.com/p/search/%ED%95%9C%EC%84%B1%EC%9E%90%EB%8F%99%EC%B0%A8%20%EB%B0%A9%EB%B0%B0%EB%82%B4%EB%B0%A9%20%EC%84%9C%EB%B9%84%EC%8A%A4%EC%84%BC%ED%84%B0" target="_blank" rel="noopener">지도 보기</a>
-        </div>
-      </article>
-      <article class="svc svc-wide">
-        <h3>점검 · 정비 문의 시 알려 주세요</h3>
-        <ul class="check">
-          <li>차량번호와 주행거리</li>
-          <li>증상(소리·경고등·진동)과 발생 시점</li>
-          <li>최근 정비 이력, 보증 기간 남은 여부</li>
-          <li>대차 필요 여부와 희망 일정</li>
-        </ul>
-        <p class="fine">센터별 운영시간과 예약 가능 시간은 통합 고객센터(1522-3421)에서 확인하실 수 있습니다. 엔진오일·타이어·브레이크 점검, 보증·리콜 확인, 픽업 &amp; 딜리버리 상담까지 연결해 드립니다.</p>
-      </article>
-    </div>
-  </div>
-</section>
-
-<!-- ============ 전시장 ============ -->
-<section class="sec" id="showroom">
-  <div class="wrap">
-    <div class="sec-head2">
-      <span class="sec-num">8</span>
-      <div class="sec-h-group">
-        <h2 class="sec-h">한성자동차 서초 전시장</h2>
-        <p class="sec-sub">서울 서초구 반포대로 52 · 예술의전당 인근. 방문 전에 문자 주시면 시승차를 준비해 둡니다.</p>
-      </div>
-    </div>
-    <div class="two-col showroom">
+    <div class="visit-grid">
       <div>
-        <p class="addr">서울 서초구 반포대로 52 <span>(서초동, 서초한성모터타워)</span></p>
-        <dl class="info">
-          <div><dt>전시장 대표</dt><dd><a href="tel:025505000">02-550-5000</a></dd></div>
-          <div><dt>담당</dt><dd>김태훈 부장 · <a href="tel:01091971740">010-9197-1740</a></dd></div>
-          <div><dt>영업시간</dt><dd>평일 09:00–19:00<br />토·일·공휴일 10:00–19:00</dd></div>
-          <div><dt>오시는 길</dt><dd>지하철 3호선 남부터미널역 · 예술의전당 인근</dd></div>
-        </dl>
-        <div class="btn-row">
-          <a class="btn btn-gold" href="https://map.naver.com/p/search/%ED%95%9C%EC%84%B1%EC%9E%90%EB%8F%99%EC%B0%A8%20%EC%84%9C%EC%B4%88%20%EC%A0%84%EC%8B%9C%EC%9E%A5" target="_blank" rel="noopener">네이버지도로 보기</a>
-          <a class="btn btn-line" href="https://map.kakao.com/link/search/%ED%95%9C%EC%84%B1%EC%9E%90%EB%8F%99%EC%B0%A8%20%EC%84%9C%EC%B4%88%EC%A0%84%EC%8B%9C%EC%9E%A5" target="_blank" rel="noopener">카카오맵</a>
-          <a class="btn btn-line" href="#testdrive">시승 신청</a>
+        <h2 class="h2">서초 전시장</h2>
+        <p class="visit-addr">서울 서초구 반포대로 52<br />서초한성모터타워 · 예술의전당 인근</p>
+        <div class="visit-btns">
+          <a class="btn btn-dark" href="https://map.naver.com/p/search/%ED%95%9C%EC%84%B1%EC%9E%90%EB%8F%99%EC%B0%A8%20%EC%84%9C%EC%B4%88%20%EC%A0%84%EC%8B%9C%EC%9E%A5" target="_blank" rel="noopener">네이버 지도</a>
+          <a class="btn btn-ghost" href="https://map.kakao.com/link/search/%ED%95%9C%EC%84%B1%EC%9E%90%EB%8F%99%EC%B0%A8%20%EC%84%9C%EC%B4%88%EC%A0%84%EC%8B%9C%EC%9E%A5" target="_blank" rel="noopener">카카오맵</a>
         </div>
       </div>
-      <div class="map-box">
-        <div class="map-ph" role="img" aria-label="서초 전시장 위치 안내">
-          <span>SEOCHO · 반포대로 52</span>
-          <b>한성자동차 서초 전시장</b>
-          <em>지도에서 길찾기를 눌러 주세요</em>
-        </div>
-      </div>
+      <dl class="visit-info">
+        <div><dt>영업시간</dt><dd>평일 09:00–19:00<br />토·일·공휴일 10:00–19:00</dd></div>
+        <div><dt>담당</dt><dd><a href="tel:01091971740">김태훈 부장 010-9197-1740</a></dd></div>
+        <div><dt>전시장</dt><dd><a href="tel:025505000">02-550-5000</a></dd></div>
+        <div><dt>서비스 예약</dt><dd><a href="tel:15223421">한성자동차 통합 고객센터 1522-3421</a><br /><a href="tel:025800810">방배내방서비스센터 02-580-0810</a></dd></div>
+      </dl>
     </div>
   </div>
 </section>
 </main>
 
-<footer class="site-foot">
-  <div class="wrap foot-in">
-    <div>
-      <p class="foot-name">김태훈 부장 <span>| 메르세데스-벤츠 한성자동차 서초 전시장 2팀</span></p>
-      <p class="foot-meta">서울 서초구 반포대로 52 (서초동, 서초한성모터타워) · 010-9197-1740 · <a href="https://www.instagram.com/benz_sch_kth/" target="_blank" rel="noopener">@benz_sch_kth</a> · <a href="https://www.youtube.com/channel/UCoKdqiQ70M4n2aPrkfadJhA" target="_blank" rel="noopener">유튜브</a></p>
-    </div>
-    <div class="foot-links">
-      <a href="tel:01091971740">전화</a>
-      <a href="sms:01091971740?body=" data-sms="foot">문자</a>
+<footer class="foot">
+  <div class="wrap">
+    <p class="foot-links">
       <a href="https://www.instagram.com/benz_sch_kth/" target="_blank" rel="noopener">인스타그램</a>
       <a href="https://www.youtube.com/channel/UCoKdqiQ70M4n2aPrkfadJhA" target="_blank" rel="noopener">유튜브</a>
       <a href="#" target="_blank" rel="noopener" data-litly hidden>리틀리</a>
-      <a href="#lineup">차종·트림</a>
-    </div>
-  </div>
-  <div class="wrap foot-note">
-    <p>본 페이지는 김태훈 부장의 개인 상담 페이지입니다. 표시된 가격은 2026년 11월 16일 메르세데스-벤츠 코리아 권장 소비자 가격표(부가세 포함) 기준이며, 사전 예고 없이 변경될 수 있습니다. 실제 계약 조건·재고·금융 조건은 상담 시 확정됩니다.</p>
-    <p>© <span id="year">2026</span> 김태훈 부장. Mercedes-Benz 및 관련 상표는 Mercedes-Benz Group AG의 자산입니다.</p>
+      <a href="#" data-kakao>카카오톡 상담</a>
+    </p>
+    <p>김태훈 부장 · 메르세데스-벤츠 공식 딜러 한성자동차 서초 전시장 2팀 · 개인 영업 상담 페이지이며 회사 공식 사이트가 아닙니다.</p>
+    <p id="footBasis">가격: 2026.11.16 메르세데스-벤츠 코리아 권장 소비자가격(부가세 포함). 이달 조건·재고는 표시된 기준일의 값이며, 실제 배정과 최종 견적은 상담으로 확정됩니다. 차량 이미지: 메르세데스-벤츠 코리아 공식 카탈로그.</p>
   </div>
 </footer>
 
-<!-- 플로팅 상담 바 -->
-<div class="fab-bar" id="fabBar">
-  <button class="fab-note" type="button" data-open-note hidden>
-    <span class="fab-badge" data-note-count>0</span>
-    <span>상담노트</span>
-  </button>
-  <a class="fab-btn fab-kakao" id="fabKakao" href="sms:01091971740?body=" data-sms="fab">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5c-5 0-9 3.2-9 7.1 0 2.5 1.6 4.7 4.1 6l-.9 3.4c-.1.3.3.6.6.4l4-2.7c.4 0 .8.1 1.2.1 5 0 9-3.2 9-7.1S17 3.5 12 3.5z"/></svg>
-    <span id="fabKakaoTxt">카톡 상담</span>
+<!-- 모바일 하단 상담 바 -->
+<div class="dock" id="dock">
+  <a class="dock-btn dock-kakao" href="#" data-kakao>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5c-5 0-9 3.2-9 7.1 0 2.5 1.6 4.7 4.1 6l-.9 3.4c-.1.3.3.6.6.4l4-2.7c.4 0 .8.1 1.2.1 5 0 9-3.2 9-7.1S17 3.5 12 3.5z"/></svg>카톡 상담
   </a>
-  <a class="fab-btn fab-tel" href="tel:01091971740">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.5.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.4c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.5.1.4 0 .8-.3 1l-2.1 2.3z"/></svg>
-    전화 상담
+  <a class="dock-btn dock-tel" href="tel:01091971740">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.5.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.4c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.5.1.4 0 .8-.3 1l-2.1 2.3z"/></svg>전화 상담
   </a>
 </div>
 
-<!-- 차종 상세 모달 -->
-<div class="modal" id="modelModal" hidden>
-  <div class="modal-back" data-close-modal></div>
-  <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <button class="modal-x" type="button" aria-label="닫기" data-close-modal>×</button>
-    <div class="modal-body" id="modalBody"></div>
-  </div>
-</div>
-
-<!-- 상담노트 모달 -->
-<div class="modal" id="noteModal" hidden>
-  <div class="modal-back" data-close-note></div>
-  <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="noteTitle">
-    <button class="modal-x" type="button" aria-label="닫기" data-close-note>×</button>
-    <div class="modal-body">
-      <p class="eyebrow">CONSULT NOTE</p>
-      <h2 id="noteTitle" class="modal-h">상담노트</h2>
-      <p class="modal-sub">담아 둔 내용을 한 번에 문자로 보내실 수 있습니다. 담은 항목이 없어도 바로 상담 가능합니다.</p>
-      <div id="noteItems" class="note-items"></div>
-      <div class="note-preview" id="notePreview"></div>
-      <div class="btn-row">
-        <button class="btn btn-gold" type="button" data-send="note">상담노트 문자 보내기</button>
-        <button class="btn btn-line" type="button" data-copy="note">복사</button>
-        <button class="btn btn-line" type="button" id="noteClear">비우기</button>
-      </div>
-      <p class="fine">문자 앱에서 내용을 확인한 뒤 보내기만 누르시면 됩니다.</p>
+<!-- 모델 상세 (구매 구성) -->
+<div class="sheet" id="pdp" hidden>
+  <div class="sheet-back" data-close></div>
+  <div class="sheet-panel pdp" role="dialog" aria-modal="true" aria-labelledby="pdpName">
+    <div class="sheet-bar">
+      <button type="button" class="sheet-x" data-close aria-label="닫기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     </div>
+    <div class="pdp-body" id="pdpBody"></div>
   </div>
 </div>
 
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
-<datalist id="modelNames"></datalist>
+<!-- 요청 시트 (시승·대차·재고·서비스) -->
+<div class="sheet" id="req" hidden>
+  <div class="sheet-back" data-close></div>
+  <div class="sheet-panel req" role="dialog" aria-modal="true" aria-labelledby="reqTitle">
+    <div class="sheet-bar">
+      <button type="button" class="sheet-x" data-close aria-label="닫기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <div class="req-body" id="reqBody"></div>
+  </div>
+</div>
 
-<script src="assets/js/links.js?v=20261206q"></script>
-<script src="assets/js/data.js?v=20261206s"></script>
-<script src="assets/js/app.js?v=20261206s"></script>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="assets/js/links.js?v=20261207a"></script>
+<script src="assets/js/data.js?v=20261207a"></script>
+<script src="assets/js/site.js?v=20261207a"></script>
+<script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); });
+  }
+</script>
 </body>
 </html>
