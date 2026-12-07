@@ -463,9 +463,6 @@ textarea.input{resize:vertical;line-height:1.6}
 .modal-x:hover{border-color:var(--gold);color:var(--gold-deep);background:var(--gold-tint)}
 .modal-body{padding:32px 32px 28px}
 
-
-}
-
 /* feature sheet — 메인 스크롤 밖 기능(견적·시승·대차 등)을 모달로 */
 .feat-modal .modal-body{padding-top:48px}
 .sec.in-modal{padding:0;background:transparent;border:0}
