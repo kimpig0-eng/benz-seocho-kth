@@ -1327,7 +1327,7 @@
     $$('[data-promo-month]').forEach(function (el) { if (month) el.textContent = (+month) + '월 프로모션'; });
     box.innerHTML = GROUPS.map(function (g) {
       var rows = FAM.filter(function (f) { return (f.grp || 'sedan') === g[0]; }).map(function (f) {
-        var best = null, low = null, loy = { cr: 0, ti: 0, cq: 0 }, jc = false, ew = false;
+        var best = null, low = null, loy = { cr: [], ti: [], cq: [] }, jc = false, ew = false;
         f.trims.forEach(function (t) {
           ['35', '5', '27'].forEach(function (b) {
             var pr = promoOf(t, b);
@@ -1336,7 +1336,7 @@
             var rate = amt / pr.pr;
             if (amt > 0 && (!best || rate > best.rate)) best = { rate: rate, amt: pr.amt && !coreRate(pr) ? pr.amt : 0 };
             if (!low || applied(pr) < low) low = applied(pr);
-            loy.cr = Math.max(loy.cr, pr.cr || 0); loy.ti = Math.max(loy.ti, pr.ti || 0); loy.cq = Math.max(loy.cq, pr.cq || 0);
+            loy.cr.push(pr.cr || 0); loy.ti.push(pr.ti || 0); loy.cq.push(pr.cq || 0);
             jc = jc || !!pr.jc; ew = ew || !!pr.ew;
           });
         });
@@ -1352,7 +1352,14 @@
         var chips = [];
         if (r.jc) chips.push('<i class="pb-chip">무이자 할부</i>');
         if (r.ew) chips.push('<i class="pb-chip">보증연장</i>');
-        var lc = loyaltyChips(r.loy, 'pb-chip pb-chip-loy');
+        // 트림마다 다르면 범위로 표시 (예: 재구매 +1~2% — AMG 등 TEV+ 모델만 +2%), 일부 트림만 해당되면 "일부"
+        var lc = LOY.map(function (k) {
+          var v = r.loy[k[0]], hi = Math.max.apply(null, v.concat(0)), pos = v.filter(function (x) { return x > 0; });
+          if (!hi) return '';
+          var lo = Math.min.apply(null, pos), pc = function (x) { return Math.round(x * 100); };
+          var txt = pos.length < v.length ? '+' + (pc(lo) === pc(hi) ? '' : pc(lo) + '~') + pc(hi) + '% (일부)' : '+' + (pc(lo) === pc(hi) ? '' : pc(lo) + '~') + pc(hi) + '%';
+          return '<i class="pb-chip pb-chip-loy">' + k[1] + ' ' + txt + '</i>';
+        }).join('');
         if (lc) chips.push(lc);
         return '<li><button type="button" class="pb-row" data-fam="' + f.id + '">' +
           '<span class="pb-name">' + esc(f.name) + (f.ko && f.ko !== f.name && f.ko.replace(/\s/g, '') !== f.name.replace(/\s/g, '') ? '<small>' + esc(f.ko) + '</small>' : '') + '</span>' +
