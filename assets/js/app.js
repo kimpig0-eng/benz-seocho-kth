@@ -894,6 +894,8 @@
     var head = $('#siteHead');
     var onScroll = function () {
       if (head) head.classList.toggle('scrolled', window.scrollY > 20);
+      // 첫 화면(메뉴 줄이 아직 아래에 있을 때)에는 아래 상담 버튼을 숨겨 메뉴 줄과 겹치지 않게
+      if (head) document.body.classList.toggle('at-hero', head.getBoundingClientRect().top > 1);
       var y = window.scrollY + 160;
       var cur = '';
       $$('main section[id]').forEach(function (s) {
@@ -910,6 +912,12 @@
     var menuBtn = $('#menuBtn'), siteMenu = $('#siteMenu'), scrim = $('#menuScrim');
     function setMenu(open) {
       if (!menuBtn || !siteMenu) return;
+      if (open && head) {
+        // 메뉴 줄이 아직 화면 위에 붙기 전이면, 메뉴 줄을 맨 위로 올린 뒤 펼침
+        var ht = head.getBoundingClientRect().top;
+        if (ht > 0) window.scrollTo({ top: window.scrollY + ht, behavior: 'instant' });
+        siteMenu.style.top = Math.max(0, head.getBoundingClientRect().bottom) + 'px';
+      }
       siteMenu.classList.toggle('open', open);
       if (scrim) scrim.classList.toggle('open', open);
       menuBtn.setAttribute('aria-expanded', String(open));

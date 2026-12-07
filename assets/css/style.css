@@ -46,7 +46,7 @@ svg{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-l
 
 /* ---------- header ---------- */
 .site-head{
-  position:fixed;inset:0 0 auto;z-index:90;
+  position:sticky;top:0;z-index:90;
   backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
   background:rgba(255,255,255,.93);border-bottom:1px solid transparent;transition:.3s;
 }
@@ -125,7 +125,7 @@ svg{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-l
 
 /* ---------- hero ---------- */
 /* full-bleed hero film */
-.hero{position:relative;height:calc(100vh - 58px);height:calc(100svh - 58px);min-height:520px;margin-top:58px;scroll-margin-top:58px;overflow:hidden;background:#06070a}
+.hero{position:relative;height:calc(100vh - 58px);height:calc(100svh - 58px);min-height:520px;overflow:hidden;background:#06070a}
 .hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 58%;background:#06070a}
 /* YouTube 세로 쇼츠 히어로 */
 .hero-yt{position:absolute;inset:0;overflow:hidden;background:#06070a}
@@ -615,7 +615,7 @@ textarea.input{resize:vertical;line-height:1.6}
   .quick-nav{width:calc(100% - 28px);border-radius:13px;margin-bottom:-20px}
   .qn-in{padding:8px 10px;gap:6px}
   .qn{font-size:12px;padding:6px 12px}
-  .hero{height:calc(100svh - 56px);min-height:460px;margin-top:56px}
+  .hero{height:calc(100svh - 56px);min-height:460px}
   .hero-video{object-position:center 62%}
   .yt-bg{inset:0}
   .hero-ctl{right:10px;top:10px;gap:5px}
@@ -944,3 +944,7 @@ details.spec-box[open] summary::after{content:" −"}
   .pb-groups{grid-template-columns:1fr;gap:12px}
   .pb-group{padding:14px 12px 6px}
 }
+
+/* 메뉴 줄을 첫 화면 아래로 — 첫 화면에서는 아래 상담 버튼 숨김 */
+.fab-bar{transition:opacity .25s ease,transform .25s ease,visibility .25s}
+body.at-hero .fab-bar{opacity:0;visibility:hidden;pointer-events:none;transform:translateY(14px)}

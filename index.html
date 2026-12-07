@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@300;400;600&display=swap" />
-<link rel="stylesheet" href="assets/css/style.css?v=20261207board" />
+<link rel="stylesheet" href="assets/css/style.css?v=20261207head" />
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -49,53 +49,6 @@
 <body>
 <a class="skip" href="#lineup">차종 상담자료로 바로가기</a>
 
-<header class="site-head" id="siteHead">
-  <div class="head-in">
-    <button class="menu-btn" id="menuBtn" type="button" aria-label="전체 메뉴 열기" aria-expanded="false" aria-controls="siteMenu">
-      <span class="burger" aria-hidden="true"><i></i><i></i></span>
-      <em class="mb-txt">메뉴</em>
-    </button>
-    <a class="brand" href="#home" aria-label="메르세데스-벤츠 한성자동차 서초 · 처음으로">
-      <svg class="mb-star" viewBox="0 0 100 100" aria-hidden="true">
-        <defs>
-          <linearGradient id="mbMetal" gradientUnits="userSpaceOnUse" x1="6" y1="4" x2="94" y2="98">
-            <stop offset="0" stop-color="#cfd7e0"/>
-            <stop offset=".18" stop-color="#6b7683"/>
-            <stop offset=".36" stop-color="#252b33"/>
-            <stop offset=".52" stop-color="#a7b1bd"/>
-            <stop offset=".68" stop-color="#39414b"/>
-            <stop offset=".84" stop-color="#9aa4b0"/>
-            <stop offset="1" stop-color="#151a1f"/>
-          </linearGradient>
-        </defs>
-        <g class="mb-back">
-          <circle cx="50" cy="50" r="45"/>
-          <path d="M50 50V5"/>
-          <path d="M50 50 11 72.5"/>
-          <path d="M50 50l39 22.5"/>
-        </g>
-        <g class="mb-face">
-          <circle cx="50" cy="50" r="45"/>
-          <path d="M50 50V5"/>
-          <path d="M50 50 11 72.5"/>
-          <path d="M50 50l39 22.5"/>
-          <circle cx="50" cy="50" r="3" stroke-width="2.2"/>
-        </g>
-      </svg>
-    </a>
-    <div class="head-act">
-      <a class="head-ico" href="#lineup" aria-label="차종 검색" title="차종 검색">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
-      </a>
-      <a class="head-ico" href="#showroom" aria-label="전시장 안내" title="전시장 안내">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
-      </a>
-      <a class="head-ico" href="tel:01091971740" aria-label="전화 010-9197-1740" title="전화 상담">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.5.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.4c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.5.1.4 0 .8-.3 1l-2.1 2.3z"/></svg>
-      </a>
-    </div>
-  </div>
-</header>
 
 <!-- 전체 메뉴 (햄버거) -->
 <div class="menu-scrim" id="menuScrim" aria-hidden="true"></div>
@@ -153,6 +106,55 @@
     </a>
   </div>
 </section>
+
+<!-- 메뉴 줄: 첫 화면 영상 바로 아래, 내리면 위에 붙음 -->
+<header class="site-head" id="siteHead">
+  <div class="head-in">
+    <button class="menu-btn" id="menuBtn" type="button" aria-label="전체 메뉴 열기" aria-expanded="false" aria-controls="siteMenu">
+      <span class="burger" aria-hidden="true"><i></i><i></i></span>
+      <em class="mb-txt">메뉴</em>
+    </button>
+    <a class="brand" href="#home" aria-label="메르세데스-벤츠 한성자동차 서초 · 처음으로">
+      <svg class="mb-star" viewBox="0 0 100 100" aria-hidden="true">
+        <defs>
+          <linearGradient id="mbMetal" gradientUnits="userSpaceOnUse" x1="6" y1="4" x2="94" y2="98">
+            <stop offset="0" stop-color="#cfd7e0"/>
+            <stop offset=".18" stop-color="#6b7683"/>
+            <stop offset=".36" stop-color="#252b33"/>
+            <stop offset=".52" stop-color="#a7b1bd"/>
+            <stop offset=".68" stop-color="#39414b"/>
+            <stop offset=".84" stop-color="#9aa4b0"/>
+            <stop offset="1" stop-color="#151a1f"/>
+          </linearGradient>
+        </defs>
+        <g class="mb-back">
+          <circle cx="50" cy="50" r="45"/>
+          <path d="M50 50V5"/>
+          <path d="M50 50 11 72.5"/>
+          <path d="M50 50l39 22.5"/>
+        </g>
+        <g class="mb-face">
+          <circle cx="50" cy="50" r="45"/>
+          <path d="M50 50V5"/>
+          <path d="M50 50 11 72.5"/>
+          <path d="M50 50l39 22.5"/>
+          <circle cx="50" cy="50" r="3" stroke-width="2.2"/>
+        </g>
+      </svg>
+    </a>
+    <div class="head-act">
+      <a class="head-ico" href="#lineup" aria-label="차종 검색" title="차종 검색">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
+      </a>
+      <a class="head-ico" href="#showroom" aria-label="전시장 안내" title="전시장 안내">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
+      </a>
+      <a class="head-ico" href="tel:01091971740" aria-label="전화 010-9197-1740" title="전화 상담">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.5.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.4c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.5.1.4 0 .8-.3 1l-2.1 2.3z"/></svg>
+      </a>
+    </div>
+  </div>
+</header>
 
 <!-- ============ 소개 ============ -->
 <section class="intro" id="intro">
@@ -803,6 +805,6 @@
 
 <script src="assets/js/links.js?v=20261206q"></script>
 <script src="assets/js/data.js?v=20261207mbk"></script>
-<script src="assets/js/app.js?v=20261207board"></script>
+<script src="assets/js/app.js?v=20261207head"></script>
 </body>
 </html>
