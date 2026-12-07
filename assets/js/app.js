@@ -640,16 +640,71 @@
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
 
-    // menu
-    var menuBtn = $('#menuBtn'), nav = $('#nav');
-    if (menuBtn && nav) {
-      menuBtn.addEventListener('click', function () {
-        var open = nav.classList.toggle('open');
-        menuBtn.setAttribute('aria-expanded', String(open));
+    // hamburger menu
+    var menuBtn = $('#menuBtn'), siteMenu = $('#siteMenu'), scrim = $('#menuScrim');
+    function setMenu(open) {
+      if (!menuBtn || !siteMenu) return;
+      siteMenu.classList.toggle('open', open);
+      if (scrim) scrim.classList.toggle('open', open);
+      menuBtn.setAttribute('aria-expanded', String(open));
+      menuBtn.setAttribute('aria-label', open ? '전체 메뉴 닫기' : '전체 메뉴 열기');
+      siteMenu.setAttribute('aria-hidden', String(!open));
+      document.body.classList.toggle('menu-open', open);
+    }
+    if (menuBtn && siteMenu) {
+      menuBtn.addEventListener('click', function () { setMenu(!siteMenu.classList.contains('open')); });
+      if (scrim) scrim.addEventListener('click', function () { setMenu(false); });
+      siteMenu.addEventListener('click', function (e) {
+        if (e.target.closest('a, button')) setMenu(false);
       });
-      nav.addEventListener('click', function (e) {
-        if (e.target.tagName === 'A') { nav.classList.remove('open'); menuBtn.setAttribute('aria-expanded', 'false'); }
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && siteMenu.classList.contains('open')) { setMenu(false); menuBtn.focus(); }
       });
+    }
+
+    // hero film
+    var hf = $('#heroVideo');
+    if (hf) {
+      var tryPlay = function () { var p = hf.play(); if (p && p.catch) p.catch(function () { }); };
+      tryPlay();
+      document.addEventListener('pointerdown', function once() {
+        if (hf.paused) tryPlay();
+        document.removeEventListener('pointerdown', once);
+      });
+
+      var sndBtn = $('#heroSnd');
+      if (sndBtn) {
+        sndBtn.addEventListener('click', function () {
+          hf.muted = !hf.muted;
+          var on = !hf.muted;
+          sndBtn.setAttribute('aria-pressed', String(on));
+          sndBtn.setAttribute('aria-label', on ? '영상 소리 끄기' : '영상 소리 켜기');
+          sndBtn.setAttribute('title', on ? '영상 소리 끄기' : '영상 소리 켜기');
+          if (on) tryPlay();
+        });
+      }
+
+      var fsBtn = $('#heroFs');
+      if (fsBtn) {
+        fsBtn.addEventListener('click', function () {
+          if (document.fullscreenElement || document.webkitFullscreenElement) {
+            (document.exitFullscreen || document.webkitExitFullscreen || function () { }).call(document);
+          } else if (hf.requestFullscreen) {
+            hf.requestFullscreen().catch(function () { });
+          } else if (hf.webkitEnterFullscreen) {
+            hf.webkitEnterFullscreen();
+          }
+        });
+      }
+
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(function (entries) {
+          entries.forEach(function (en) {
+            if (en.isIntersecting) { if (hf.paused) tryPlay(); }
+            else if (!hf.paused) hf.pause();
+          });
+        }, { threshold: 0.05 }).observe(hf);
+      }
     }
 
     // tabs

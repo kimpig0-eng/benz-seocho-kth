@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@300;400;600&display=swap" />
-<link rel="stylesheet" href="assets/css/style.css?v=20261206s" />
+<link rel="stylesheet" href="assets/css/style.css?v=20261207a" />
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -51,6 +51,10 @@
 
 <header class="site-head" id="siteHead">
   <div class="head-in">
+    <button class="menu-btn" id="menuBtn" type="button" aria-label="전체 메뉴 열기" aria-expanded="false" aria-controls="siteMenu">
+      <span class="burger" aria-hidden="true"><i></i><i></i><i></i></span>
+      <em class="mb-txt">메뉴</em>
+    </button>
     <a class="brand" href="#home" aria-label="처음으로">
       <span class="brand-mark">김태훈 부장</span>
       <span class="brand-txt">메르세데스-벤츠<b>한성자동차 서초</b></span>
@@ -75,6 +79,29 @@
   </div>
 </header>
 
+<!-- 전체 메뉴 (햄버거) -->
+<div class="menu-scrim" id="menuScrim" aria-hidden="true"></div>
+<div class="site-menu" id="siteMenu" aria-hidden="true">
+  <div class="sm-in">
+    <ul class="sm-list">
+      <li><a href="#lineup">전체 모델<span>LINE-UP</span></a></li>
+      <li><a href="#quote">견적 · 금융<span>QUOTE</span></a></li>
+      <li><a href="#tradein">중고차 대차<span>TRADE-IN</span></a></li>
+      <li><a href="#testdrive">시승 신청<span>TEST DRIVE</span></a></li>
+      <li><a href="#stock">재고 · 입고 알림<span>STOCK</span></a></li>
+      <li><a href="#service">서비스 · AS<span>SERVICE</span></a></li>
+      <li><a href="#delivery">출고 3단계 케어<span>DELIVERY</span></a></li>
+      <li><a href="#showroom">전시장 안내<span>SHOWROOM</span></a></li>
+      <li><button type="button" data-open-note>고객 상담노트<span>NOTE</span></button></li>
+    </ul>
+    <div class="sm-foot">
+      <a href="tel:01091971740"><b>010-9197-1740</b> 전화·문자</a>
+      <i class="sm-dot" aria-hidden="true"></i>
+      <a href="#showroom">서울 서초구 반포대로 52 · 한성자동차 서초</a>
+    </div>
+  </div>
+</div>
+
 <!-- 고정 퀵 내비게이션 -->
 <nav class="quick-nav" aria-label="빠른 메뉴">
   <div class="qn-in">
@@ -93,6 +120,24 @@
 <!-- ============ HERO ============ -->
 <section class="hero" id="home">
   <div class="hero-bg" aria-hidden="true"></div>
+
+  <div class="wrap hero-film">
+    <figure class="hf-in" id="heroFilm">
+      <video id="heroVideo" width="1280" height="720" autoplay muted loop playsinline preload="metadata" poster="assets/hero-benz-poster.jpg" aria-label="메르세데스-벤츠 S-Class 시네마틱 영상">
+        <source src="assets/hero-benz.mp4" type="video/mp4" />
+      </video>
+      <div class="hf-ctl">
+        <button class="hf-btn" id="heroSnd" type="button" aria-pressed="false" aria-label="영상 소리 켜기" title="영상 소리 켜기">
+          <svg class="i-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.4h3.3L12 5.4v13.2l-4.7-4H4z"/><path d="M16.2 9.6l4.4 4.8M20.6 9.6l-4.4 4.8"/></svg>
+          <svg class="i-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.4h3.3L12 5.4v13.2l-4.7-4H4z"/><path d="M15.6 8.6a4.9 4.9 0 0 1 0 6.8M18.2 6a8.4 8.4 0 0 1 0 12"/></svg>
+        </button>
+        <button class="hf-btn" id="heroFs" type="button" aria-label="영상 전체 화면으로 보기" title="영상 전체 화면으로 보기">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H4v5M15 4h5v5M15 20h5v-5M9 20H4v-5"/></svg>
+        </button>
+      </div>
+    </figure>
+  </div>
+
   <div class="wrap hero-in">
     <div class="hero-figure">
       <picture>
@@ -739,6 +784,6 @@
 
 <script src="assets/js/links.js?v=20261206q"></script>
 <script src="assets/js/data.js?v=20261206s"></script>
-<script src="assets/js/app.js?v=20261206s"></script>
+<script src="assets/js/app.js?v=20261207a"></script>
 </body>
 </html>
