@@ -221,7 +221,8 @@
       if (maxRate) badge += '<span class="tagx promo">12월 최대 -' + Math.round(maxRate * 100) + '%</span>';
 
       var inStock = f.trims.filter(function (t) { return t.s === 'in'; }).length;
-      var meta = ['트림 ' + f.trims.length + '개'];
+      var trimN = f.trims.filter(function (t) { return !!t.pr; }).length || f.trims.length;
+      var meta = ['트림 ' + trimN + '개'];
       if (inStock) meta.push('<b class="ok">재고 ' + inStock + '</b>');
 
       var nameCount = {};
@@ -240,7 +241,7 @@
         (low
           ? '<span class="mcard-from"><small>12월 최저</small>' + eok(low.pr.fp) + '</span>' +
             '<span class="mcard-trims">' + rows + '</span>' +
-            '<span class="mcard-more">전체 ' + f.trims.length + '개 트림 보기 →</span>'
+            '<span class="mcard-more">전체 ' + trimN + '개 트림 보기 →</span>'
           : '<span class="mcard-from"><small>권장가</small>' + eok(f.trims[0].p) + '</span>' +
             '<span class="mcard-more">트림·가격 보기 →</span>') +
         '</span></button>';
@@ -248,7 +249,11 @@
     $('#gridEmpty').hidden = list.length > 0;
     $$('.tab').forEach(function (t) { t.classList.toggle('is-dim', !!state.q); });
 
-    var famN = FAM.length, trimN = FAM.reduce(function (a, f) { return a + f.trims.length; }, 0);
+    var famN = FAM.length;
+    var trimN = FAM.reduce(function (a, f) {
+      var c = f.trims.length ? f.trims.filter(function (t) { return !!t.pr; }).length : 0;
+      return a + (c || f.trims.length);
+    }, 0);
     $$('[data-fam-count]').forEach(function (el) { el.textContent = famN; });
     $$('[data-trim-count]').forEach(function (el) { el.textContent = trimN; });
     var stat = $('#lineupStat');
