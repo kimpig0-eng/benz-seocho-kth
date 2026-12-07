@@ -530,16 +530,80 @@
   /* ---------------- quote calculator ---------------- */
   var payMode = 'cash';
 
+  /* 지역별 공채(비영업용 승용·신규등록) 매입 비율 — 부가세 제외 차량가(취득세 과세표준) 대비.
+     null = 조례 확인 필요(상담 시 안내). 2026년 기준 공개 자료 정리, 조례 개정 시 이 표만 고치면 됩니다. */
+  var BOND = {
+    '서울': { b: '도시철도채권', small: 0, mid: 0.12, large: 0.20, ev: 'seoul' },
+    '경기': { b: '지역개발채권', small: 0, mid: 0.08, large: 0.12, ev: null },
+    '인천': { b: '지역개발채권', small: 0, mid: 0, large: 0.05, ev: null },
+    '부산': { b: '도시철도채권', small: 0, mid: 0, large: 0, ev: 0 },
+    '대구': { b: '도시철도채권', small: 0, mid: 0, large: 0.05, ev: null },
+    '광주': { b: '지역개발채권', small: 0, mid: 0.04, large: 0.05, ev: null },
+    '대전': { b: '지역개발채권', small: 0, mid: 0.12, large: 0.20, ev: null },
+    '울산': { b: '지역개발채권', small: 0, mid: 0.08, large: 0.12, ev: null },
+    '세종': { b: '지역개발채권', small: 0, mid: 0.08, large: 0.12, ev: null },
+    '강원': { b: '지역개발채권', small: 0, mid: 0.08, large: 0.12, ev: null },
+    '충북': { b: '지역개발채권', small: 0, mid: 0.06, large: 0.12, ev: null },
+    '충남': { b: '지역개발채권', small: 0, mid: 0.04, large: 0.05, ev: null },
+    '전북': { b: '지역개발채권', small: 0, mid: 0.04, large: 0.05, ev: null },
+    '전남': { b: '지역개발채권', small: 0, mid: 0.06, large: 0.10, ev: null },
+    '경북': { b: '지역개발채권', small: 0, mid: 0.04, large: 0.08, ev: null },
+    '경남': { b: '지역개발채권', small: 0, mid: null, large: null, ev: null },
+    '제주': { b: '지역개발채권', small: 0, mid: null, large: null, ev: null }
+  };
+  /* 트림 이름으로 배기량 구분 추정 (벤츠 국내 판매 엔진 기준) */
+  function ccOf(name) {
+    var n = String(name || '');
+    if (fuelOf(n) === '전기' || /^EQ[A-Z]\b|\bEQ[A-Z] \d/.test(n)) return 'ev';
+    if (/^GLE 350\b/.test(n)) return 'mid'; // 2.0 가솔린
+    if (/^(Mercedes-)?AMG /.test(n)) {
+      if (/\b(35|43|45)\b/.test(n) || /\b(C|GLC) 63\b/.test(n)) return 'mid';
+      return 'large';
+    }
+    if (/Maybach/.test(n)) return 'large';
+    var m = n.match(/\b(\d{3})\b/);
+    if (!m) return 'mid';
+    var v = +m[1];
+    if (v <= 300) return 'mid';
+    if ((v === 350 || v === 400) && new RegExp('\\b' + v + ' e\\b').test(n)) return 'mid'; // 2.0 PHEV
+    return 'large';
+  }
+  function setCc(name) { var el = $('#qCc'); if (el && name) el.value = ccOf(name); }
+  var CC_TXT = { small: '1,600cc 미만', mid: '1,600~2,000cc', large: '2,000cc 이상', ev: '전기차' };
+
+  function bondOf(region, cc, supply) {
+    var r = BOND[region] || BOND['서울'];
+    var rate = r[cc], deduct = 0;
+    if (cc === 'ev' && rate === 'seoul') { rate = r.large; deduct = 2500000; }
+    if (rate == null) return { known: false, bond: r.b };
+    var buy = Math.max(0, Math.round(supply * rate / 10000) * 10000 - deduct);
+    return { known: true, bond: r.b, rate: rate, buy: buy, deduct: deduct };
+  }
+
   function calcState() {
     var priceMan = parseFloat(($('#qPrice') || {}).value) || 0;
     var disc = parseFloat(($('#qDisc') || {}).value) || 0;
     var term = parseInt(($('#qTerm') || {}).value, 10) || 48;
     var dep = parseFloat(($('#qDep') || {}).value) || 0;
+    var region = ($('#qRegion') || {}).value || '서울';
+    var cc = ($('#qCc') || {}).value || 'mid';
+    var bondRate = parseFloat(($('#qBondRate') || {}).value);
+    if (isNaN(bondRate)) bondRate = 6;
     var base = priceMan * 10000;
     var applied = base * (1 - disc / 100);
-    var tax = applied * 0.07;
-    var total = applied + tax;
-    return { base: base, applied: applied, tax: tax, total: total, disc: disc, term: term, dep: dep };
+    var supply = applied / 1.1;               // 부가세 제외 = 취득세·공채 과세표준
+    var tax = supply * 0.07;
+    var bd = bondOf(region, cc, supply);
+    bd.cost = bd.known ? Math.round(bd.buy * bondRate / 100) : 0;
+    var total = applied + tax + bd.cost;
+    return { base: base, applied: applied, supply: supply, tax: tax, total: total, disc: disc, term: term, dep: dep,
+      region: region, cc: cc, bondRate: bondRate, bd: bd };
+  }
+  function bondLine(s) {
+    var bd = s.bd;
+    if (!bd.known) return s.region + ' ' + CC_TXT[s.cc] + ' 공채는 지역 조례 확인 후 상담 시 안내';
+    if (!bd.buy) return s.region + ' ' + CC_TXT[s.cc] + ' 공채 매입 면제';
+    return s.region + ' ' + bd.bond + ' ' + Math.round(bd.rate * 100) + '% 매입 ' + man(bd.buy) + (bd.deduct ? '(전기차 250만원 공제)' : '') + ' → 할인율 ' + s.bondRate + '% 부담 ' + man(bd.cost);
   }
 
   /* 금리·월 납입은 고객이 직접 조절하지 않고 상담에서 확정합니다. */
@@ -558,6 +622,10 @@
     rows += '<div class="calc-row"><span>차량가 (부가세 포함)</span><span>' + man(s.applied) + '</span></div>';
     if (s.disc > 0) rows += '<div class="calc-row"><span>할인 ' + s.disc + '% 적용</span><span>-' + man(s.base * s.disc / 100) + '</span></div>';
     rows += '<div class="calc-row"><span>취득세 (7% 참고)</span><span>' + man(s.tax) + '</span></div>';
+    if (!s.bd.known) rows += '<div class="calc-row"><span>공채 (' + esc(s.region) + ' · ' + CC_TXT[s.cc] + ')</span><span>상담 시 안내</span></div>';
+    else if (!s.bd.buy) rows += '<div class="calc-row"><span>공채 (' + esc(s.region) + ' · ' + CC_TXT[s.cc] + ')</span><span>면제</span></div>';
+    else rows += '<div class="calc-row"><span>공채 매입 (' + esc(s.region) + ' ' + Math.round(s.bd.rate * 100) + '%' + (s.bd.deduct ? ', 250만원 공제' : '') + ')</span><span>' + man(s.bd.buy) + '</span></div>' +
+      '<div class="calc-row"><span>공채 즉시매도 부담 (할인율 ' + s.bondRate + '%)</span><span>' + man(s.bd.cost) + '</span></div>';
     rows += '<div class="calc-row big"><span>예상 인수 금액</span><span>' + man(s.total) + '</span></div>';
 
     var extra = '';
@@ -590,6 +658,7 @@
       '· 결제 방식 : ' + payTxt,
       '· 차량가 : ' + man(s.base) + (s.disc > 0 ? ' (할인 ' + s.disc + '% 적용 → ' + man(s.applied) + ')' : ''),
       '· 취득세(7% 참고) : ' + man(s.tax),
+      '· 공채 : ' + bondLine(s),
       '· 예상 인수 금액 : ' + man(s.total)
     ];
     if (payMode === 'install') {
@@ -791,6 +860,11 @@
     if (opt && opt.dataset.price) price.value = opt.dataset.price;
     var disc = $('#qDisc');
     if (disc && opt && opt.dataset.rate != null && opt.dataset.rate !== '') disc.value = opt.dataset.rate;
+    var fq = findFamily(sel.value);
+    if (fq && fq.trims.length) {
+      var cheap = fq.trims.slice().sort(function (a, b) { return a.p - b.p; })[0];
+      setCc(cheap.n);
+    }
     renderCalc();
   }
 
@@ -921,6 +995,7 @@
             if (qs) qs.value = tr3.family.id;
             if (qp) qp.value = Math.round((prQ ? prQ.pr : tr3.price) / 10000);
             if (qd) qd.value = prQ ? Math.round(prQ.rt * 100) : (tr3.d || 0);
+            setCc(tr3.name || tr3.n || tr3.label);
             if (qm) {
               var line = '희망 트림: ' + tr3.label + ' (' + yearKo(tr3.year) + ' · ' + basisLabel(basisKey) + ')';
               if (prQ) line += '\n12월 최종가: ' + won(prQ.fp) + (prQ.mp != null ? ' / MBM ' + won(prQ.mp) : '');
@@ -1005,7 +1080,7 @@
       });
     });
 
-    ['#qPrice', '#qDisc', '#qTerm', '#qDep', '#qModel'].forEach(function (s) {
+    ['#qPrice', '#qDisc', '#qTerm', '#qDep', '#qModel', '#qRegion', '#qCc', '#qBondRate'].forEach(function (s) {
       var el = $(s);
       if (!el) return;
       el.addEventListener('input', function () { if (s === '#qModel') syncQuotePrice(); else renderCalc(); refreshPreviews(); });
