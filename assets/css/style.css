@@ -54,7 +54,7 @@ svg{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-l
 .head-in{position:relative;display:flex;align-items:center;gap:16px;height:58px;width:min(1320px,100% - 32px);margin-inline:auto}
 .brand{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:grid;place-items:center;width:44px;height:44px;transition:.22s}
 .brand:hover{transform:translate(-50%,-50%) scale(1.05)}
-.brand .mb-star{width:30px;height:30px;fill:none;stroke:url(#mbMetal);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 1px 1.5px rgba(120,90,40,.3))}
+.brand .mb-star{width:33px;height:33px;fill:none;stroke:url(#mbMetal);stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0.5px 0.8px rgba(20,26,32,.28))}
 .brand-mark{
   font-family:var(--serif);font-size:14px;letter-spacing:.18em;color:var(--gold-deep);
   border:1px solid var(--gold);padding:7px 10px 6px;line-height:1;background:#fff;
@@ -574,7 +574,7 @@ textarea.input{resize:vertical;line-height:1.6}
   .head-act .btn-gold{display:none}
   .head-live{display:none}
   .brand{width:40px;height:40px}
-  .brand .mb-star{width:27px;height:27px}
+  .brand .mb-star{width:31px;height:31px;stroke-width:3.6}
   .head-ico{width:36px;height:36px}
   .head-ico svg{width:18px;height:18px}
   .quick-nav{width:calc(100% - 28px);border-radius:13px;margin-bottom:-20px}
