@@ -224,8 +224,11 @@
       var meta = ['트림 ' + f.trims.length + '개'];
       if (inStock) meta.push('<b class="ok">재고 ' + inStock + '</b>');
 
+      var nameCount = {};
+      f.trims.forEach(function (t) { nameCount[t.n] = (nameCount[t.n] || 0) + 1; });
       var rows = promo.slice(0, 3).map(function (x) {
         var name = x.t.n.replace('Mercedes-AMG ', 'AMG ').replace('Mercedes-Maybach ', 'Maybach ');
+        if (nameCount[x.t.n] > 1) name += " '" + String(x.t.y).replace('MY', '');
         return '<span class="mt-row"><b>' + esc(name) + '</b><i>' + man(x.pr.fp) + '</i></span>';
       }).join('');
 
@@ -433,7 +436,7 @@
       var priceMain = pr ? pr.fp : t.p;
       var right = '<p class="trow-price is-cash"><small>' + (pr ? '12월 최종 차량가' : '권장 소비자가') + '</small>' + eok(priceMain) + '</p>';
       if (pr) {
-        right += '<p class="trow-p35"><s>' + eok(pr.pr) + '</s>' + (pr.rt ? ' · ' + Math.round(pr.rt * 100) + '% 할인 (-' + eok(pr.dc) + ')' : ' · 할인 없음') + '</p>';
+        right += '<p class="trow-p35"><s>' + eok(pr.pr) + '</s>' + (pr.rt ? ' · ' + Math.round(pr.rt * 100) + '% (' + eok(Math.abs(pr.dc)) + ' 할인)' : ' · 할인 없음') + '</p>';
         if (pr.opt) right += '<p class="trow-opt">옵션 추가금액 +' + eok(pr.opt) + ' 포함</p>';
         if (pr.mp != null) right += '<p class="trow-mbm"><small>MBM 추가할인</small>' + eok(pr.mp) + (pr.mr ? ' <em>-' + Math.round(pr.mr * 100) + '% (' + eok(pr.md) + ')</em>' : '') + '</p>';
         right += '<p class="trow-won">' + won(priceMain) + (pr.mp != null ? ' · MBM ' + won(pr.mp) : '') + '</p>';
@@ -1212,7 +1215,7 @@
         renderGrid();
         if (modal && !modal.hidden) renderModelModal();
         var note = $('#priceBasisNote');
-        if (note && MONTHLY.month) note.textContent = '가격표 2026-11-16 기준 · 이달 조건 ' + MONTHLY.month + ' 기준' + (MONTHLY.stockAsOf ? ' · 재고 ' + MONTHLY.stockAsOf + ' 확인' : '');
+        if (note) note.textContent = '12월 프로모션 가격표 기준' + (MONTHLY.month ? ' · 이달 조건 ' + MONTHLY.month : '') + (MONTHLY.stockAsOf ? ' · 재고 ' + MONTHLY.stockAsOf + ' 확인' : '');
       })
       .catch(function () { });
   }
