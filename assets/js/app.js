@@ -1302,9 +1302,59 @@
     });
   }
 
+
+  /* ---------------- 12월 차종별 프로모션 보드 (누르지 않아도 보이는 요약) ---------------- */
+  function renderPromoBoard() {
+    var box = $('#promoBoard');
+    if (!box) return;
+    var GROUPS = [['sedan', '세단'], ['suv', 'SUV'], ['ev', '전기차'], ['coupe', '쿠페·카브리올레·AMG']];
+    var month = ((DATA.promo && DATA.promo.month) || '').split('-')[1];
+    $$('[data-promo-month]').forEach(function (el) { if (month) el.textContent = (+month) + '월 프로모션'; });
+    box.innerHTML = GROUPS.map(function (g) {
+      var rows = FAM.filter(function (f) { return (f.grp || 'sedan') === g[0]; }).map(function (f) {
+        var best = null, low = null, loy = 0, jc = false, ew = false;
+        f.trims.forEach(function (t) {
+          ['35', '5', '27'].forEach(function (b) {
+            var pr = promoOf(t, b);
+            if (!pr) return;
+            var amt = pr.pr - applied(pr);
+            var rate = amt / pr.pr;
+            if (amt > 0 && (!best || rate > best.rate)) best = { rate: rate, amt: pr.amt && !coreRate(pr) ? pr.amt : 0 };
+            if (!low || applied(pr) < low) low = applied(pr);
+            loy = Math.max(loy, loyaltyMax(pr));
+            jc = jc || !!pr.jc; ew = ew || !!pr.ew;
+          });
+        });
+        return { f: f, best: best, low: low, loy: loy, jc: jc, ew: ew };
+      }).sort(function (a, b) { return (b.best ? b.best.rate : -1) - (a.best ? a.best.rate : -1); });
+      if (!rows.length) return '';
+      return '<div class="pb-group"><h3 class="pb-gh">' + g[1] + '</h3><ul class="pb-list">' + rows.map(function (r) {
+        var f = r.f;
+        var disc = r.best
+          ? (r.best.amt ? '<b class="pb-rate">' + eok(r.best.amt) + '</b>' : '<b class="pb-rate">최대 ' + Math.round(r.best.rate * 100) + '%</b>')
+          : '<b class="pb-rate pb-none">이달 할인 없음</b>';
+        var price = r.low ? '<span class="pb-price">' + eok(r.low) + '~</span>' : '<span class="pb-price pb-muted">권장가 ' + eok(Math.min.apply(null, f.trims.map(function (t) { return t.p; }))) + '~</span>';
+        var chips = [];
+        if (r.jc) chips.push('<i class="pb-chip">무이자 할부</i>');
+        if (r.ew) chips.push('<i class="pb-chip">보증연장</i>');
+        if (r.loy) chips.push('<i class="pb-chip pb-chip-loy">로열티 +' + Math.round(r.loy * 100) + '%</i>');
+        return '<li><button type="button" class="pb-row" data-fam="' + f.id + '">' +
+          '<span class="pb-name">' + esc(f.name) + (f.ko && f.ko !== f.name && f.ko.replace(/\s/g, '') !== f.name.replace(/\s/g, '') ? '<small>' + esc(f.ko) + '</small>' : '') + '</span>' +
+          '<span class="pb-mid">' + disc + price + '</span>' +
+          (chips.length ? '<span class="pb-chips">' + chips.join('') + '</span>' : '') +
+          '</button></li>';
+      }).join('') + '</ul></div>';
+    }).join('');
+    box.addEventListener('click', function (e) {
+      var row = e.target.closest('[data-fam]');
+      if (row) openModel(row.dataset.fam);
+    });
+  }
+
   function init() {
     applyLinks();
     renderGrid();
+    renderPromoBoard();
     loadMonthly();
     fillSelects();
     renderCalc();
