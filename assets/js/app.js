@@ -389,6 +389,20 @@
   function applied(pr) { return pr.mp != null ? pr.mp : pr.fp; }
   function coreRate(pr) { return (pr.rt || 0) + (pr.mr || 0); }
   /* 로열티 캠페인(재구매·트레이드인·타사 고객)은 미적용. Conquest는 재구매·트레이드인과 중복 불가 → 둘 중 큰 쪽 */
+  /* 법인 제휴(NFA-Affinity) 특별 할인 — data.js의 promo.aff. 기간이 지나면 자동으로 숨김 */
+  var AFF = (DATA.promo && DATA.promo.aff) || null;
+  function affActive() {
+    if (!AFF) return false;
+    var d = new Date(), today = d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+    return today >= AFF.from && today <= AFF.to;
+  }
+  function affRate(famId, t) {
+    if (!affActive()) return 0;
+    return AFF.rules.some(function (r) {
+      return r.f === famId && (!r.y || r.y === t.y) && (!r.ex || t.n.indexOf(r.ex) < 0);
+    }) ? AFF.rate : 0;
+  }
+  function affEnd() { return AFF ? (+AFF.to.split('-')[1]) + '/' + (+AFF.to.split('-')[2]) : ''; }
   var LOY = [['cr', '재구매'], ['ti', '트레이드인'], ['cq', '타 브랜드 고객']];
   function loyaltyChips(o, cls) {
     return LOY.filter(function (k) { return o[k[0]]; }).map(function (k) {
@@ -462,6 +476,8 @@
         var perks = [];
         if (pr.ew) perks.push('보증연장');
         if (pr.jc) perks.push('MBM 무이자 할부');
+        var ar = affRate(f.id, t);
+        if (ar) right += '<p class="trow-aff"><small>' + esc(AFF.groups.replace(/ /g, '')) + ' 임직원·CEO</small><b>+' + Math.round(ar * 100) + '% → 약 ' + eok(applied(pr) - pr.pr * ar) + '</b><em>' + affEnd() + '까지</em></p>';
         if (perks.length) right += '<p class="trow-perks">' + perks.map(function (x) { return '<span>✓ ' + x + '</span>'; }).join('') + '</p>';
         var lm = loyaltyMax(pr);
         if (lm) {
@@ -513,7 +529,7 @@
       '<p class="mm-note">메르세데스-벤츠 2026년 12월 프로모션 가격표 기준 · 부가세 포함 · 값 낮은 순' + asOf + '</p>' +
       '<div class="trim-groups">' + listHtml +
       '<p class="mm-promo-note"><b>12월 적용가</b> = 기본 캠페인(현금 할인) + 코어 캠페인(MBM 특별 할인, 메르세데스-벤츠 금융 이용 시). ' +
-      '<b>로열티 캠페인</b>(벤츠 재구매, 타던 차 트레이드인, 타 브랜드 고객)은 적용하지 않았고, 해당되는 항목마다 표시된 %만큼 추가로 받을 수 있습니다. 타 브랜드 고객 할인은 재구매·트레이드인과 중복되지 않아 큰 쪽으로 계산했습니다. 서류 확인 후 상담 시 확정됩니다.</p>' +
+      '<b>로열티 캠페인</b>(벤츠 재구매, 타던 차 트레이드인, 타 브랜드 고객)은 적용하지 않았고, 해당되는 항목마다 표시된 %만큼 추가로 받을 수 있습니다. 타 브랜드 고객 할인은 재구매·트레이드인과 중복되지 않아 큰 쪽으로 계산했습니다. 서류 확인 후 상담 시 확정됩니다.' + (f.trims.some(function (t) { return affRate(f.id, t); }) ? ' <b>' + esc(AFF.title) + '</b>(' + esc(AFF.groups.replace(/ /g, '')) + ' 계열사 임직원·CEO): +' + Math.round(AFF.rate * 100) + '%, 이달 프로모션과 중복 가능. 재직 확인 후 적용, ' + affEnd() + '까지 출고 등록 완료 차량만 해당, 한도 소진 시 조기 종료될 수 있습니다. 표시된 금액은 12월 적용가에서 권장가의 ' + Math.round(AFF.rate * 100) + '%를 뺀 예상가입니다.' : '') + '</p>' +
       '</div>' +
       '<a class="mm-alert" href="#stock" data-close-modal><span><b>찾는 트림이 없으신가요?</b><small>원하는 조건을 남겨 주시면 입고될 때 문자로 바로 알려 드려요</small></span><i aria-hidden="true">›</i></a>' +
       catalogHtml(f) +
@@ -1325,6 +1341,14 @@
     var GROUPS = [['sedan', '세단'], ['suv', 'SUV'], ['ev', '전기차'], ['coupe', '쿠페·카브리올레·AMG']];
     var month = ((DATA.promo && DATA.promo.month) || '').split('-')[1];
     $$('[data-promo-month]').forEach(function (el) { if (month) el.textContent = (+month) + '월 프로모션'; });
+    var ab = $('#affBanner');
+    if (ab) {
+      if (affActive()) {
+        ab.hidden = false;
+        ab.href = 'sms:01091971740?body=' + encodeURIComponent('[임직원 특별 +' + Math.round(AFF.rate * 100) + '% 문의] 소속 그룹: / 관심 차종:');
+        ab.innerHTML = '<span class="aff-tag">' + affEnd() + '까지</span><span class="aff-txt"><b>' + esc(AFF.groups.replace(/ /g, '')) + '</b> 임직원·CEO <em>+' + Math.round(AFF.rate * 100) + '%</em> 추가 <small>E · GLC · GLE</small></span><i class="aff-go">대상 확인 ›</i>';
+      } else { ab.hidden = true; ab.innerHTML = ''; }
+    }
     box.innerHTML = GROUPS.map(function (g) {
       var rows = FAM.filter(function (f) { return (f.grp || 'sedan') === g[0]; }).map(function (f) {
         var best = null, low = null, loy = { cr: [], ti: [], cq: [], n: [], y: [] }, jc = false, ew = false;
@@ -1354,6 +1378,7 @@
         if (r.jc) chips.push('<i class="pb-chip">무이자 할부</i>');
         if (r.ew) chips.push('<i class="pb-chip">보증연장</i>');
         // 기본(가장 낮은) 값을 앞에, 더 높은 트림은 이름을 붙여 따로 (예: 재구매 +1% · AMG +2%)
+        var affOn = f.trims.some(function (t) { return affRate(f.id, t); });
         var lc = LOY.map(function (k) {
           var v = r.loy[k[0]], pc = function (x) { return Math.round(x * 100); };
           var pos = v.filter(function (x) { return x > 0; });
@@ -1378,7 +1403,7 @@
         }).join('');
         if (lc) chips.push(lc);
         return '<li><button type="button" class="pb-row" data-fam="' + f.id + '">' +
-          '<span class="pb-name">' + esc(f.name) + (f.ko && f.ko !== f.name && f.ko.replace(/\s/g, '') !== f.name.replace(/\s/g, '') ? '<small>' + esc(f.ko) + '</small>' : '') + '</span>' +
+          '<span class="pb-name">' + esc(f.name) + (affOn ? '<i class="pb-aff">임직원 +' + Math.round(AFF.rate * 100) + '%</i>' : '') + (f.ko && f.ko !== f.name && f.ko.replace(/\s/g, '') !== f.name.replace(/\s/g, '') ? '<small>' + esc(f.ko) + '</small>' : '') + '</span>' +
           '<span class="pb-mid">' + disc + price + '</span>' +
           (chips.length ? '<span class="pb-chips">' + chips.join('') + '</span>' : '') +
           '</button></li>';
