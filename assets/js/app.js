@@ -419,6 +419,7 @@
       .map(function (t) {
         return '<button type="button" class="' + (t[0] === 'spec' ? 'on' : '') + '" data-mmtab="' + t[0] + '">' + t[1] + '</button>';
       }).join('');
+    body.classList.add('has-tabs');
     body.innerHTML = '<div class="mm-tabs" role="tablist">' + tabs + '</div>' +
       '<div class="mm-pane" id="mmPane">' + mmContent + '</div>' +
       '<div class="mm-feat" id="mmFeat" hidden></div>';
