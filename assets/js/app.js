@@ -291,7 +291,7 @@
     if (!fam) return;
     if (id === 'quote') {
       var q = $('#qModel');
-      if (q) { q.value = fam.id; syncQuotePrice(); }
+      if (q) { q.value = fam.id; syncQuotePrice(); refreshPreviews(); }
     } else if (id === 'testdrive') {
       var d = $('#dModel');
       if (d) d.value = fam.id;
