@@ -533,15 +533,21 @@
   function calcState() {
     var priceMan = parseFloat(($('#qPrice') || {}).value) || 0;
     var disc = parseFloat(($('#qDisc') || {}).value) || 0;
-    var rate = parseFloat(($('#qRate') || {}).value) || 0;
     var term = parseInt(($('#qTerm') || {}).value, 10) || 48;
     var dep = parseFloat(($('#qDep') || {}).value) || 0;
-    var res = parseFloat(($('#qRes') || {}).value) || 0;
     var base = priceMan * 10000;
     var applied = base * (1 - disc / 100);
     var tax = applied * 0.07;
     var total = applied + tax;
-    return { base: base, applied: applied, tax: tax, total: total, disc: disc, rate: rate, term: term, dep: dep, res: res };
+    return { base: base, applied: applied, tax: tax, total: total, disc: disc, term: term, dep: dep };
+  }
+
+  /* 금리·월 납입은 고객이 직접 조절하지 않고 상담에서 확정합니다. */
+  function calcNotice() {
+    var lead = payMode === 'install'
+      ? '할부 금리와 월 납입은 선수금·심사 결과에 따라 달라집니다.'
+      : (payMode === 'lease' ? '리스' : '장기렌트') + ' 월 납입은 잔존가치·약정 주행거리·보험 포함 여부에 따라 달라집니다.';
+    return '<div class="calc-notice"><b>상세 금리·금융 조건은 상담 시 개별 안내됩니다.</b><span>' + lead + '</span></div>';
   }
 
   function renderCalc() {
@@ -556,21 +562,11 @@
 
     var extra = '';
     if (payMode === 'install') {
-      var P = s.total, r = (s.rate / 100) / 12, n = s.term;
-      var m = r === 0 ? P / n : P * r / (1 - Math.pow(1 + r, -n));
-      extra = '<div class="calc-row"><span>월 납입 (원리금균등 ' + n + '개월 · 연 ' + s.rate + '%)</span><span>약 ' + man(m) + '</span></div>' +
-        '<p class="calc-note">선수금·잔가 없이 계산한 참고 금액입니다. 실제 금리·선수금·심사 결과에 따라 달라집니다.</p>';
+      extra = calcNotice();
     } else if (payMode === 'lease' || payMode === 'rent') {
-      var r2 = (s.rate / 100) / 12, n2 = s.term;
       var deposit = s.applied * s.dep / 100;
-      var residual = s.applied * s.res / 100;
-      var financed = s.applied - deposit;
-      var principal = Math.max(financed - residual, 0);
-      var monthly = principal / n2 + financed * r2;
       extra = '<div class="calc-row"><span>보증금 ' + s.dep + '%</span><span>' + man(deposit) + '</span></div>' +
-        '<div class="calc-row"><span>잔존가치 ' + s.res + '%</span><span>' + man(residual) + '</span></div>' +
-        '<div class="calc-row"><span>월 납입 참고 (' + n2 + '개월)</span><span>약 ' + man(monthly) + '</span></div>' +
-        '<p class="calc-note">' + (payMode === 'lease' ? '리스' : '장기렌트') + '는 보증금·잔존가치·약정 주행거리·보험 포함 여부로 금액이 크게 달라집니다. 위 숫자는 구조를 이해하기 위한 단순 참고치이며, 실제 조건은 상담으로 확정해 드립니다.</p>';
+        calcNotice();
     }
     box.innerHTML = '<div class="calc-rows">' + rows + '</div>' + extra;
   }
@@ -597,12 +593,10 @@
       '· 예상 인수 금액 : ' + man(s.total)
     ];
     if (payMode === 'install') {
-      var P = s.total, r = (s.rate / 100) / 12, n = s.term;
-      var m = r === 0 ? P / n : P * r / (1 - Math.pow(1 + r, -n));
-      lines.push('· 할부 참고 : ' + n + '개월 / 연 ' + s.rate + '% → 월 약 ' + man(m));
+      lines.push('· 할부 희망 : ' + s.term + '개월');
     }
     if (payMode === 'lease' || payMode === 'rent') {
-      lines.push('· ' + payTxt + ' 희망 : ' + s.term + '개월 / 보증금 ' + s.dep + '% / 잔존가치 ' + s.res + '%');
+      lines.push('· ' + payTxt + ' 희망 : ' + s.term + '개월 / 보증금 ' + s.dep + '%');
     }
     if (memo) lines.push('· 메모 : ' + memo);
     var picked = pickedTrims();
@@ -1011,7 +1005,7 @@
       });
     });
 
-    ['#qPrice', '#qDisc', '#qRate', '#qTerm', '#qDep', '#qRes', '#qModel'].forEach(function (s) {
+    ['#qPrice', '#qDisc', '#qTerm', '#qDep', '#qModel'].forEach(function (s) {
       var el = $(s);
       if (!el) return;
       el.addEventListener('input', function () { if (s === '#qModel') syncQuotePrice(); else renderCalc(); refreshPreviews(); });
