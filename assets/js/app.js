@@ -840,25 +840,9 @@
       });
     }
 
-    // hero YouTube film
+    // hero YouTube film (무음 자동반복)
     var yt = $('#heroYt');
     if (yt) {
-      var ytMuted = true;
-      var ytCmd = function (func) {
-        try {
-          yt.contentWindow.postMessage(JSON.stringify({ event: 'command', func: func, args: [] }), '*');
-        } catch (e) { }
-      };
-      var sndBtn = $('#heroSnd');
-      if (sndBtn) {
-        sndBtn.addEventListener('click', function () {
-          ytMuted = !ytMuted;
-          ytCmd(ytMuted ? 'mute' : 'unMute');
-          sndBtn.setAttribute('aria-pressed', String(!ytMuted));
-          sndBtn.setAttribute('aria-label', ytMuted ? '영상 소리 켜기' : '영상 소리 끄기');
-          sndBtn.setAttribute('title', ytMuted ? '영상 소리 켜기' : '영상 소리 끄기');
-        });
-      }
       var fsBtn = $('#heroFs');
       if (fsBtn) {
         fsBtn.addEventListener('click', function () {
