@@ -211,7 +211,7 @@
       var promo = f.trims.map(function (t) {
         var pr = bestPromo(t);
         return pr ? { t: t, pr: pr } : null;
-      }).filter(Boolean).sort(function (a, b) { return a.pr.fp - b.pr.fp; });
+      }).filter(Boolean).sort(function (a, b) { return applied(a.pr) - applied(b.pr); });
       var low = promo.length ? promo[0] : null;
       var maxRate = familyMaxRate(f);
 
@@ -230,7 +230,7 @@
       var rows = promo.slice(0, 3).map(function (x) {
         var name = x.t.n.replace('Mercedes-AMG ', 'AMG ').replace('Mercedes-Maybach ', 'Maybach ');
         if (nameCount[x.t.n] > 1) name += " '" + String(x.t.y).replace('MY', '');
-        return '<span class="mt-row"><b>' + esc(name) + '</b><i>' + man(x.pr.fp) + '</i></span>';
+        return '<span class="mt-row"><b>' + esc(name) + '</b><i>' + man(applied(x.pr)) + '</i></span>';
       }).join('');
 
       return '<button class="mcard" type="button" data-fam="' + f.id + '" aria-label="' + esc(f.ko) + ' 트림·가격 보기">' +
@@ -239,7 +239,7 @@
         '<span class="mcard-name">' + esc(f.name) + '</span>' +
         '<span class="mcard-sub">' + meta.join(' · ') + '</span>' +
         (low
-          ? '<span class="mcard-from"><small>12월 최저</small>' + eok(low.pr.fp) + '</span>' +
+          ? '<span class="mcard-from"><small>12월 최저 적용가</small>' + eok(applied(low.pr)) + '</span>' +
             '<span class="mcard-trims">' + rows + '</span>' +
             '<span class="mcard-more">전체 ' + trimN + '개 트림 보기 →</span>'
           : '<span class="mcard-from"><small>권장가</small>' + eok(f.trims[0].p) + '</span>' +
@@ -385,11 +385,16 @@
     if (n == null || isNaN(n)) return '-';
     return Math.round(n).toLocaleString('ko-KR') + '원';
   }
+  /* 12월 적용가 = 기본 캠페인(현금 할인) + 코어 캠페인(MBM 특별 할인) */
+  function applied(pr) { return pr.mp != null ? pr.mp : pr.fp; }
+  function coreRate(pr) { return (pr.rt || 0) + (pr.mr || 0); }
+  /* 로열티 캠페인(재구매·트레이드인·타사 고객)은 미적용. Conquest는 재구매·트레이드인과 중복 불가 → 둘 중 큰 쪽 */
+  function loyaltyMax(pr) { return Math.max((pr.cr || 0) + (pr.ti || 0), pr.cq || 0); }
   function bestPromo(t) {
     var best = null;
     ['35', '5', '27'].forEach(function (b) {
       var pr = promoOf(t, b);
-      if (pr && (!best || pr.fp < best.fp)) best = pr;
+      if (pr && (!best || applied(pr) < applied(best))) best = pr;
     });
     return best;
   }
@@ -397,7 +402,7 @@
     var best = null;
     f.trims.forEach(function (t) {
       var pr = bestPromo(t);
-      if (pr && (!best || pr.fp < best.fp)) best = pr;
+      if (pr && (!best || applied(pr) < applied(best))) best = pr;
     });
     return best;
   }
@@ -406,7 +411,7 @@
     f.trims.forEach(function (t) {
       ['35', '5', '27'].forEach(function (b) {
         var pr = promoOf(t, b);
-        if (pr && pr.rt > r) r = pr.rt;
+        if (pr && coreRate(pr) > r) r = coreRate(pr);
       });
     });
     return r;
@@ -428,7 +433,7 @@
 
     var trims = f.trims.filter(function (t) { return curBasis ? promoOf(t, curBasis) : true; })
       .sort(function (a, b) {
-        var pa = curBasis ? promoOf(a, curBasis).fp : a.p, pb = curBasis ? promoOf(b, curBasis).fp : b.p;
+        var pa = curBasis ? applied(promoOf(a, curBasis)) : a.p, pb = curBasis ? applied(promoOf(b, curBasis)) : b.p;
         return (pa || 0) - (pb || 0);
       });
 
@@ -438,13 +443,27 @@
       var st = STOCK[t.s] || { t: '재고 문의', c: 'st-ask' };
       var extra = [fuelOf(t.n)];
       if (/4MATIC/.test(t.n)) extra.push('4MATIC');
-      var priceMain = pr ? pr.fp : t.p;
-      var right = '<p class="trow-price is-cash"><small>' + (pr ? '12월 최종 차량가' : '권장 소비자가') + '</small>' + eok(priceMain) + '</p>';
+      var priceMain = pr ? applied(pr) : t.p;
+      var right = '<p class="trow-price is-cash"><small>' + (pr ? '12월 적용가 · 기본+코어' : '권장 소비자가') + '</small>' + eok(priceMain) + '</p>';
       if (pr) {
-        right += '<p class="trow-p35"><s>' + eok(pr.pr) + '</s>' + (pr.rt ? ' · ' + Math.round(pr.rt * 100) + '% (' + eok(Math.abs(pr.dc)) + ' 할인)' : ' · 할인 없음') + '</p>';
+        var parts = [];
+        if (pr.amt) parts.push('현금 ' + eok(pr.amt));
+        else if (pr.rt) parts.push('현금 ' + Math.round(pr.rt * 100) + '%');
+        if (pr.mr) parts.push('MBM 특별 ' + Math.round(pr.mr * 100) + '%');
+        right += '<p class="trow-p35"><s>' + eok(pr.pr) + '</s> · ' + (parts.length ? parts.join(' + ') + ' (' + eok(pr.pr - priceMain) + ' 할인)' : '할인 없음') + '</p>';
         if (pr.opt) right += '<p class="trow-opt">옵션 추가금액 +' + eok(pr.opt) + ' 포함</p>';
-        if (pr.mp != null) right += '<p class="trow-mbm"><small>MBM 추가할인</small>' + eok(pr.mp) + (pr.mr ? ' <em>-' + Math.round(pr.mr * 100) + '% (' + eok(pr.md) + ')</em>' : '') + '</p>';
-        right += '<p class="trow-won">' + won(priceMain) + (pr.mp != null ? ' · MBM ' + won(pr.mp) : '') + '</p>';
+        if (pr.mp != null && pr.mr) right += '<p class="trow-opt">MBM 금융 미이용 시 현금가 ' + eok(pr.fp) + '</p>';
+        var perks = [];
+        if (pr.ew) perks.push('보증연장');
+        if (pr.jc) perks.push('MBM 무이자 할부');
+        if (perks.length) right += '<p class="trow-perks">' + perks.map(function (x) { return '<span>✓ ' + x + '</span>'; }).join('') + '</p>';
+        var lm = loyaltyMax(pr);
+        if (lm) {
+          var maxAmt = (pr.amt || pr.pr * (pr.rt || 0)) + pr.pr * ((pr.mr || 0) + lm);
+          var maxPct = Math.round(maxAmt / pr.pr * 100);
+          right += '<p class="trow-mbm"><small>로열티 모두 적용 시</small>최대 -' + maxPct + '% <em>약 ' + eok(pr.pr - maxAmt) + ' · 로열티 +' + Math.round(lm * 100) + '%</em></p>';
+        }
+        right += '<p class="trow-won">' + won(priceMain) + (pr.mp != null && pr.mr ? ' · 현금가 ' + won(pr.fp) : '') + '</p>';
       } else {
         right += '<p class="trow-won">' + won(t.p) + '</p>';
       }
@@ -456,7 +475,7 @@
         '<div class="trow-l">' +
         '<p class="trow-name">' + esc(label) + '</p>' +
         '<p class="trow-badges"><span class="bdg bdg-plain">' + yearKo(t.y) + '</span>' +
-        (pr && pr.rt ? '<span class="bdg bdg-promo">' + Math.round(pr.rt * 100) + '% 할인</span>' : '<span class="bdg bdg-plain">프로모션표 외</span>') +
+        (pr && coreRate(pr) ? '<span class="bdg bdg-promo">' + Math.round(coreRate(pr) * 100) + '% 할인</span>' : (pr && pr.amt ? '<span class="bdg bdg-promo">' + eok(pr.amt) + ' 할인</span>' : (pr ? '' : '<span class="bdg bdg-plain">프로모션표 외</span>'))) +
         '<span class="bdg bdg-plain">' + esc(extra.join(' · ')) + '</span>' +
         '<span class="bdg ' + st.c + '">' + st.t + '</span>' +
         '</p>' +
@@ -486,7 +505,8 @@
       (basisHtml ? '<div class="mm-years">' + basisHtml + '</div>' : '') +
       '<p class="mm-note">메르세데스-벤츠 2026년 12월 프로모션 가격표 기준 · 부가세 포함 · 값 낮은 순' + asOf + '</p>' +
       '<div class="trim-groups">' + listHtml +
-      (hasMbm ? '<p class="mm-promo-note">MBM = 메르세데스-벤츠 파이낸셜(Mercedes-Benz Financial) 할인 적용가. 기본 할인과 중복 적용 여부는 상담으로 확인해 드립니다.</p>' : '') +
+      '<p class="mm-promo-note"><b>12월 적용가</b> = 기본 캠페인(현금 할인) + 코어 캠페인(MBM 특별 할인, 메르세데스-벤츠 금융 이용 시). ' +
+      '<b>로열티 캠페인</b>(벤츠 재구매 +1~2%, 타던 차 트레이드인 +1%, 타 브랜드 고객 +1% 등)은 적용하지 않았고, 해당되면 표시된 최대 할인까지 받을 수 있습니다. 타 브랜드 고객 할인은 재구매·트레이드인과 중복되지 않아 큰 쪽으로 계산했습니다. 서류 확인 후 상담 시 확정됩니다.</p>' +
       '</div>' +
       '<a class="mm-alert" href="#stock" data-close-modal><span><b>찾는 트림이 없으신가요?</b><small>원하는 조건을 남겨 주시면 입고될 때 문자로 바로 알려 드려요</small></span><i aria-hidden="true">›</i></a>' +
       catalogHtml(f) +
@@ -496,7 +516,7 @@
       '<button class="btn btn-line" type="button" data-mm-quote>견적 받아보기</button>' +
       '<button class="btn btn-line" type="button" data-mm-note>상담노트에 담기</button>' +
       '</div>' +
-      '<p class="fine">표시 금액은 12월 프로모션 가격표(권장 소비자가·옵션 추가금액·기본 할인·MBM 할인) 기준이며, 등록비용·보험료는 별도입니다.</p>';
+      '<p class="fine">표시 금액은 메르세데스-벤츠 12월 프로모션 조건(권장 소비자가·옵션 추가금액·기본 캠페인·코어 캠페인) 기준이며, 등록비용·보험료는 별도입니다.</p>';
 
     var tabs = [['spec', '트림·가격'], ['quote', '견적·금융'], ['testdrive', '시승 신청'], ['tradein', '대차 상담']]
       .map(function (t) {
@@ -823,7 +843,7 @@
       f.trims.forEach(function (t) {
         ['35', '5', '27'].forEach(function (b) {
           var pr = (t.pr && t.pr[b]) || null;
-          if (pr && (!best || pr.fp < best.fp)) best = Object.assign({}, pr, { trim: t, basis: b });
+          if (pr && (!best || applied(pr) < applied(best))) best = Object.assign({}, pr, { trim: t, basis: b });
         });
       });
       if (!best) {
@@ -831,8 +851,8 @@
         return '<option value="' + f.id + '" data-price="' + (ep0 ? Math.round(ep0.price / 10000) : '') + '" data-rate="0">' +
           esc(f.ko) + (ep0 ? ' · ' + man(ep0.price) + '부터' : '') + '</option>';
       }
-      return '<option value="' + f.id + '" data-price="' + Math.round(best.pr / 10000) + '" data-rate="' + (best.rt * 100) + '">' +
-        esc(f.ko) + ' · ' + man(best.fp) + '부터 (12월)' + '</option>';
+      return '<option value="' + f.id + '" data-price="' + Math.round(best.pr / 10000) + '" data-rate="' + Math.round((best.pr - applied(best)) / best.pr * 1000) / 10 + '">' +
+        esc(f.ko) + ' · ' + man(applied(best)) + '부터 (12월)' + '</option>';
     }).join('');
 
     ['#qModel', '#dModel', '#sModel'].forEach(function (sel) {
@@ -994,12 +1014,12 @@
             var prQ = tr3.pr && tr3.pr[basisKey] ? tr3.pr[basisKey] : null;
             if (qs) qs.value = tr3.family.id;
             if (qp) qp.value = Math.round((prQ ? prQ.pr : tr3.price) / 10000);
-            if (qd) qd.value = prQ ? Math.round(prQ.rt * 100) : (tr3.d || 0);
+            if (qd) qd.value = prQ ? Math.round((prQ.pr - applied(prQ)) / prQ.pr * 1000) / 10 : (tr3.d || 0);
             setCc(tr3.name || tr3.n || tr3.label);
             if (qm) {
               var line = '희망 트림: ' + tr3.label + ' (' + yearKo(tr3.year) + ' · ' + basisLabel(basisKey) + ')';
-              if (prQ) line += '\n12월 최종가: ' + won(prQ.fp) + (prQ.mp != null ? ' / MBM ' + won(prQ.mp) : '');
-              qm.value = qm.value.replace(/^희망 트림:[^\n]*\n?(12월 최종가:[^\n]*\n?)?/, '');
+              if (prQ) line += '\n12월 적용가(기본+코어): ' + won(applied(prQ)) + (prQ.mp != null && prQ.mr ? ' / 현금가 ' + won(prQ.fp) : '') + (loyaltyMax(prQ) ? ' / 로열티 해당 시 최대 +' + Math.round(loyaltyMax(prQ) * 100) + '%' : '');
+              qm.value = qm.value.replace(/^희망 트림:[^\n]*\n?(12월 (최종가|적용가)[^\n]*\n?)?/, '');
               qm.value = line + (qm.value ? '\n' + qm.value : '');
             }
             renderCalc();
