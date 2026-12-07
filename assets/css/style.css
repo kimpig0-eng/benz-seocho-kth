@@ -874,7 +874,7 @@ details.spec-box[open] summary::after{content:" −"}
   .trow-mbm{grid-column:1 / -1;justify-self:start}
   .trow-perks{grid-column:1 / -1;justify-content:flex-start}
   .trow-price{grid-column:1;font-size:18px}
-  .trow-price small{display:inline;margin:0 6px 0 0}
+  .trow-price small{display:block;margin:0 0 1px}
   .trow-p35{grid-column:1;margin:0!important}
   .trow-act{grid-column:2;grid-row:1 / span 2;margin:0!important;align-self:center}
   .trow-act .mini{padding:9px 12px;font-size:12.5px}
@@ -948,3 +948,9 @@ details.spec-box[open] summary::after{content:" −"}
 /* 메뉴 줄을 첫 화면 아래로 — 첫 화면에서는 아래 상담 버튼 숨김 */
 .fab-bar{transition:opacity .25s ease,transform .25s ease,visibility .25s}
 body.at-hero .fab-bar{opacity:0;visibility:hidden;pointer-events:none;transform:translateY(14px)}
+
+/* 로열티 항목별 표시 (재구매 · 트레이드인 · 타 브랜드 고객) */
+.trow-loy{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:4px;margin:4px 0 0;font-size:11px}
+.trow-loy small{color:var(--muted);margin-right:2px;font-size:11px}
+.loy-chip{font-style:normal;font-size:10.5px;padding:2px 7px;border-radius:6px;background:#fbf7ec;color:#7a5a17;white-space:nowrap}
+@media (max-width:640px){.trow-loy{grid-column:1/-1;justify-content:flex-start;min-width:0}.trow-mbm{white-space:normal;flex-wrap:wrap;min-width:0}}

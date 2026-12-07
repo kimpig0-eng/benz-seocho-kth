@@ -389,6 +389,12 @@
   function applied(pr) { return pr.mp != null ? pr.mp : pr.fp; }
   function coreRate(pr) { return (pr.rt || 0) + (pr.mr || 0); }
   /* 로열티 캠페인(재구매·트레이드인·타사 고객)은 미적용. Conquest는 재구매·트레이드인과 중복 불가 → 둘 중 큰 쪽 */
+  var LOY = [['cr', '재구매'], ['ti', '트레이드인'], ['cq', '타 브랜드 고객']];
+  function loyaltyChips(o, cls) {
+    return LOY.filter(function (k) { return o[k[0]]; }).map(function (k) {
+      return '<i class="' + cls + '">' + k[1] + ' +' + Math.round(o[k[0]] * 100) + '%</i>';
+    }).join('');
+  }
   function loyaltyMax(pr) { return Math.max((pr.cr || 0) + (pr.ti || 0), pr.cq || 0); }
   function bestPromo(t) {
     var best = null;
@@ -461,7 +467,8 @@
         if (lm) {
           var maxAmt = (pr.amt || pr.pr * (pr.rt || 0)) + pr.pr * ((pr.mr || 0) + lm);
           var maxPct = Math.round(maxAmt / pr.pr * 100);
-          right += '<p class="trow-mbm"><small>로열티 모두 적용 시</small>최대 -' + maxPct + '% <em>약 ' + eok(pr.pr - maxAmt) + ' · 로열티 +' + Math.round(lm * 100) + '%</em></p>';
+          right += '<p class="trow-loy"><small>해당 시 추가 할인</small>' + loyaltyChips(pr, 'loy-chip') + '</p>';
+          right += '<p class="trow-mbm"><small>로열티 모두 적용 시</small>최대 -' + maxPct + '% <em>약 ' + eok(pr.pr - maxAmt) + ' · ' + ((pr.cq || 0) > (pr.cr || 0) + (pr.ti || 0) ? '타 브랜드 고객' : ((pr.cr && pr.ti) ? '재구매+트레이드인' : (pr.cr ? '재구매' : '트레이드인'))) + ' 기준</em></p>';
         }
         right += '<p class="trow-won">' + won(priceMain) + (pr.mp != null && pr.mr ? ' · 현금가 ' + won(pr.fp) : '') + '</p>';
       } else {
@@ -506,7 +513,7 @@
       '<p class="mm-note">메르세데스-벤츠 2026년 12월 프로모션 가격표 기준 · 부가세 포함 · 값 낮은 순' + asOf + '</p>' +
       '<div class="trim-groups">' + listHtml +
       '<p class="mm-promo-note"><b>12월 적용가</b> = 기본 캠페인(현금 할인) + 코어 캠페인(MBM 특별 할인, 메르세데스-벤츠 금융 이용 시). ' +
-      '<b>로열티 캠페인</b>(벤츠 재구매 +1~2%, 타던 차 트레이드인 +1%, 타 브랜드 고객 +1% 등)은 적용하지 않았고, 해당되면 표시된 최대 할인까지 받을 수 있습니다. 타 브랜드 고객 할인은 재구매·트레이드인과 중복되지 않아 큰 쪽으로 계산했습니다. 서류 확인 후 상담 시 확정됩니다.</p>' +
+      '<b>로열티 캠페인</b>(벤츠 재구매, 타던 차 트레이드인, 타 브랜드 고객)은 적용하지 않았고, 해당되는 항목마다 표시된 %만큼 추가로 받을 수 있습니다. 타 브랜드 고객 할인은 재구매·트레이드인과 중복되지 않아 큰 쪽으로 계산했습니다. 서류 확인 후 상담 시 확정됩니다.</p>' +
       '</div>' +
       '<a class="mm-alert" href="#stock" data-close-modal><span><b>찾는 트림이 없으신가요?</b><small>원하는 조건을 남겨 주시면 입고될 때 문자로 바로 알려 드려요</small></span><i aria-hidden="true">›</i></a>' +
       catalogHtml(f) +
@@ -1320,7 +1327,7 @@
     $$('[data-promo-month]').forEach(function (el) { if (month) el.textContent = (+month) + '월 프로모션'; });
     box.innerHTML = GROUPS.map(function (g) {
       var rows = FAM.filter(function (f) { return (f.grp || 'sedan') === g[0]; }).map(function (f) {
-        var best = null, low = null, loy = 0, jc = false, ew = false;
+        var best = null, low = null, loy = { cr: 0, ti: 0, cq: 0 }, jc = false, ew = false;
         f.trims.forEach(function (t) {
           ['35', '5', '27'].forEach(function (b) {
             var pr = promoOf(t, b);
@@ -1329,7 +1336,7 @@
             var rate = amt / pr.pr;
             if (amt > 0 && (!best || rate > best.rate)) best = { rate: rate, amt: pr.amt && !coreRate(pr) ? pr.amt : 0 };
             if (!low || applied(pr) < low) low = applied(pr);
-            loy = Math.max(loy, loyaltyMax(pr));
+            loy.cr = Math.max(loy.cr, pr.cr || 0); loy.ti = Math.max(loy.ti, pr.ti || 0); loy.cq = Math.max(loy.cq, pr.cq || 0);
             jc = jc || !!pr.jc; ew = ew || !!pr.ew;
           });
         });
@@ -1345,7 +1352,8 @@
         var chips = [];
         if (r.jc) chips.push('<i class="pb-chip">무이자 할부</i>');
         if (r.ew) chips.push('<i class="pb-chip">보증연장</i>');
-        if (r.loy) chips.push('<i class="pb-chip pb-chip-loy">로열티 +' + Math.round(r.loy * 100) + '%</i>');
+        var lc = loyaltyChips(r.loy, 'pb-chip pb-chip-loy');
+        if (lc) chips.push(lc);
         return '<li><button type="button" class="pb-row" data-fam="' + f.id + '">' +
           '<span class="pb-name">' + esc(f.name) + (f.ko && f.ko !== f.name && f.ko.replace(/\s/g, '') !== f.name.replace(/\s/g, '') ? '<small>' + esc(f.ko) + '</small>' : '') + '</span>' +
           '<span class="pb-mid">' + disc + price + '</span>' +
