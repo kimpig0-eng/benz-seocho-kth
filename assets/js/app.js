@@ -1327,7 +1327,7 @@
     $$('[data-promo-month]').forEach(function (el) { if (month) el.textContent = (+month) + '월 프로모션'; });
     box.innerHTML = GROUPS.map(function (g) {
       var rows = FAM.filter(function (f) { return (f.grp || 'sedan') === g[0]; }).map(function (f) {
-        var best = null, low = null, loy = { cr: [], ti: [], cq: [] }, jc = false, ew = false;
+        var best = null, low = null, loy = { cr: [], ti: [], cq: [], n: [], y: [] }, jc = false, ew = false;
         f.trims.forEach(function (t) {
           ['35', '5', '27'].forEach(function (b) {
             var pr = promoOf(t, b);
@@ -1336,7 +1336,7 @@
             var rate = amt / pr.pr;
             if (amt > 0 && (!best || rate > best.rate)) best = { rate: rate, amt: pr.amt && !coreRate(pr) ? pr.amt : 0 };
             if (!low || applied(pr) < low) low = applied(pr);
-            loy.cr.push(pr.cr || 0); loy.ti.push(pr.ti || 0); loy.cq.push(pr.cq || 0);
+            loy.cr.push(pr.cr || 0); loy.ti.push(pr.ti || 0); loy.cq.push(pr.cq || 0); loy.n.push(t.n); loy.y.push(t.y);
             jc = jc || !!pr.jc; ew = ew || !!pr.ew;
           });
         });
@@ -1352,13 +1352,28 @@
         var chips = [];
         if (r.jc) chips.push('<i class="pb-chip">무이자 할부</i>');
         if (r.ew) chips.push('<i class="pb-chip">보증연장</i>');
-        // 트림마다 다르면 범위로 표시 (예: 재구매 +1~2% — AMG 등 TEV+ 모델만 +2%), 일부 트림만 해당되면 "일부"
+        // 기본(가장 낮은) 값을 앞에, 더 높은 트림은 이름을 붙여 따로 (예: 재구매 +1% · AMG +2%)
         var lc = LOY.map(function (k) {
-          var v = r.loy[k[0]], hi = Math.max.apply(null, v.concat(0)), pos = v.filter(function (x) { return x > 0; });
-          if (!hi) return '';
-          var lo = Math.min.apply(null, pos), pc = function (x) { return Math.round(x * 100); };
-          var txt = pos.length < v.length ? '+' + (pc(lo) === pc(hi) ? '' : pc(lo) + '~') + pc(hi) + '% (일부)' : '+' + (pc(lo) === pc(hi) ? '' : pc(lo) + '~') + pc(hi) + '%';
-          return '<i class="pb-chip pb-chip-loy">' + k[1] + ' ' + txt + '</i>';
+          var v = r.loy[k[0]], pc = function (x) { return Math.round(x * 100); };
+          var pos = v.filter(function (x) { return x > 0; });
+          if (!pos.length) return '';
+          var lo = Math.min.apply(null, pos);
+          var txt = k[1] + ' +' + pc(lo) + '%';
+          var higher = {};
+          v.forEach(function (x, i) {
+            if (pc(x) <= pc(lo)) return;
+            var nm = r.loy.n[i];
+            var lab = /AMG/.test(nm) ? 'AMG' : nm.replace(/^Mercedes-(Maybach|AMG) /, '').split(' ').slice(0, 2).join(' ');
+            higher[pc(x)] = higher[pc(x)] || [];
+            if (higher[pc(x)].indexOf(lab) < 0) higher[pc(x)].push(lab);
+          });
+          Object.keys(higher).forEach(function (h) { txt += ' · ' + higher[h].join('·') + ' +' + h + '%'; });
+          if (pos.length < v.length) {
+            var ys = {}; v.forEach(function (x, i) { if (x > 0) ys[r.loy.y[i]] = 1; });
+            var yk = Object.keys(ys);
+            txt += yk.length === 1 && v.some(function (x, i) { return !x && r.loy.y[i] !== yk[0]; }) ? ' (20' + yk[0].slice(2) + '년식)' : (v.every(function (x, i) { return x > 0 || /electric/.test(r.loy.n[i]); }) ? ' (전기차 제외)' : ' (일부 트림)');
+          }
+          return '<i class="pb-chip pb-chip-loy">' + txt + '</i>';
         }).join('');
         if (lc) chips.push(lc);
         return '<li><button type="button" class="pb-row" data-fam="' + f.id + '">' +
