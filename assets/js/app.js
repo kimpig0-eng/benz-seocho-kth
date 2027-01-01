@@ -1351,7 +1351,7 @@
     }
     box.innerHTML = GROUPS.map(function (g) {
       var rows = FAM.filter(function (f) { return (f.grp || 'sedan') === g[0]; }).map(function (f) {
-        var best = null, low = null, loy = { cr: [], ti: [], cq: [], n: [], y: [] }, jc = false, ew = false;
+        var best = null, low = null, loy = { cr: [], ti: [], tu: [], cq: [], n: [], y: [] }, jc = false, ew = false;
         f.trims.forEach(function (t) {
           ['35', '5', '27'].forEach(function (b) {
             var pr = promoOf(t, b);
@@ -1360,7 +1360,7 @@
             var rate = amt / pr.pr;
             if (amt > 0 && (!best || rate > best.rate)) best = { rate: rate, amt: pr.amt && !coreRate(pr) ? pr.amt : 0 };
             if (!low || applied(pr) < low) low = applied(pr);
-            loy.cr.push(pr.cr || 0); loy.ti.push(pr.ti || 0); loy.cq.push(pr.cq || 0); loy.n.push(t.n); loy.y.push(t.y);
+            loy.cr.push(pr.cr || 0); loy.ti.push(pr.ti || 0); loy.tu.push(pr.tu || 0); loy.cq.push(pr.cq || 0); loy.n.push(t.n); loy.y.push(t.y);
             jc = jc || !!pr.jc; ew = ew || !!pr.ew;
           });
         });
