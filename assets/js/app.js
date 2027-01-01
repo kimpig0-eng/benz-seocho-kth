@@ -218,7 +218,7 @@
       var badge = '';
       if (f.cats.indexOf('maybach') > -1) badge = '<span class="tagx">MAYBACH</span>';
       else if (f.trims.every(function (t) { return /^Mercedes-AMG/.test(t.n); })) badge = '<span class="tagx amg">AMG</span>';
-      if (maxRate) badge += '<span class="tagx promo">12월 최대 -' + Math.round(maxRate * 100) + '%</span>';
+      if (maxRate) badge += '<span class="tagx promo">1월 최대 -' + Math.round(maxRate * 100) + '%</span>';
 
       var inStock = f.trims.filter(function (t) { return t.s === 'in'; }).length;
       var trimN = f.trims.filter(function (t) { return !!t.pr; }).length || f.trims.length;
@@ -239,7 +239,7 @@
         '<span class="mcard-name">' + esc(f.name) + '</span>' +
         '<span class="mcard-sub">' + meta.join(' · ') + '</span>' +
         (low
-          ? '<span class="mcard-from"><small>12월 최저 적용가</small>' + eok(applied(low.pr)) + '</span>' +
+          ? '<span class="mcard-from"><small>1월 최저 적용가</small>' + eok(low.pr ? applied(low.pr) : 0) + '</span>' +
             '<span class="mcard-trims">' + rows + '</span>' +
             '<span class="mcard-more">전체 ' + trimN + '개 트림 보기 →</span>'
           : '<span class="mcard-from"><small>권장가</small>' + eok(f.trims[0].p) + '</span>' +
@@ -257,7 +257,7 @@
     $$('[data-fam-count]').forEach(function (el) { el.textContent = famN; });
     $$('[data-trim-count]').forEach(function (el) { el.textContent = trimN; });
     var stat = $('#lineupStat');
-    if (stat) stat.textContent = '차종 ' + famN + '종 · 트림 ' + trimN + '개 · 12월 프로모션 가격 반영';
+    if (stat) stat.textContent = '차종 ' + famN + '종 · 트림 ' + trimN + '개 · 1월 프로모션 가격 반영';
   }
 
   /* ---------------- model modal ---------------- */
@@ -385,7 +385,7 @@
     if (n == null || isNaN(n)) return '-';
     return Math.round(n).toLocaleString('ko-KR') + '원';
   }
-  /* 12월 적용가 = 기본 캠페인(현금 할인) + 코어 캠페인(MBM 특별 할인) */
+  /* 1월 적용가 = 기본 캠페인(현금 할인) + 코어 캠페인(MBM 특별 할인) */
   function applied(pr) { return pr.mp != null ? pr.mp : pr.fp; }
   function coreRate(pr) { return (pr.rt || 0) + (pr.mr || 0); }
   /* 로열티 캠페인(재구매·트레이드인·타사 고객)은 미적용. Conquest는 재구매·트레이드인과 중복 불가 → 둘 중 큰 쪽 */
@@ -403,13 +403,13 @@
     }) ? AFF.rate : 0;
   }
   function affEnd() { return AFF ? (+AFF.to.split('-')[1]) + '/' + (+AFF.to.split('-')[2]) : ''; }
-  var LOY = [['cr', '재구매'], ['ti', '트레이드인'], ['cq', '타 브랜드 고객']];
+  var LOY = [['cr', '재구매'], ['ti', '트레이드인'], ['tu', 'E 300 트레이드업'], ['cq', '타 브랜드 고객']];
   function loyaltyChips(o, cls) {
     return LOY.filter(function (k) { return o[k[0]]; }).map(function (k) {
       return '<i class="' + cls + '">' + k[1] + ' +' + Math.round(o[k[0]] * 100) + '%</i>';
     }).join('');
   }
-  function loyaltyMax(pr) { return Math.max((pr.cr || 0) + (pr.ti || 0), pr.cq || 0); }
+  function loyaltyMax(pr) { return Math.max((pr.cr || 0) + (pr.ti || 0) + (pr.tu || 0), pr.cq || 0); }
   function bestPromo(t) {
     var best = null;
     ['35', '5', '27'].forEach(function (b) {
@@ -464,7 +464,7 @@
       var extra = [fuelOf(t.n)];
       if (/4MATIC/.test(t.n)) extra.push('4MATIC');
       var priceMain = pr ? applied(pr) : t.p;
-      var right = '<p class="trow-price is-cash"><small>' + (pr ? '12월 적용가 · 기본+코어' : '권장 소비자가') + '</small>' + eok(priceMain) + '</p>';
+      var right = '<p class="trow-price is-cash"><small>' + (pr ? '1월 적용가 · 기본+코어' : '권장 소비자가') + '</small>' + eok(priceMain) + '</p>';
       if (pr) {
         var parts = [];
         if (pr.amt) parts.push('현금 ' + eok(pr.amt));
@@ -507,7 +507,7 @@
     }
     var listHtml = trims.length
       ? '<ul class="trim-list">' + trims.map(rowHtml).join('') + '</ul>'
-      : '<p class="mm-note">이 차종은 12월 프로모션 가격표에 없습니다. 1:1 상담으로 정확한 조건을 안내드립니다.</p>';
+      : '<p class="mm-note">이 차종은 1월 프로모션 조건표에 없습니다. 1:1 상담으로 정확한 조건을 안내드립니다.</p>';
 
     var specHtml = '';
     if (f.spec) {
@@ -526,10 +526,10 @@
       '<div class="mm-title"><h2 id="modalTitle">' + esc(f.name) + '</h2>' +
       '<p>' + esc(f.ko) + ' · ' + esc(f.tag) + '</p></div>' +
       (basisHtml ? '<div class="mm-years">' + basisHtml + '</div>' : '') +
-      '<p class="mm-note">메르세데스-벤츠 2026년 12월 프로모션 가격표 기준 · 부가세 포함 · 값 낮은 순' + asOf + '</p>' +
+      '<p class="mm-note">메르세데스-벤츠 2027년 1월 프로모션 조건표 기준 · 부가세 포함 · 값 낮은 순' + asOf + '</p>' +
       '<div class="trim-groups">' + listHtml +
-      '<p class="mm-promo-note"><b>12월 적용가</b> = 기본 캠페인(현금 할인) + 코어 캠페인(MBM 특별 할인, 메르세데스-벤츠 금융 이용 시). ' +
-      '<b>로열티 캠페인</b>(벤츠 재구매, 타던 차 트레이드인, 타 브랜드 고객)은 적용하지 않았고, 해당되는 항목마다 표시된 %만큼 추가로 받을 수 있습니다. 타 브랜드 고객 할인은 재구매·트레이드인과 중복되지 않아 큰 쪽으로 계산했습니다. 서류 확인 후 상담 시 확정됩니다.' + (f.trims.some(function (t) { return affRate(f.id, t); }) ? ' <b>' + esc(AFF.title) + '</b>(' + esc(AFF.groups.replace(/ /g, '')) + ' 계열사 임직원·CEO): +' + Math.round(AFF.rate * 100) + '%, 이달 프로모션과 중복 가능. 재직 확인 후 적용, ' + affEnd() + '까지 출고 등록 완료 차량만 해당, 한도 소진 시 조기 종료될 수 있습니다. 표시된 금액은 12월 적용가에서 권장가의 ' + Math.round(AFF.rate * 100) + '%를 뺀 예상가입니다.' : '') + '</p>' +
+      '<p class="mm-promo-note"><b>1월 적용가</b> = 기본 캠페인(현금 할인) + 코어 캠페인(MBM 특별 할인, 메르세데스-벤츠 금융 이용 시). ' +
+      '<b>로열티 캠페인</b>(벤츠 재구매, 타던 차 트레이드인, 타 브랜드 고객)은 적용하지 않았고, 해당되는 항목마다 표시된 %만큼 추가로 받을 수 있습니다. 타 브랜드 고객 할인은 재구매·트레이드인과 중복되지 않아 큰 쪽으로 계산했습니다. 서류 확인 후 상담 시 확정됩니다.' + (f.trims.some(function (t) { return affRate(f.id, t); }) ? ' <b>' + esc(AFF.title) + '</b>(' + esc(AFF.groups.replace(/ /g, '')) + ' 계열사 임직원·CEO): +' + Math.round(AFF.rate * 100) + '%, 이달 프로모션과 중복 가능. 재직 확인 후 적용, ' + affEnd() + '까지 출고 등록 완료 차량만 해당, 한도 소진 시 조기 종료될 수 있습니다. 표시된 금액은 1월 적용가에서 권장가의 ' + Math.round(AFF.rate * 100) + '%를 뺀 예상가입니다.' : '') + '</p>' +
       '</div>' +
       '<a class="mm-alert" href="#stock" data-close-modal><span><b>찾는 트림이 없으신가요?</b><small>원하는 조건을 남겨 주시면 입고될 때 문자로 바로 알려 드려요</small></span><i aria-hidden="true">›</i></a>' +
       catalogHtml(f) +
@@ -539,7 +539,7 @@
       '<button class="btn btn-line" type="button" data-mm-quote>견적 받아보기</button>' +
       '<button class="btn btn-line" type="button" data-mm-note>상담노트에 담기</button>' +
       '</div>' +
-      '<p class="fine">표시 금액은 메르세데스-벤츠 12월 프로모션 조건(권장 소비자가·옵션 추가금액·기본 캠페인·코어 캠페인) 기준이며, 등록비용·보험료는 별도입니다.</p>';
+      '<p class="fine">표시 금액은 메르세데스-벤츠 1월 프로모션 조건(권장 소비자가·옵션 추가금액·기본 캠페인·코어 캠페인) 기준이며, 등록비용·보험료는 별도입니다.</p>';
 
     var tabs = [['spec', '트림·가격'], ['quote', '견적·금융'], ['testdrive', '시승 신청'], ['tradein', '대차 상담']]
       .map(function (t) {
@@ -875,7 +875,7 @@
           esc(f.ko) + (ep0 ? ' · ' + man(ep0.price) + '부터' : '') + '</option>';
       }
       return '<option value="' + f.id + '" data-price="' + Math.round(best.pr / 10000) + '" data-rate="' + Math.round((best.pr - applied(best)) / best.pr * 1000) / 10 + '">' +
-        esc(f.ko) + ' · ' + man(applied(best)) + '부터 (12월)' + '</option>';
+        esc(f.ko) + ' · ' + man(applied(best)) + '부터 (1월)' + '</option>';
     }).join('');
 
     ['#qModel', '#dModel', '#sModel'].forEach(function (sel) {
@@ -1049,8 +1049,8 @@
             setCc(tr3.name || tr3.n || tr3.label);
             if (qm) {
               var line = '희망 트림: ' + tr3.label + ' (' + yearKo(tr3.year) + ' · ' + basisLabel(basisKey) + ')';
-              if (prQ) line += '\n12월 적용가(기본+코어): ' + won(applied(prQ)) + (prQ.mp != null && prQ.mr ? ' / 현금가 ' + won(prQ.fp) : '') + (loyaltyMax(prQ) ? ' / 로열티 해당 시 최대 +' + Math.round(loyaltyMax(prQ) * 100) + '%' : '');
-              qm.value = qm.value.replace(/^희망 트림:[^\n]*\n?(12월 (최종가|적용가)[^\n]*\n?)?/, '');
+              if (prQ) line += '\n1월 적용가(기본+코어): ' + won(applied(prQ)) + (prQ.mp != null && prQ.mr ? ' / 현금가 ' + won(prQ.fp) : '') + (loyaltyMax(prQ) ? ' / 로열티 해당 시 최대 +' + Math.round(loyaltyMax(prQ) * 100) + '%' : '');
+              qm.value = qm.value.replace(/^희망 트림:[^\n]*\n?((12|1)월 (최종가|적용가)[^\n]*\n?)?/, '');
               qm.value = line + (qm.value ? '\n' + qm.value : '');
             }
             renderCalc();
@@ -1310,7 +1310,7 @@
         renderGrid();
         if (modal && !modal.hidden) renderModelModal();
         var note = $('#priceBasisNote');
-        if (note) note.textContent = '12월 프로모션 가격표 기준' + (MONTHLY.month ? ' · 이달 조건 ' + MONTHLY.month : '') + (MONTHLY.stockAsOf ? ' · 재고 ' + MONTHLY.stockAsOf + ' 확인' : '');
+        if (note) note.textContent = '1월 프로모션 조건표 기준' + (MONTHLY.month ? ' · 이달 조건 ' + MONTHLY.month : '') + (MONTHLY.stockAsOf ? ' · 재고 ' + MONTHLY.stockAsOf + ' 확인' : '');
       })
       .catch(function () { });
   }
@@ -1334,7 +1334,7 @@
   }
 
 
-  /* ---------------- 12월 차종별 프로모션 보드 (누르지 않아도 보이는 요약) ---------------- */
+  /* ---------------- 1월 차종별 프로모션 보드 (누르지 않아도 보이는 요약) ---------------- */
   function renderPromoBoard() {
     var box = $('#promoBoard');
     if (!box) return;
